@@ -8,9 +8,10 @@
   Send that file to the owner (email, a link, a USB stick). They double-click it, or press the update button
   in RigTheme and choose it, and RigTheme installs it. Their settings and their own themes stay.
 
-  It also refreshes dist\updates\site: the same file plus feed.json. Put that folder's contents on your
-  update address (set once with "python -m rigtheme update host https://.../feed.json") and every PC that
-  looks online offers the update to its owner within a day. Nothing is uploaded by this script.
+  It also refreshes dist\updates\site: the same file plus feed.json, a few signed lines naming it. With
+  -Upload both go up as a new release of the GitHub repository, which is where PCs look
+  (https://github.com/temacoder813/rigtheme/releases/latest/download/feed.json, built into the program), and
+  every PC that looks online offers the update to its owner within a day. Without -Upload nothing leaves this PC.
 
   The file is signed with your key (%USERPROFILE%\.rigtheme\update-signing-key.json, made once with
   "python -m rigtheme update key"). A PC installs only files signed with it. Keep a copy of that key
@@ -21,6 +22,7 @@
 
 .EXAMPLE
   .\phase2\build_update.ps1 -Notes "Fixes the lights staying off after sleep"
+  .\phase2\build_update.ps1 -Notes "Fixes the lights staying off after sleep" -Upload      # and publish it
   .\phase2\build_update.ps1 -NoApp -Themes ufo-city, hyperspace -Notes "Two reworked themes"
   .\phase2\build_update.ps1 -NoApp -LightMaps deploy\builds -Notes "Corrects the fan order on the B860 board"
 #>
@@ -32,7 +34,9 @@ param(
     [string]$LightMaps = '',             # folder of build profiles; each PC takes the one whose "match" fits it
     [switch]$SkipCompile,                # reuse dist\RigThemeApp from an earlier run (it must be this version)
     [string]$Out = '',                   # default: dist\updates\RigTheme-update-<version>-<serial>.rtupdate
-    [switch]$NoSite                      # do not refresh dist\updates\site (the folder that goes on the website)
+    [switch]$NoSite,                     # do not refresh dist\updates\site (the folder that goes on the website)
+    [switch]$Upload,                     # publish it: a new release on GitHub, which is where PCs look
+    [string]$Repo = 'temacoder813/rigtheme'
 )
 $ErrorActionPreference = 'Stop'
 $repo = Split-Path $PSScriptRoot -Parent
@@ -63,4 +67,17 @@ try {
     if ($LASTEXITCODE -ne 0) { throw "the update file was not made (exit $LASTEXITCODE)" }
 }
 finally { Pop-Location }
+
+# -Upload: PCs ask https://github.com/<repo>/releases/latest/download/feed.json, so the newest release is the
+# update on offer. The release appears only once both files are up. Needs the GitHub command line (gh), signed in.
+if ($Upload) {
+    if ($NoSite) { throw '-Upload needs the website folder: leave -NoSite out' }
+    $site = Join-Path $dist 'updates\site'
+    $feed = (Get-Content (Join-Path $site 'feed.json') -Raw | ConvertFrom-Json).signed | ConvertFrom-Json
+    $text = if ($Notes) { $Notes } else { 'RigTheme update.' }
+    & gh release create "update-$($feed.serial)" (Join-Path $site $feed.file) (Join-Path $site 'feed.json') --repo $Repo `
+        --title "RigTheme $($feed.version) update, $($feed.made)" --notes $text
+    if ($LASTEXITCODE -ne 0) { throw "the release was not published (gh exit $LASTEXITCODE)" }
+    Write-Host "published: PCs that look online offer this update to their owners within a day"
+}
 exit 0
