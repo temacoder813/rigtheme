@@ -1,0 +1,49 @@
+{
+  "schema": 1,
+  "id": "aurora-trees",
+  "name": "Aurora Trees",
+  "version": 1,
+  "author": "RigTheme (footage from Pixabay)",
+  "license": "Footage: Pixabay Content License, pixabay.com/videos/night-sky-star-milky-way-galaxy-130249 (modified: looped, scaled). Use on builds; do not pass the clip on by itself.",
+  "tags": [
+    "rgb",
+    "night-sky",
+    "stars",
+    "footage",
+    "calm"
+  ],
+  "screen": {
+    "fps": 24,
+    "brightness": 100,
+    "background": {
+      "type": "video",
+      "file": "assets/aurora-trees-loop.mp4",
+      "focus": [
+        0.5,
+        0.64
+      ],
+      "params": {
+        "loop_seconds": 16
+      }
+    },
+    "overlay": {
+      "layout": "gpu",
+      "text": "#FFFFFF",
+      "label": "#FFFFFFEB",
+      "accent": "#FF9CE8",
+      "track": "#FF9CE866",
+      "font": "sans",
+      "warn": "#FF5A5A",
+      "clock": "12h",
+      "outline": "#000000D0"
+    }
+  },
+  "lighting": {
+    "effect": "static",
+    "colors": [
+      "#FFFFFF"
+    ],
+    "speed": 0.4,
+    "hue_cycle": 12
+  }
+}

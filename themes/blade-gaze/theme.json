@@ -1,0 +1,48 @@
+{
+  "schema": 1,
+  "id": "blade-gaze",
+  "name": "Blade Gaze",
+  "version": 2,
+  "author": "RigTheme (footage from Pixabay)",
+  "license": "Footage: Pixabay Content License, pixabay.com/videos/eyes-girl-character-anime-346477 (modified: looped, cropped, edges extended). Use on builds; do not pass the clip on by itself.",
+  "tags": [
+    "blue",
+    "light-blue",
+    "anime",
+    "footage",
+    "action"
+  ],
+  "screen": {
+    "fps": 24,
+    "brightness": 100,
+    "background": {
+      "type": "video",
+      "file": "assets/blade-gaze-loop.mp4",
+      "focus": [
+        0.5,
+        0.5
+      ],
+      "params": {
+        "loop_seconds": 8.6
+      }
+    },
+    "overlay": {
+      "layout": "gpu",
+      "text": "#FFFFFF",
+      "label": "#FFFFFFEB",
+      "accent": "#7CCBFF",
+      "track": "#7CCBFF66",
+      "font": "sans",
+      "warn": "#FF5A5A",
+      "clock": "12h",
+      "outline": "#000000D0"
+    }
+  },
+  "lighting": {
+    "effect": "rotate",
+    "colors": [
+      "#0020FF"
+    ],
+    "speed": 0.4
+  }
+}

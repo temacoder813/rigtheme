@@ -1,0 +1,49 @@
+{
+  "schema": 1,
+  "id": "wormhole",
+  "name": "Wormhole",
+  "version": 2,
+  "author": "RigTheme (footage from Pixabay)",
+  "license": "Footage: Pixabay Content License, pixabay.com/videos/wormhole-space-time-travel-6797 (modified: looped, cropped). Use on builds; do not pass the clip on by itself.",
+  "tags": [
+    "light-blue",
+    "space",
+    "sci-fi",
+    "footage",
+    "action"
+  ],
+  "screen": {
+    "fps": 24,
+    "brightness": 100,
+    "background": {
+      "type": "video",
+      "file": "assets/wormhole-loop.mp4",
+      "focus": [
+        0.5,
+        0.45
+      ],
+      "params": {
+        "loop_seconds": 12
+      }
+    },
+    "overlay": {
+      "layout": "gpu",
+      "text": "#FFFFFF",
+      "label": "#FFFFFFEB",
+      "accent": "#9AD8FF",
+      "track": "#9AD8FF66",
+      "font": "sans",
+      "warn": "#FF5A5A",
+      "clock": "12h",
+      "outline": "#000000D0"
+    }
+  },
+  "lighting": {
+    "effect": "chase",
+    "colors": [
+      "#7CCBFF",
+      "#DDF2FF"
+    ],
+    "speed": 0.5
+  }
+}

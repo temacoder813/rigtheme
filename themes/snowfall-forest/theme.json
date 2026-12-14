@@ -1,0 +1,49 @@
+{
+  "schema": 1,
+  "id": "snowfall-forest",
+  "name": "Snowfall Forest",
+  "version": 3,
+  "author": "RigTheme (footage from Pixabay)",
+  "license": "Footage: Pixabay Content License, pixabay.com/videos/snowfall-winter-snow-conifer-29314 (modified: looped, graded, cropped). Use on builds; do not pass the clip on by itself.",
+  "tags": [
+    "white-build",
+    "snow",
+    "synced",
+    "monochrome",
+    "footage"
+  ],
+  "screen": {
+    "fps": 24,
+    "brightness": 100,
+    "background": {
+      "type": "video",
+      "file": "assets/conifers-loop.mp4",
+      "focus": [
+        0.5,
+        0.4
+      ],
+      "params": {
+        "loop_seconds": 12,
+        "pulse_seconds": 4
+      }
+    },
+    "overlay": {
+      "layout": "gpu",
+      "text": "#FFFFFF",
+      "label": "#FFFFFFEB",
+      "accent": "#FFFFFF",
+      "track": "#FFFFFF66",
+      "font": "sans",
+      "warn": "#FF5A5A",
+      "clock": "12h",
+      "outline": "#000000D0"
+    }
+  },
+  "lighting": {
+    "effect": "static",
+    "colors": [
+      "#FFFFFF"
+    ],
+    "speed": 0.5
+  }
+}

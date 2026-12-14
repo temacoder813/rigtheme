@@ -1,0 +1,48 @@
+{
+  "schema": 1,
+  "id": "moon-cave",
+  "name": "Moonlit Cave, light green",
+  "version": 1,
+  "author": "RigTheme (footage from Pixabay)",
+  "license": "Footage: Pixabay Content License, pixabay.com/videos/fantasy-cave-waterfall-river-moon-188673 (modified: looped, scaled). Use on builds; do not pass the clip on by itself.",
+  "tags": [
+    "green",
+    "fantasy",
+    "night",
+    "footage",
+    "calm"
+  ],
+  "screen": {
+    "fps": 24,
+    "brightness": 100,
+    "background": {
+      "type": "video",
+      "file": "assets/moon-cave-loop.mp4",
+      "focus": [
+        0.5,
+        0.33
+      ],
+      "params": {
+        "loop_seconds": 16
+      }
+    },
+    "overlay": {
+      "layout": "gpu",
+      "text": "#FFFFFF",
+      "label": "#FFFFFFEB",
+      "accent": "#7DFFB5",
+      "track": "#7DFFB566",
+      "font": "sans",
+      "warn": "#FF5A5A",
+      "clock": "12h",
+      "outline": "#000000D0"
+    }
+  },
+  "lighting": {
+    "effect": "rotate",
+    "colors": [
+      "#2BD437"
+    ],
+    "speed": 0.4
+  }
+}

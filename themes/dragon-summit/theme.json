@@ -1,0 +1,52 @@
+{
+  "schema": 1,
+  "id": "dragon-summit",
+  "name": "Dragon Summit",
+  "version": 2,
+  "author": "RigTheme (footage from Pixabay)",
+  "license": "Footage: Pixabay Content License, pixabay.com/videos/ai-generated-dragon-dragon-rider-367965 (modified: looped, cropped). Use on builds; do not pass the clip on by itself.",
+  "tags": [
+    "white-build",
+    "dragon",
+    "fantasy",
+    "snow",
+    "footage",
+    "action"
+  ],
+  "screen": {
+    "fps": 24,
+    "brightness": 100,
+    "background": {
+      "type": "video",
+      "file": "assets/dragon-summit-loop.mp4",
+      "focus": [
+        1.0,
+        0.38
+      ],
+      "params": {
+        "loop_seconds": 8.5
+      },
+      "zoom": 1.25
+    },
+    "overlay": {
+      "layout": "gpu",
+      "text": "#FFFFFF",
+      "label": "#FFFFFFEB",
+      "accent": "#FFFFFF",
+      "track": "#FFFFFF66",
+      "font": "sans",
+      "warn": "#FF5A5A",
+      "clock": "12h",
+      "outline": "#000000D0"
+    }
+  },
+  "lighting": {
+    "effect": "snowfall",
+    "colors": [
+      "#FFFFFF",
+      "#FFE9D2"
+    ],
+    "speed": 0.45,
+    "pulse_seconds": 4
+  }
+}

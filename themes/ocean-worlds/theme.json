@@ -1,0 +1,49 @@
+{
+  "schema": 1,
+  "id": "ocean-worlds",
+  "name": "Ocean Worlds",
+  "version": 2,
+  "author": "RigTheme (footage from Pixabay)",
+  "license": "Footage: Pixabay Content License, pixabay.com/videos/ocean-seascape-horizon-sky-cloud-145734 (modified: looped forward and back, cropped). Use on builds; do not pass the clip on by itself.",
+  "tags": [
+    "white-build",
+    "blue",
+    "sci-fi",
+    "ocean",
+    "footage"
+  ],
+  "screen": {
+    "fps": 24,
+    "brightness": 100,
+    "background": {
+      "type": "video",
+      "file": "assets/ocean-worlds-loop.mp4",
+      "focus": [
+        0.5,
+        0.3
+      ],
+      "params": {
+        "loop_seconds": 16
+      }
+    },
+    "overlay": {
+      "layout": "gpu",
+      "text": "#FFFFFF",
+      "label": "#FFFFFFEB",
+      "accent": "#9AD8FF",
+      "track": "#9AD8FF66",
+      "font": "sans",
+      "warn": "#FF5A5A",
+      "clock": "12h",
+      "outline": "#000000D0"
+    }
+  },
+  "lighting": {
+    "effect": "wave",
+    "colors": [
+      "#7CCBFF",
+      "#FFFFFF"
+    ],
+    "speed": 0.35
+  }
+}

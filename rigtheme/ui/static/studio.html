@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="rt-token" content="__TOKEN__">
+<title>RigTheme Studio</title>
+<link rel="icon" href="/static/icon.svg">
+<link rel="stylesheet" href="/static/app.css">
+</head>
+<body>
+<div class="studio">
+  <nav class="rail" aria-label="Sections">
+    <div class="mark" aria-hidden="true"></div>
+    <button class="ib on" data-view="themes" data-i="grid" data-tip="Themes" data-tip-side="right"></button>
+    <button class="ib" data-view="build" data-i="chip" data-tip="This build: screens and lights" data-tip-side="right"></button>
+    <button class="ib" data-view="ship" data-i="box" data-tip="Ship: record the build and make the installer" data-tip-side="right"></button>
+    <div class="grow"></div>
+    <button class="ib" id="lib" data-i="cloud" data-tip="Theme library" data-tip-side="right"><span class="dot" id="libdot"></span></button>
+  </nav>
+
+  <main class="view" id="v-themes">
+    <aside class="shelf">
+      <header>
+        <div class="seg" id="tone">
+          <button class="ib on" data-tone="all" data-i="grid" data-tip="All themes"></button>
+          <button class="ib" data-tone="light" data-i="sun" data-tip="Light themes"></button>
+          <button class="ib" data-tone="dark" data-i="moon" data-tip="Dark themes"></button>
+        </div>
+        <div class="grow"></div>
+        <button class="ib" id="new" data-i="plus" data-tip="New theme from the selected one"></button>
+      </header>
+      <div class="grid" id="shelf"></div>
+    </aside>
+
+    <section class="stage">
+      <div class="bar">
+        <input class="title" id="name" type="text" spellcheck="false" aria-label="Theme name" data-tip="Rename">
+        <div class="seg" id="shapes">
+          <button class="ib on" data-shape="tall" data-i="tall" data-tip="Tall pump screen"></button>
+          <button class="ib" data-shape="square" data-i="square" data-tip="Square screen"></button>
+          <button class="ib" data-shape="wide" data-i="wide" data-tip="Wide case screen"></button>
+        </div>
+        <div class="sep"></div>
+        <button class="ib hidden" id="discard" data-i="rotate" data-tip="Discard changes"></button>
+        <button class="btn primary hidden" id="save" data-i="save">Save</button>
+        <button class="ib" id="use" data-i="monitor" data-tip="Use on this PC"></button>
+        <button class="ib" id="push" data-i="up" data-tip="Send to the theme library"></button>
+        <button class="ib danger" id="del" data-i="trash" data-tip="Remove from this PC"></button>
+      </div>
+      <div class="canvas" id="canvas">
+        <div class="screen tall" id="screen"><div class="glass" id="glass"></div></div>
+        <canvas class="lights" id="lights" data-tip="How the fans and strip will look"></canvas>
+      </div>
+    </section>
+
+    <aside class="inspector" id="inspector"></aside>
+  </main>
+
+  <main class="view page hidden" id="v-build"></main>
+  <main class="view page hidden" id="v-ship"></main>
+</div>
+
+<div class="pop hidden" id="libpop">
+  <div class="line"><span class="dot" id="libdot2"></span><b id="libstate"></b></div>
+  <input type="text" id="liburl" placeholder="http://hub:8796" spellcheck="false" aria-label="Library address" data-tip="Address of the theme library on your network">
+  <input type="password" id="libtoken" placeholder="••••••••" aria-label="Library key" data-tip="Key that allows sending themes. Leave empty to keep the saved one.">
+  <div class="line">
+    <button class="btn primary" id="libsave" data-i="check">Connect</button>
+    <div style="flex:1"></div>
+    <button class="ib" id="pullall" data-i="down" data-tip="Get every theme this PC is missing"></button>
+    <button class="ib" id="pushall" data-i="up" data-tip="Send every theme the library is missing"></button>
+  </div>
+</div>
+
+<script src="/static/common.js"></script>
+<script src="/static/studio.js"></script>
+</body>
+</html>

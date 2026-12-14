@@ -1,0 +1,48 @@
+{
+  "schema": 1,
+  "id": "pink-bokeh",
+  "name": "Pink Bokeh, light pink",
+  "version": 1,
+  "author": "RigTheme (footage from Pixabay)",
+  "license": "Footage: Pixabay Content License, pixabay.com/videos/abstract-background-bokeh-purple-55763 (modified: looped). Use on builds; do not pass the clip on by itself.",
+  "tags": [
+    "pink",
+    "abstract",
+    "bokeh",
+    "footage",
+    "calm"
+  ],
+  "screen": {
+    "fps": 24,
+    "brightness": 100,
+    "background": {
+      "type": "video",
+      "file": "assets/pink-bokeh-loop.mp4",
+      "focus": [
+        0.5,
+        0.4
+      ],
+      "params": {
+        "loop_seconds": 16
+      }
+    },
+    "overlay": {
+      "layout": "gpu",
+      "text": "#FFFFFF",
+      "label": "#FFFFFFEB",
+      "accent": "#FFB3DC",
+      "track": "#FFB3DC66",
+      "font": "sans",
+      "warn": "#FF5A5A",
+      "clock": "12h",
+      "outline": "#000000D0"
+    }
+  },
+  "lighting": {
+    "effect": "rotate",
+    "colors": [
+      "#BB3137"
+    ],
+    "speed": 0.4
+  }
+}

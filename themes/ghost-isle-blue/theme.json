@@ -1,0 +1,49 @@
+{
+  "schema": 1,
+  "id": "ghost-isle-blue",
+  "name": "Ghost Island, blue",
+  "version": 1,
+  "author": "RigTheme (footage from Pixabay)",
+  "license": "Footage: Pixabay Content License, pixabay.com/videos/ai-generated-ghost-island-383311 (modified: looped). Use on builds; do not pass the clip on by itself.",
+  "tags": [
+    "blue",
+    "storm",
+    "sea",
+    "castle",
+    "footage",
+    "dark"
+  ],
+  "screen": {
+    "fps": 24,
+    "brightness": 100,
+    "background": {
+      "type": "video",
+      "file": "assets/ghost-isle-loop.mp4",
+      "focus": [
+        0.5,
+        0.42
+      ],
+      "params": {
+        "loop_seconds": 8
+      }
+    },
+    "overlay": {
+      "layout": "gpu",
+      "text": "#FFFFFF",
+      "label": "#FFFFFFEB",
+      "accent": "#8FA8FF",
+      "track": "#8FA8FF66",
+      "font": "sans",
+      "warn": "#FF5A5A",
+      "clock": "12h",
+      "outline": "#000000D0"
+    }
+  },
+  "lighting": {
+    "effect": "rotate",
+    "colors": [
+      "#0020FF"
+    ],
+    "speed": 0.4
+  }
+}

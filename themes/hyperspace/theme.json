@@ -1,0 +1,48 @@
+{
+  "schema": 1,
+  "id": "hyperspace",
+  "name": "Hyperspace",
+  "version": 1,
+  "author": "RigTheme (footage from Pixabay)",
+  "license": "Footage: Pixabay Content License, pixabay.com/videos/hyperspace-wormhole-space-star-124593 (modified: looped, scaled). Use on builds; do not pass the clip on by itself.",
+  "tags": [
+    "blue",
+    "space",
+    "sci-fi",
+    "footage",
+    "action"
+  ],
+  "screen": {
+    "fps": 24,
+    "brightness": 100,
+    "background": {
+      "type": "video",
+      "file": "assets/hyperspace-loop.mp4",
+      "focus": [
+        0.5,
+        0.5
+      ],
+      "params": {
+        "loop_seconds": 12
+      }
+    },
+    "overlay": {
+      "layout": "gpu",
+      "text": "#FFFFFF",
+      "label": "#FFFFFFEB",
+      "accent": "#8FA8FF",
+      "track": "#8FA8FF66",
+      "font": "sans",
+      "warn": "#FF5A5A",
+      "clock": "12h",
+      "outline": "#000000D0"
+    }
+  },
+  "lighting": {
+    "effect": "rotate",
+    "colors": [
+      "#0020FF"
+    ],
+    "speed": 0.4
+  }
+}

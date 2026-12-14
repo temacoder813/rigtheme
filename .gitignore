@@ -1,0 +1,26 @@
+.venv/
+__pycache__/
+*.pyc
+build/
+dist/
+preview/
+.devhome/
+hub-data/
+.pytest_cache/
+
+# Kept out of the public repository
+listing-media/
+tools/listing/
+vendor/
+themes/*/assets/*.mp4
+deploy/builds/*.state.json
+deploy/hub/DEPLOY-ISSUE.md
+phase2/usb/
+phase2/make_usb_kit.ps1
+research/photo-studio-minimum.html
+docs/broll-shopping-list.html
+docs/listing-media-options.html
+docs/seedvr2-test-before-after.jpg
+*.before-*
+*.rtupdate
+update-signing-key.json

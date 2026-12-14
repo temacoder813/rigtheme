@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Push-button reset hooks: put RigTheme back after "Reset this PC".
+     Lives at C:\Recovery\OEM\ResetConfig.xml. NOT YET TESTED. -->
+<Reset>
+  <Run Phase="BasicReset_AfterImageApply">
+    <Path>rigtheme_reset_hook.cmd</Path>
+    <Duration>2</Duration>
+  </Run>
+  <Run Phase="FactoryReset_AfterImageApply">
+    <Path>rigtheme_reset_hook.cmd</Path>
+    <Duration>2</Duration>
+  </Run>
+</Reset>

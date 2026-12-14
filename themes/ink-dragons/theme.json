@@ -1,0 +1,50 @@
+{
+  "schema": 1,
+  "id": "ink-dragons",
+  "name": "Ink Dragons",
+  "version": 2,
+  "author": "RigTheme (footage from Pixabay)",
+  "license": "Footage: Pixabay Content License, pixabay.com/videos/dragon-yin-yang-balance-duality-86708 (modified: looped, cropped, turned on its side, edges extended). Use on builds; do not pass the clip on by itself.",
+  "tags": [
+    "white-build",
+    "dragon",
+    "ink",
+    "monochrome",
+    "footage"
+  ],
+  "screen": {
+    "fps": 24,
+    "brightness": 100,
+    "background": {
+      "type": "video",
+      "file": "assets/ink-dragons-loop.mp4",
+      "focus": [
+        0.5,
+        0.5
+      ],
+      "params": {
+        "loop_seconds": 8.5
+      }
+    },
+    "overlay": {
+      "layout": "gpu",
+      "text": "#FFFFFF",
+      "label": "#FFFFFFEB",
+      "accent": "#FFFFFF",
+      "track": "#FFFFFF66",
+      "font": "sans",
+      "warn": "#FF5A5A",
+      "clock": "12h",
+      "outline": "#000000D0"
+    }
+  },
+  "lighting": {
+    "effect": "snowfall",
+    "colors": [
+      "#FFFFFF",
+      "#F4F7FF"
+    ],
+    "speed": 0.45,
+    "pulse_seconds": 4
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "schema": 1,
+  "id": "blush-pearl",
+  "name": "Blush and Pearl",
+  "version": 1,
+  "author": "RigTheme starter set",
+  "license": "CC0-1.0 (generated background, original palette)",
+  "tags": [
+    "white-build",
+    "pink",
+    "light"
+  ],
+  "screen": {
+    "fps": 24,
+    "brightness": 85,
+    "background": {
+      "type": "generated",
+      "generator": "sheen",
+      "params": {
+        "colors": [
+          "#FFF6F8",
+          "#F3E9FF"
+        ],
+        "highlight": "#FFFFFF",
+        "sheen": 0.8,
+        "loop_seconds": 18
+      }
+    },
+    "overlay": {
+      "layout": "gauges",
+      "text": "#4A2F3F",
+      "label": "#8C6B7C",
+      "accent": "#FF8DB5",
+      "track": "#4A2F3F22",
+      "font": "sans",
+      "warn": "#FF4D6D"
+    }
+  },
+  "lighting": {
+    "effect": "breathing",
+    "colors": [
+      "#FFE4EC",
+      "#FFB3CB",
+      "#E6C9FF",
+      "#FFF1E0"
+    ],
+    "speed": 0.2
+  }
+}
