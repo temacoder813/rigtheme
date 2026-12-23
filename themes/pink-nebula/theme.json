@@ -41,7 +41,7 @@
   "lighting": {
     "effect": "rotate",
     "colors": [
-      "#B0001E"
+      "#F00061"
     ],
     "speed": 0.4
   }

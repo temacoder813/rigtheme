@@ -1,0 +1,47 @@
+{
+  "schema": 1,
+  "id": "ice-dragon-cyan",
+  "name": "Ice Dragon, light blue",
+  "version": 1,
+  "author": "RigTheme (footage from Pixabay)",
+  "license": "Footage: Pixabay Content License, pixabay.com/videos/ice-dragon-aurora-borealis-367974 (modified: looped forward and back). Use on builds; do not pass the clip on by itself.",
+  "tags": [
+    "cyan",
+    "dragon",
+    "aurora",
+    "footage",
+    "light"
+  ],
+  "screen": {
+    "fps": 24,
+    "brightness": 100,
+    "background": {
+      "type": "video",
+      "file": "assets/ice-dragon-loop.mp4",
+      "focus": [
+        0.5,
+        0.45
+      ],
+      "params": {
+        "loop_seconds": 20
+      }
+    },
+    "overlay": {
+      "layout": "gpu",
+      "text": "#FFFFFF",
+      "label": "#FFFFFFEB",
+      "accent": "#7DFFB5",
+      "track": "#7DFFB566",
+      "font": "sans",
+      "warn": "#FF5A5A",
+      "clock": "12h",
+      "outline": "#000000D0"
+    }
+  },
+  "lighting": {
+    "effect": "static",
+    "colors": [
+      "#0B9DFF"
+    ]
+  }
+}

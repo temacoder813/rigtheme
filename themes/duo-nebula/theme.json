@@ -1,0 +1,67 @@
+{
+  "schema": 1,
+  "id": "duo-nebula",
+  "name": "Nebula",
+  "version": 1,
+  "author": "RigTheme",
+  "license": "CC0-1.0 (generated background, original palette)",
+  "tags": [
+    "duo",
+    "space",
+    "lights-only"
+  ],
+  "screen": {
+    "fps": 24,
+    "brightness": 100,
+    "background": {
+      "type": "generated",
+      "generator": "aurora",
+      "params": {
+        "base": "#0C0418",
+        "colors": [
+          "#FF2BD6",
+          "#8A2BFF",
+          "#2B6BFF"
+        ],
+        "loop_seconds": 30
+      }
+    },
+    "overlay": {
+      "layout": "gauges",
+      "text": "#FFFFFF",
+      "label": "#FFFFFFCC",
+      "accent": "#D9A8FF",
+      "track": "#FFFFFF33",
+      "font": "light",
+      "warn": "#FF4D6D",
+      "shadow": "#0C0418"
+    }
+  },
+  "lighting": {
+    "effect": "breathing",
+    "colors": [
+      "#DD00FF"
+    ],
+    "speed": 0.3,
+    "min": 0.3,
+    "board": {
+      "effect": "Breathing",
+      "color": "#DD00FF",
+      "speed": 0.25
+    },
+    "parts": {
+      "gpu": {
+        "effect": [
+          "Color Cycle",
+          "Breathing"
+        ],
+        "speed": 0.45,
+        "colors": [
+          "#FF2BD6",
+          "#DD00FF",
+          "#2B6BFF"
+        ]
+      }
+    }
+  }
+}

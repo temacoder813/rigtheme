@@ -1,0 +1,55 @@
+{
+  "schema": 1,
+  "id": "midnight-pop",
+  "name": "Midnight Pop",
+  "version": 1,
+  "author": "RigTheme starter set",
+  "license": "CC0-1.0 (generated background, original palette)",
+  "tags": [
+    "white-build",
+    "dark"
+  ],
+  "screen": {
+    "fps": 24,
+    "brightness": 85,
+    "background": {
+      "type": "generated",
+      "generator": "solid",
+      "params": {
+        "color": "#05070A",
+        "loop_seconds": 24,
+        "particles": {
+          "count": 60,
+          "color": "#FFFFFFE6",
+          "size": 0.004,
+          "direction": "none"
+        }
+      }
+    },
+    "overlay": {
+      "layout": "gauges",
+      "text": "#FFFFFF",
+      "label": "#7F8A99",
+      "accent": "#00E5FF",
+      "track": "#FFFFFF22",
+      "font": "display",
+      "warn": "#FF4D6D"
+    }
+  },
+  "lighting": {
+    "effect": "static",
+    "colors": [
+      "#FFFFFF"
+    ],
+    "speed": 0.5,
+    "zones": {
+      "strip": {
+        "effect": "chase",
+        "colors": [
+          "#00E5FF",
+          "#7A5CFF"
+        ]
+      }
+    }
+  }
+}

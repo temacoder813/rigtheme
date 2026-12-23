@@ -2,9 +2,9 @@
   "schema": 1,
   "id": "pink-bokeh",
   "name": "Pink Bokeh, light pink",
-  "version": 1,
+  "version": 2,
   "author": "RigTheme (footage from Pixabay)",
-  "license": "Footage: Pixabay Content License, pixabay.com/videos/abstract-background-bokeh-purple-55763 (modified: looped). Use on builds; do not pass the clip on by itself.",
+  "license": "Footage: Pixabay Content License, pixabay.com/videos/abstract-background-bokeh-purple-55763 (modified: looped, recoloured). Use on builds; do not pass the clip on by itself.",
   "tags": [
     "pink",
     "abstract",
@@ -17,7 +17,7 @@
     "brightness": 100,
     "background": {
       "type": "video",
-      "file": "assets/pink-bokeh-loop.mp4",
+      "file": "assets/pink-bokeh-pink-loop.mp4",
       "focus": [
         0.5,
         0.4
@@ -41,7 +41,7 @@
   "lighting": {
     "effect": "rotate",
     "colors": [
-      "#BB3137"
+      "#FF2B84"
     ],
     "speed": 0.4
   }

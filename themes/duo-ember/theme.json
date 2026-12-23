@@ -1,0 +1,67 @@
+{
+  "schema": 1,
+  "id": "duo-ember",
+  "name": "Ember",
+  "version": 1,
+  "author": "RigTheme",
+  "license": "CC0-1.0 (generated background, original palette)",
+  "tags": [
+    "duo",
+    "fire",
+    "lights-only"
+  ],
+  "screen": {
+    "fps": 24,
+    "brightness": 100,
+    "background": {
+      "type": "generated",
+      "generator": "aurora",
+      "params": {
+        "base": "#1A0600",
+        "colors": [
+          "#FF2A00",
+          "#FF7A00",
+          "#FFC800"
+        ],
+        "loop_seconds": 30
+      }
+    },
+    "overlay": {
+      "layout": "gauges",
+      "text": "#FFFFFF",
+      "label": "#FFFFFFCC",
+      "accent": "#FFB060",
+      "track": "#FFFFFF33",
+      "font": "light",
+      "warn": "#FF4D6D",
+      "shadow": "#1A0600"
+    }
+  },
+  "lighting": {
+    "effect": "breathing",
+    "colors": [
+      "#FF3C00"
+    ],
+    "speed": 0.45,
+    "min": 0.25,
+    "board": {
+      "effect": "Breathing",
+      "color": "#FF3C00",
+      "speed": 0.5
+    },
+    "parts": {
+      "gpu": {
+        "effect": [
+          "Color Stack",
+          "Color Cycle",
+          "Breathing"
+        ],
+        "colors": [
+          "#FF0000",
+          "#FF5A00",
+          "#FFC800"
+        ]
+      }
+    }
+  }
+}

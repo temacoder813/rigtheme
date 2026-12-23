@@ -1,6 +1,6 @@
 [project]
 name = "rigtheme"
-version = "0.2.0"
+version = "0.3.2"
 description = "One controller for cooler/case LCD screens and ARGB lighting, with reusable themes"
 requires-python = ">=3.11"
 dependencies = [

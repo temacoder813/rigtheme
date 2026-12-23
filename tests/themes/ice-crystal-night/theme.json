@@ -1,0 +1,54 @@
+{
+  "schema": 1,
+  "id": "ice-crystal-night",
+  "name": "Ice Crystal Night",
+  "version": 1,
+  "author": "RigTheme starter set",
+  "license": "CC0-1.0 (generated background, original palette)",
+  "tags": [
+    "white-build",
+    "dark",
+    "ice"
+  ],
+  "screen": {
+    "fps": 24,
+    "brightness": 85,
+    "background": {
+      "type": "generated",
+      "generator": "aurora",
+      "params": {
+        "base": "#050B14",
+        "colors": [
+          "#2E6BFF",
+          "#6FD3FF"
+        ],
+        "strength": 0.5,
+        "loop_seconds": 30,
+        "particles": {
+          "count": 50,
+          "color": "#DFF6FFE6",
+          "size": 0.005,
+          "direction": "none"
+        }
+      }
+    },
+    "overlay": {
+      "layout": "gauges",
+      "text": "#DFF6FF",
+      "label": "#6FA8C8",
+      "accent": "#9FEAFF",
+      "track": "#DFF6FF22",
+      "font": "display",
+      "warn": "#FF4D6D"
+    }
+  },
+  "lighting": {
+    "effect": "sparkle",
+    "colors": [
+      "#DFF6FF",
+      "#6FD3FF",
+      "#2E6BFF"
+    ],
+    "speed": 0.3
+  }
+}

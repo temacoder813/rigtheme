@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="__THEME__">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -16,6 +16,7 @@
     <button class="ib" data-view="build" data-i="chip" data-tip="This build: screens and lights" data-tip-side="right"></button>
     <button class="ib" data-view="ship" data-i="box" data-tip="Ship: record the build and make the installer" data-tip-side="right"></button>
     <div class="grow"></div>
+    <button class="ib" id="mode" data-i="moon" role="switch" data-tip-side="right"></button>
     <button class="ib" id="lib" data-i="cloud" data-tip="Theme library" data-tip-side="right"><span class="dot" id="libdot"></span></button>
   </nav>
 
@@ -50,7 +51,7 @@
       </div>
       <div class="canvas" id="canvas">
         <div class="screen tall" id="screen"><div class="glass" id="glass"></div></div>
-        <canvas class="lights" id="lights" data-tip="How the fans and strip will look"></canvas>
+        <canvas class="lights" id="lights" data-tip="How the lights will look"></canvas>
       </div>
     </section>
 

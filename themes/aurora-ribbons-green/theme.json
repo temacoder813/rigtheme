@@ -1,0 +1,47 @@
+{
+  "schema": 1,
+  "id": "aurora-ribbons-green",
+  "name": "Aurora Ribbons, light green",
+  "version": 1,
+  "author": "RigTheme (footage from Pixabay)",
+  "license": "Footage: Pixabay Content License, pixabay.com/videos/aurora-borealis-night-sky-star-3117 (modified: looped with a cross-fade). Use on builds; do not pass the clip on by itself.",
+  "tags": [
+    "green",
+    "aurora",
+    "stars",
+    "dark",
+    "footage"
+  ],
+  "screen": {
+    "fps": 24,
+    "brightness": 100,
+    "background": {
+      "type": "video",
+      "file": "assets/aurora-ribbons-loop.mp4",
+      "focus": [
+        0.5,
+        0.45
+      ],
+      "params": {
+        "loop_seconds": 20
+      }
+    },
+    "overlay": {
+      "layout": "gpu",
+      "text": "#FFFFFF",
+      "label": "#FFFFFFEB",
+      "accent": "#7DFFB5",
+      "track": "#7DFFB566",
+      "font": "sans",
+      "warn": "#FF5A5A",
+      "clock": "12h",
+      "outline": "#000000D0"
+    }
+  },
+  "lighting": {
+    "effect": "static",
+    "colors": [
+      "#19E62E"
+    ]
+  }
+}

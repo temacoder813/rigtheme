@@ -52,7 +52,7 @@ FEED = "feed.json"                       # on the builder's website: the latest 
 MAX_FEED = 64 * 1024
 CHECK_EVERY = 24 * 3600                  # the agent asks the builder's website this often
 USER_AGENT = f"RigTheme/{__version__}"
-INSTALLER = ("install_rigtheme.ps1", "reset_hook.cmd", "ResetConfig.xml")
+INSTALLER = ("install_rigtheme.ps1", "reset_hook.cmd", "ResetConfig.xml", "retired_themes.json")
 _SHA256_INFO = bytes.fromhex("3031300d060960864801650304020105000420")
 _NO_WINDOW = 0x08000000 if os.name == "nt" else 0
 _STORED = {".mp4", ".webm", ".jpg", ".jpeg", ".png", ".gif", ".webp", ".zip"}
@@ -450,7 +450,8 @@ def _open(url: str, timeout: float = 15.0):
             return super().redirect_request(req, fp, code, msg, headers, newurl)
     if not _web_ok(url):
         raise UpdateError("updates are only fetched from an https address")
-    opener = urllib.request.build_opener(Careful)
+    from . import net
+    opener = net.opener(Careful)                 # as build_opener, plus a new PC's missing root certificates (net.py)
     return opener.open(urllib.request.Request(url, headers={"User-Agent": USER_AGENT}), timeout=timeout)
 
 

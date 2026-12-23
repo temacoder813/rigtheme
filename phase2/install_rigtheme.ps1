@@ -33,15 +33,88 @@
     this switch nothing changes for PCs that have no light map.
   - -AppDir, -DataDir, -NoSystem: for the bench and the tests only. -NoSystem copies files and does nothing to
     Windows (no tasks, shortcuts, permissions, registry, recovery copy, and no program is stopped or started).
+  - -RepairPermissions: does only one thing: everything in the data folder takes that folder's permissions again,
+    so the owner's app can change it. For a PC that had files put into its data folder by hand (over SSH, say).
+    Every install and every update does this too.
 
   Exit codes: 0 installed, 2 no screen and no lights-only map (with -OnlyWithScreen), anything else failed.
 #>
 param([string]$Source = $PSScriptRoot, [switch]$NoRecovery, [switch]$OnlyWithScreen, [switch]$LightsOnlyWithMap, [switch]$AutoLights,
       [switch]$Update, [string]$AppDir = 'C:\Program Files\RigTheme', [string]$DataDir = (Join-Path $env:ProgramData 'RigTheme'),
-      [switch]$NoSystem)
+      [switch]$NoSystem, [switch]$RepairPermissions)
 $ErrorActionPreference = 'Stop'
 $app = $AppDir
 $data = $DataDir
+
+function Repair-DataPermissions([string]$root) {
+    # BUILTIN\Users (S-1-5-32-545) may modify RigTheme's data folder: the owner's app saves themes and settings there
+    # as the owner. Everything in it takes the folder's permissions, as a fresh copy does. A file or folder MOVED in
+    # from elsewhere on the drive keeps the permissions it had there; one moved in from a staging folder in
+    # ProgramData can be read by the owner but not changed (the Trofeo, 2026-12-21: "i get an error when trying to
+    # save a theme"). So each one is set to inherit again. One folder at a time and never through a link: the
+    # folder is the owner's to write, and this runs as Windows itself.
+    # A file with more than one name on disk (a hard link) is left alone: its other name can be anywhere on the
+    # drive, a Windows file among them, and giving it this folder's permissions would let any user change that
+    # file (security review 2026-12-21, fixed 2026-12-22 for 0.3.1). Each file is held open while it is checked
+    # and reset, so nobody can swap it for such a link in between. Only what does not inherit already is reset.
+    $users = New-Object Security.Principal.SecurityIdentifier 'S-1-5-32-545'
+    $rootAcl = Get-Acl -LiteralPath $root
+    $has = @($rootAcl.Access | Where-Object { -not $_.IsInherited -and $_.AccessControlType -eq 'Allow' -and
+        $_.IdentityReference.Translate([Security.Principal.SecurityIdentifier]) -eq $users -and
+        ($_.FileSystemRights -band [Security.AccessControl.FileSystemRights]::Modify) -eq [Security.AccessControl.FileSystemRights]::Modify -and
+        $_.InheritanceFlags -eq ([Security.AccessControl.InheritanceFlags]'ContainerInherit, ObjectInherit') })
+    if (-not $has) { & icacls $root /grant '*S-1-5-32-545:(OI)(CI)M' /Q | Out-Null }
+    if (-not ('RigThemeLinks' -as [type])) {
+        Add-Type -TypeDefinition @'
+using System.IO;
+using System.Runtime.InteropServices;
+using Microsoft.Win32.SafeHandles;
+public static class RigThemeLinks {
+    [StructLayout(LayoutKind.Sequential)]
+    struct Info { public uint Attr, C1, C2, A1, A2, W1, W2, Vol, SizeHi, SizeLo, Links, IdxHi, IdxLo; }
+    [DllImport("kernel32.dll", SetLastError = true)]
+    static extern bool GetFileInformationByHandle(SafeFileHandle h, out Info i);
+    // How many names the open file has on disk; 0 when it cannot be told.
+    public static uint Names(FileStream f) { Info i; return GetFileInformationByHandle(f.SafeFileHandle, out i) ? i.Links : 0; }
+}
+'@
+    }
+    $skipped = 0
+    $todo = New-Object System.Collections.Generic.Queue[string]
+    $todo.Enqueue($root)
+    while ($todo.Count) {
+        $dir = $todo.Dequeue()
+        foreach ($i in @(Get-ChildItem -LiteralPath $dir -Force -ErrorAction SilentlyContinue)) {
+            $link = [bool]($i.Attributes -band [IO.FileAttributes]::ReparsePoint)
+            if ($i.PSIsContainer -and -not $link) { $todo.Enqueue($i.FullName) }
+            try {
+                $acl = Get-Acl -LiteralPath $i.FullName
+                if (-not $acl.AreAccessRulesProtected -and -not @($acl.Access | Where-Object { -not $_.IsInherited })) { continue }
+            } catch { }                                  # unreadable: checked and reset below like any other
+            if ($i.PSIsContainer -or $link) {
+                # /L: a link has its own permissions reset, never those of what it points at.
+                & icacls $i.FullName /reset /L /C /Q | Out-Null
+                continue
+            }
+            $held = $null
+            try {
+                $held = [IO.File]::Open($i.FullName, 'Open', 'Read', 'Read')     # no one may move or replace it now
+                if ([RigThemeLinks]::Names($held) -eq 1) { & icacls $i.FullName /reset /L /C /Q | Out-Null }
+                else { $skipped++ }
+            } catch { $skipped++ }                       # in use or unreadable: left as it is, tried at the next update
+            finally { if ($held) { $held.Dispose() } }
+        }
+    }
+    if ($skipped) { Write-Warning "permissions: $skipped file(s) left as they were (in use, or with more than one name on disk)" }
+}
+if ($RepairPermissions) {
+    if (-not (Test-Path -LiteralPath $data -PathType Container)) { throw "no RigTheme data folder at $data" }
+    if ((Get-Item -LiteralPath $data -Force).Attributes -band [IO.FileAttributes]::ReparsePoint) { throw "$data is a link to somewhere else; left alone" }
+    Repair-DataPermissions $data
+    Write-Host "permissions: everything in $data takes its permissions again"
+    exit 0
+}
+
 $src = Join-Path $Source 'RigTheme'
 $hasApp = Test-Path (Join-Path $src 'app\rigthemew.exe')
 if (-not $Update -and -not $hasApp) { throw "no RigTheme payload in $Source" }
@@ -109,6 +182,15 @@ if ($OnlyWithScreen -and -not $Update -and -not $screens -and -not $picked -and 
 }
 if (-not $screens -and -not $Update) { Write-Host "mode: lights only (no screen; $maker $board)" }
 
+# ==== CPU temperature helper (added 2026-12-21), part 1 of 2 ========================================================
+# Stop the helper (rigtheme-temp.exe, running as Windows itself) before the program folder is replaced: while it
+# runs, its files and the Python library it shares with RigTheme are in use and the copy below would fail.
+if (-not $NoSystem) {
+    Stop-ScheduledTask -TaskName 'RigTheme-Temp' -ErrorAction SilentlyContinue
+    Get-Process rigtheme-temp -ErrorAction SilentlyContinue | Stop-Process -Force -ErrorAction SilentlyContinue
+}
+# ==== end CPU temperature helper, part 1 ============================================================================
+
 # Stop an earlier copy so its files can be replaced.
 if (-not $NoSystem) {
     Stop-ScheduledTask -TaskName 'RigTheme' -ErrorAction SilentlyContinue
@@ -165,6 +247,28 @@ else {
     $newQuirks = Join-Path $src 'data\devices.json'
     if (Test-Path $newQuirks) { Copy-Item $newQuirks (Join-Path $data 'devices.json') -Force }
 }
+# Themes this PC should not have: the ones RigTheme no longer ships (retired_themes.json, beside this script; the
+# owner, 2026-12-21: "remove all of them", the made-here themes), and on a PC with a screen the lights-only ones
+# (their background is never meant to be seen). A theme the owner made or changed stays.
+$themesDir = Join-Path $data 'themes'
+$drop = @()
+$retiredList = Join-Path $PSScriptRoot 'retired_themes.json'
+if (Test-Path $retiredList) { $drop += @((Get-Content $retiredList -Raw -Encoding UTF8 | ConvertFrom-Json).themes) }
+if ((Test-Path $themesDir) -and -not ((Get-Item -LiteralPath $themesDir -Force).Attributes -band [IO.FileAttributes]::ReparsePoint)) {
+    foreach ($t in Get-ChildItem $themesDir -Directory) {
+        $tj = Join-Path $t.FullName 'theme.json'
+        $tags = @()
+        if (Test-Path $tj) { try { $tags = @((Get-Content $tj -Raw -Encoding UTF8 | ConvertFrom-Json).tags) } catch { continue } }
+        $why = if ($drop -contains $t.Name) { 'no longer shipped' } elseif ($screens -and ($tags -contains 'lights-only')) { 'for PCs without a screen' } else { $null }
+        if (-not $why) { continue }
+        if ($tags -contains 'custom' -or (Test-Path (Join-Path $t.FullName 'theme.orig.json')) -or ($t.Attributes -band [IO.FileAttributes]::ReparsePoint)) {
+            Write-Host "theme $($t.Name): $why, but the owner made or changed it; it stays"
+            continue
+        }
+        Remove-Item -LiteralPath $t.FullName -Recurse -Force
+        Write-Host "theme $($t.Name): removed ($why)"
+    }
+}
 # One payload serves several PC types: put the light map (and owner settings) picked above in place.
 if (Test-Path $builds) {
     if ($picked) {
@@ -193,9 +297,55 @@ if (Test-Path $builds) {
 if (-not $screens -and -not $Update -and -not (Test-Path (Join-Path $data 'hardware.json'))) {
     [IO.File]::WriteAllText((Join-Path $data 'hardware.json'), '{"screen_seen": false}', (New-Object Text.UTF8Encoding $false))
 }
+# ==== PawnIO (added 2026-12-22) =====================================================================================
+# The signed driver through which RigTheme reads the CPU temperature (task RigTheme-Temp) and its lighting server
+# reaches lights on the board's SMBus (RGB memory, some boards' own lights). The owner, 2026-12-22: "pawnio should
+# come with rigtheme", and of how: download it. It is never shipped in RigTheme's own files: PawnIO's setup comes with
+# no licence to hand it on, so a PC that lacks it fetches the official setup from namazso's own GitHub releases
+# (HTTPS only), and runs it only if Windows says it is validly signed by namazso.eu and is at least 2.2.0.0, the
+# version the CustomBuild image installs. Any failure installs nothing and leaves one line in the log.
+$PawnIOSetupUrl = 'https://github.com/namazso/PawnIO.Setup/releases/latest/download/PawnIO_setup.exe'
+function Get-PawnIOSetup([string]$Url, [string]$Dest, [string]$From = '') {
+    # The checked setup's path, or an error saying in a few words why not. $From: a file already here (the tests).
+    if (-not $From) {
+        $u = [Uri]$Url
+        if ($u.Scheme -ne 'https' -or $u.Host -ne 'github.com' -or -not $u.AbsolutePath.StartsWith('/namazso/PawnIO.Setup/releases/')) {
+            throw 'not namazso''s PawnIO release page'
+        }
+        [Net.ServicePointManager]::SecurityProtocol = [Net.ServicePointManager]::SecurityProtocol -bor [Net.SecurityProtocolType]::Tls12
+        try { Invoke-WebRequest -Uri $Url -OutFile $Dest -UseBasicParsing -TimeoutSec 120 -MaximumRedirection 5 }
+        catch { throw 'download failed (no internet?)' }
+        $From = $Dest
+    }
+    $sig = Get-AuthenticodeSignature -LiteralPath $From
+    if ($sig.Status -ne 'Valid') { throw "signature not valid ($($sig.Status))" }
+    if ($sig.SignerCertificate.Subject -notmatch '(^|, )CN=namazso\.eu(,|$)') { throw 'not signed by namazso.eu' }
+    $v = (Get-Item -LiteralPath $From).VersionInfo.FileVersion
+    if (-not ($v -as [version]) -or [version]$v -lt [version]'2.2.0.0') { throw "version $v is older than 2.2.0.0" }
+    return $From
+}
+$pawnNew = $false
 if (-not $NoSystem) {
-    # BUILTIN\Users (S-1-5-32-545) may modify: the picker writes the active theme here.
-    & icacls $data /grant '*S-1-5-32-545:(OI)(CI)M' /T /Q | Out-Null
+    # The same check as the CustomBuild image: the PawnIO service is there or it is not. A PC that has it keeps it.
+    if (Get-Service PawnIO -ErrorAction SilentlyContinue) { Write-Host 'PawnIO: already installed' }
+    else {
+        $pawnDir = Join-Path $app '_pawnio'               # under Program Files: only administrators may change it
+        New-Item -ItemType Directory -Force $pawnDir | Out-Null
+        try {
+            $setup = Get-PawnIOSetup $PawnIOSetupUrl (Join-Path $pawnDir 'PawnIO_setup.exe')
+            $p = Start-Process -FilePath $setup -ArgumentList '-install', '-silent' -Wait -PassThru
+            if (Get-Service PawnIO -ErrorAction SilentlyContinue) { Write-Host 'PawnIO: installed'; $pawnNew = $true }
+            else { Write-Host "PawnIO: not installed (setup exit code $($p.ExitCode))" }
+        }
+        catch { Write-Host "PawnIO: not installed ($($_.Exception.Message))" }
+        finally { Remove-Item -LiteralPath $pawnDir -Recurse -Force -ErrorAction SilentlyContinue }
+    }
+}
+# ==== end PawnIO ====================================================================================================
+if (-not $NoSystem) {
+    # BUILTIN\Users may modify, everything in the folder included: the owner's app saves themes and settings here.
+    if (-not ((Get-Item -LiteralPath $data -Force).Attributes -band [IO.FileAttributes]::ReparsePoint)) { Repair-DataPermissions $data }
+    else { Write-Warning "$data is a link to somewhere else; its permissions were left alone" }
     # Robocopy skips files that are already the same, so an earlier install from an ISO can still have read-only ones.
     & attrib -R (Join-Path $data '*') /S /D | Out-Null
     & attrib -R (Join-Path $app '*') /S /D | Out-Null
@@ -240,8 +390,23 @@ if (-not $NoSystem) {
             -Principal (New-ScheduledTaskPrincipal -UserId 'S-1-5-18' -RunLevel Highest) `
             -Settings (New-ScheduledTaskSettingsSet -AllowStartIfOnBatteries -DontStopIfGoingOnBatteries -MultipleInstances IgnoreNew -ExecutionTimeLimit (New-TimeSpan -Minutes 5)) `
             -Action (New-ScheduledTaskAction -Execute "$env:SystemRoot\System32\WindowsPowerShell\v1.0\powershell.exe" -Argument "-NoProfile -ExecutionPolicy Bypass -File `"$wake`"") | Out-Null
+        # ...and once more, 40 s from now. The Windows image installs RigTheme AFTER the first sign-in, so the sign-in
+        # restart has already been missed and the server started above, seconds after the PC came up, would show red
+        # and green exchanged until the next sign-in (the Cougar fresh from the image, 2026-12-14: "the colors flipped").
+        # The agent shows plain white until that restart (boot_settle), so the wrong colours are never seen.
+        $afterInstall = New-ScheduledTaskTrigger -Once -At (Get-Date).AddSeconds(40)
+        Set-ScheduledTask -TaskName 'RigTheme-Wake' -Trigger @($onWake, $afterSignIn, $afterInstall) | Out-Null
     }
     elseif (-not $Update) { Unregister-ScheduledTask -TaskName 'RigTheme-Wake' -Confirm:$false -ErrorAction SilentlyContinue }
+    # PawnIO came with this run and the lighting server was not started above (an update leaves it alone): it looks
+    # for lights only when it starts, so RigTheme's own is started again to find the memory and other SMBus lights.
+    if ($pawnNew -and -not $hasOrgb -and (Get-ScheduledTask -TaskName 'RigTheme-OpenRGB' -ErrorAction SilentlyContinue)) {
+        Stop-ScheduledTask -TaskName 'RigTheme-OpenRGB' -ErrorAction SilentlyContinue
+        Get-Process OpenRGB -ErrorAction SilentlyContinue | Where-Object { $_.Path -like (Join-Path $app 'OpenRGB\*') } | Stop-Process -Force -ErrorAction SilentlyContinue
+        Start-Sleep -Seconds 2
+        Start-ScheduledTask -TaskName 'RigTheme-OpenRGB' -ErrorAction SilentlyContinue
+        Write-Host 'PawnIO: lighting server started again, to find the lights PawnIO reaches'
+    }
 
     # Updates. The owner opens an update file in the app; this task installs it as Windows itself, because the
     # program folder is not the owner's to write. apply_update.ps1 installs nothing the program has not checked
@@ -322,6 +487,29 @@ if ($Update -and (Test-Path $manifest)) {
     [IO.File]::WriteAllText((Join-Path $app 'release.json'), $rel, $enc)
     if (-not $NoSystem -and (Test-Path (Join-Path $oemCopy 'app'))) { [IO.File]::WriteAllText((Join-Path $oemCopy 'app\release.json'), $rel, $enc) }
 }
+
+# ==== CPU temperature helper (added 2026-12-21), part 2 of 2 ========================================================
+# rigtheme-temp.exe runs as Windows itself from boot. It reads the CPU temperature through the PawnIO driver and
+# shares it with the agent (which runs with the owner's ordinary rights) in memory everyone signed in may read and
+# only Windows itself and administrators may write (rigtheme\cputemp.py). It reads no files but its own and takes
+# no input. Without PawnIO (the image installs it after this script) it waits and looks again; the agent then
+# simply has no CPU temperature, as before.
+if (-not $NoSystem) {
+    $tempExe = Join-Path $app 'rigtheme-temp.exe'
+    if (Test-Path $tempExe) {
+        Register-ScheduledTask -TaskName 'RigTheme-Temp' -Force `
+            -Principal (New-ScheduledTaskPrincipal -UserId 'S-1-5-18' -RunLevel Highest) `
+            -Trigger (New-ScheduledTaskTrigger -AtStartup) `
+            -Settings (New-ScheduledTaskSettingsSet -AllowStartIfOnBatteries -DontStopIfGoingOnBatteries `
+                -ExecutionTimeLimit ([TimeSpan]::Zero) -RestartCount 3 -RestartInterval (New-TimeSpan -Minutes 1) `
+                -MultipleInstances IgnoreNew) `
+            -Action (New-ScheduledTaskAction -Execute $tempExe -WorkingDirectory $app) | Out-Null
+        Start-ScheduledTask -TaskName 'RigTheme-Temp' -ErrorAction SilentlyContinue
+        Write-Host 'CPU temperature helper: task RigTheme-Temp registered and started'
+    }
+    else { Unregister-ScheduledTask -TaskName 'RigTheme-Temp' -Confirm:$false -ErrorAction SilentlyContinue }
+}
+# ==== end CPU temperature helper, part 2 ============================================================================
 
 if (-not $NoSystem) { Start-ScheduledTask -TaskName 'RigTheme' -ErrorAction SilentlyContinue }
 Write-Host "RigTheme $(if ($Update) { 'updated' } else { 'installed' }). Program: $app  Data: $data"

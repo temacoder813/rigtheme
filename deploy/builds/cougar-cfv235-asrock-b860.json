@@ -1,5 +1,5 @@
 {
-  "note": "Bench PC, mapped from a filmed light walk on 2026-12-12. Header 3 feeds a hub: every fan shows lights 0-7, both lit cables run along their length from light 8 (24-pin to 20, GPU to 26), the bottom case bar shows 0-35. Header 2 is the top case bar. Header 1 showed nothing.",
+  "note": "Bench PC, mapped from a filmed light walk on 2026-12-12. Header 3 feeds a hub: every fan shows lights 0-7, both lit cables run along their length from light 8 (24-pin to 20, GPU to 26), the bottom case bar shows 0-35. Header 2 is the top case bar. Header 1 showed nothing. The app's lights picture ('picture' below) was read from the builder's two films of the light test on 2026-12-14 (IMG_2854, IMG_2855): Header 2 lights ONLY the bar on the cooler's radiator, so the 'top case bar' is the cooler's strip. Header 3's hub repeats one signal to three fans with lit hubs (two side, one exhaust), two bottom fans with lit frames, both lit cables, the strip under the overhang (36 lights) and an upright strip beside the side fans. Headers 1 and the RGB header light nothing. Estimated from the film, not counted: 20 lights per bottom fan, 27 on the upright strip; the cooler strip may have fewer than the 32 lights the map drives.",
   "match": {
     "board": "B860 Challenger WiFi White",
     "screen": "1D6B:0126"
@@ -71,6 +71,78 @@
     ],
     "board_effects": false,
     "frames": "device",
-    "fps": 12
+    "fps": 12,
+    "picture": [
+      {
+        "kind": "fan",
+        "zone": "Addressable Header 3/Audio",
+        "start": 0,
+        "leds": 8,
+        "name": "Side fan 1"
+      },
+      {
+        "kind": "fan",
+        "zone": "Addressable Header 3/Audio",
+        "start": 0,
+        "leds": 8,
+        "name": "Side fan 2"
+      },
+      {
+        "kind": "fan",
+        "zone": "Addressable Header 3/Audio",
+        "start": 0,
+        "leds": 8,
+        "name": "Exhaust fan"
+      },
+      {
+        "kind": "fan",
+        "zone": "Addressable Header 3/Audio",
+        "start": 0,
+        "leds": 20,
+        "name": "Bottom fan 1"
+      },
+      {
+        "kind": "fan",
+        "zone": "Addressable Header 3/Audio",
+        "start": 0,
+        "leds": 20,
+        "name": "Bottom fan 2"
+      },
+      {
+        "kind": "board_strimer",
+        "zone": "Addressable Header 3/Audio",
+        "start": 8,
+        "leds": 13,
+        "name": "24-pin cable"
+      },
+      {
+        "kind": "gpu_strimer",
+        "zone": "Addressable Header 3/Audio",
+        "start": 8,
+        "leds": 19,
+        "name": "Graphics card cable"
+      },
+      {
+        "kind": "strip",
+        "zone": "Addressable Header 2",
+        "start": 0,
+        "leds": 32,
+        "name": "Cooler strip"
+      },
+      {
+        "kind": "strip",
+        "zone": "Addressable Header 3/Audio",
+        "start": 0,
+        "leds": 36,
+        "name": "Strip under the overhang"
+      },
+      {
+        "kind": "strip",
+        "zone": "Addressable Header 3/Audio",
+        "start": 0,
+        "leds": 27,
+        "name": "Strip beside the side fans"
+      }
+    ]
   }
 }

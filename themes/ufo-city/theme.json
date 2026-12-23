@@ -2,9 +2,9 @@
   "schema": 1,
   "id": "ufo-city",
   "name": "UFO City, light green",
-  "version": 3,
+  "version": 4,
   "author": "RigTheme (footage from Pixabay)",
-  "license": "Footage: Pixabay Content License, pixabay.com/videos/ufo-spaceship-cityscape-skyscraper-15153 (modified: looped, cropped). Use on builds; do not pass the clip on by itself.",
+  "license": "Footage: Pixabay Content License, pixabay.com/videos/ufo-spaceship-cityscape-skyscraper-15153 (modified: looped, cropped, recoloured). Use on builds; do not pass the clip on by itself.",
   "tags": [
     "green",
     "sci-fi",
@@ -17,7 +17,7 @@
     "brightness": 100,
     "background": {
       "type": "video",
-      "file": "assets/ufo-city-loop.mp4",
+      "file": "assets/ufo-city-green-loop.mp4",
       "focus": [
         0.5,
         0.36
@@ -41,7 +41,7 @@
   "lighting": {
     "effect": "rotate",
     "colors": [
-      "#2BD437"
+      "#19E62E"
     ],
     "speed": 0.4
   }

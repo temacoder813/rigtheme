@@ -47,7 +47,7 @@ def ensure_home() -> Path:
 
 def read_json(path: Path, default):
     try:
-        return json.loads(path.read_text(encoding="utf-8"))
+        return json.loads(path.read_text(encoding="utf-8-sig"))   # -sig: a file saved by Windows PowerShell has a BOM
     except (OSError, ValueError):
         return default
 

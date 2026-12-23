@@ -144,7 +144,11 @@ def no_screen() -> bool:
 
 
 def lights_only(profile: dict | None = None) -> bool:
-    """The owner's app shows the lights only: the build profile says so, or no screen was ever found."""
+    """The owner's app shows the lights only: the build profile says so, or no screen was ever found. A screen
+    the agent has opened wins over the profile: a PC installed as lights-only because its screen was not yet
+    known (a Thermalright Trofeo on 2026-12-20) shows its screen once an update brings the driver."""
+    if note().get("screen_seen") is True:
+        return False
     return bool((profile or {}).get("lights_only")) or no_screen()
 
 

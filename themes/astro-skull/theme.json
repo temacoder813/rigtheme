@@ -1,0 +1,47 @@
+{
+  "schema": 1,
+  "id": "astro-skull",
+  "name": "Skull Astronaut",
+  "version": 1,
+  "author": "RigTheme (footage from Pixabay)",
+  "license": "Footage: Pixabay Content License, pixabay.com/videos/astronaut-skeleton-skull-brain-254815 (modified: the purple middle, looped forward and back). Use on builds; do not pass the clip on by itself.",
+  "tags": [
+    "purple",
+    "skull",
+    "space",
+    "footage",
+    "dark"
+  ],
+  "screen": {
+    "fps": 24,
+    "brightness": 100,
+    "background": {
+      "type": "video",
+      "file": "assets/astro-skull-loop.mp4",
+      "focus": [
+        0.5,
+        0.3
+      ],
+      "params": {
+        "loop_seconds": 11
+      }
+    },
+    "overlay": {
+      "layout": "gpu",
+      "text": "#FFFFFF",
+      "label": "#FFFFFFEB",
+      "accent": "#7DFFB5",
+      "track": "#7DFFB566",
+      "font": "sans",
+      "warn": "#FF5A5A",
+      "clock": "12h",
+      "outline": "#000000D0"
+    }
+  },
+  "lighting": {
+    "effect": "static",
+    "colors": [
+      "#DD00FF"
+    ]
+  }
+}

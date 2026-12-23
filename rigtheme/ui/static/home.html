@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="__THEME__">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -10,107 +10,229 @@
 </head>
 <body>
 <div class="ambient" id="ambient" aria-hidden="true"></div>
-<div class="home">
-  <section class="hero">
+<div class="home" id="home">
+  <!-- The page is three boxes, top to bottom: the preview; the themes to choose from; and, when it is opened,
+       the panel that changes the lights and the screen. The preview's box is the same at every moment: opening
+       the panel takes its room from the themes, never from the preview. -->
+  <!-- 1. the screen, and the lights as they run now -->
+  <section class="hero" aria-label="Preview">
     <div class="fit" id="fit">
-      <div class="screen tall" id="screen"><div class="glass" id="glass"></div></div>
-      <canvas class="lights" id="lights" aria-hidden="true"></canvas>
-    </div>
-  </section>
-  <div>
-    <div class="namerow">
-      <div class="name" id="name" aria-live="polite"></div>
-      <div class="nameacts">
-        <button class="ib" id="edit" data-i="pencil" data-tip="Change this theme: its name, its video, its colours" aria-haspopup="dialog"></button>
-        <button class="ib danger" id="del" data-i="trash" data-tip="Remove this theme (you made it)" hidden></button>
+      <div class="stage" id="stage">
+        <div class="screen tall" id="screen"><div class="glass" id="glass"></div></div>
+        <canvas class="lights" id="lights" role="img" aria-label="Your lights, live" data-tip="Your lights, live"></canvas>
+      </div>
+      <!-- what is running now, right under its picture and its lights, and the way into changing the theme -->
+      <div class="now" role="group" aria-label="Current theme">
+        <div class="name" id="name" aria-live="polite"></div>
+        <div class="facts" id="facts" role="group" aria-label="Theme lights">
+          <button class="fact" id="f-color" data-go="colors" data-tip="Light color&#10;Click to change"><span class="sw"></span><b></b></button>
+          <button class="fact" id="f-fx" data-go="fx" data-tip="Light effect&#10;Click to change"><span class="fi"></span><b></b></button>
+          <button class="fact" id="f-speed" data-go="ls" data-tip="Effect speed&#10;Click to change"><span data-i="speed"></span><b></b></button>
+        </div>
+        <div class="nowacts">
+          <button class="btn" id="adjust" data-i="sliders" aria-controls="console" aria-expanded="false" data-tip="Change light and screen settings"><span id="adjust-t">Lights and screen</span></button>
+          <button class="btn" id="edit" data-i="pencil" data-tip="Edit name, picture and colors" aria-controls="editor">Edit theme</button>
+          <button class="ib danger" id="del" data-i="trash" data-tip="Delete" hidden></button>
+        </div>
       </div>
     </div>
+  </section>
+  <!-- beside the boxes, in the page's own margin -->
+  <div class="util">
+    <button class="ib" id="mode" data-i="moon" role="switch"></button>
+    <button class="ib upd" id="upd" data-i="down" data-tip="Install an update" aria-haspopup="dialog" hidden></button>
+    <button class="ib" id="about" data-i="info" data-tip-press data-tip="About" aria-label="About"></button>
+    <button class="ib help" data-i="help" data-tip-press data-tip="Pick a theme below. Changes show on your PC right away."></button>
+  </div>
+
+  <!-- 2. changing the theme in use. It takes the themes' place: the preview above shows every change as it is
+       made, and the panel below, open for as long as the theme is edited, belongs to this theme. -->
+  <section class="editor" id="editor" aria-labelledby="ed-title" hidden>
+    <div class="edhead">
+      <h2 id="ed-title">Edit theme</h2>
+      <input type="text" id="ed-name" maxlength="40" autocomplete="off" aria-label="Name" data-tip="Theme name">
+      <span class="note grow" id="ed-note" aria-live="polite"></span>
+      <button type="button" class="btn" id="ed-restore" data-i="rotate" data-tip="Back to the original" hidden>Reset</button>
+      <button type="button" class="btn" id="ed-cancel" data-tip="Undo changes and close">Cancel</button>
+      <button type="button" class="btn primary" id="ed-save" data-tip="Save changes">Save</button>
+    </div>
+    <div class="edpanes">
+      <div class="pane" role="group" aria-label="Picture">
+        <div class="prow">
+          <span class="lab">Picture</span>
+          <button type="button" class="btn" id="ed-from" data-i="grid" data-tip="Use another theme's picture">From a theme</button>
+          <button type="button" class="btn" id="ed-pick" data-i="upload">Your own file</button><b id="ed-file"></b>
+          <div class="progress grow" id="ed-busy" hidden><i></i></div>
+        </div>
+        <div class="prow" id="ed-place" role="group" aria-label="Picture position">
+          <label class="lever" id="ed-xl"><span data-i="leftright"></span><span class="lab">Left / right</span><input type="range" id="ed-x" min="0" max="100" step="1" aria-label="Move the picture left or right"><output id="ed-x-n"></output></label>
+          <label class="lever" id="ed-yl"><span data-i="updown"></span><span class="lab">Up / down</span><input type="range" id="ed-y" min="0" max="100" step="1" aria-label="Move the picture up or down"><output id="ed-y-n"></output></label>
+          <label class="lever" data-tip="Zoom in on the picture"><span data-i="zoom"></span><span class="lab">Zoom</span><input type="range" id="ed-z" min="100" max="300" step="1" aria-label="Zoom in on the picture"><output id="ed-z-n"></output></label>
+        </div>
+      </div>
+      <div class="pane" id="ed-cols" role="group" aria-label="Clock and dials">
+        <div class="prow"><span class="lab">Clock and dials</span>
+          <label class="swlab" data-tip="Use the light color for the clock and dials"><button type="button" class="switch" id="ed-match" role="switch"></button><span>Match the lights</span></label>
+          <label class="swlab" id="ed-textl"><button type="button" class="pickc" id="ed-text" aria-label="Text color" aria-haspopup="dialog"></button><span>Text</span></label>
+          <label class="swlab" id="ed-dialsl"><button type="button" class="pickc" id="ed-dials" aria-label="Dial color" aria-haspopup="dialog"></button><span>Dials</span></label>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. the themes to choose from -->
+  <section class="themes" aria-label="Themes">
+    <div class="thead">
+      <span class="lab" id="lookslab" data-tip="Click a color to see its themes">Themes</span>
+      <div class="looks" id="looks" role="group" aria-label="Themes by color"></div>
+      <button class="chip" id="rotate" data-i="slides" role="switch"><span class="long" id="rotate-t"></span><span class="short">Rotate</span></button>
+      <button class="btn" id="rs" data-i="grid" data-tip="Pick which themes rotate, and how often" aria-haspopup="dialog"><span class="long">Choose themes</span><span class="short">Choose</span></button>
+      <span class="grow"></span>
+      <button class="btn add" id="new" data-i="plus" data-tip="Make a theme from your video or picture" aria-haspopup="dialog">New theme</button>
+    </div>
     <div class="traywrap">
-      <button class="ib nav prev" id="prev" data-i="left" aria-label="Earlier themes" hidden></button>
+      <button class="ib nav prev" id="prev" data-i="left" data-tip="Previous themes" aria-label="Previous themes" hidden></button>
       <div class="tray" id="tray" role="listbox" aria-label="Themes"></div>
-      <button class="ib nav next" id="next" data-i="right" aria-label="More themes" hidden></button>
+      <button class="ib nav next" id="next" data-i="right" data-tip="More themes" aria-label="More themes" hidden></button>
+      <div class="trackbar" id="trackbar" data-tip="Drag to scroll the themes" hidden><i></i></div>
     </div>
-  </div>
-  <div class="dock">
-    <div class="looks" id="looks" role="group" aria-label="Colour looks"></div>
-    <button class="ib" id="rotate" data-i="refresh" role="switch"></button>
-    <div class="lcwrap" id="rswrap">
-      <button class="ib" id="rs" data-i="grid" data-tip="Choose each colour's screens" aria-label="Choose each colour's screens" aria-haspopup="true"></button>
-      <div class="pop glassy rows" id="rspop" role="group" aria-label="Screens in the rotation" hidden></div>
+  </section>
+
+  <!-- 4. the panel that changes things on the fly: the levers and the colours, the screen, the effects. Shut
+       until Lights and screen is pressed; it slides open at the bottom and the themes give it the room. -->
+  <section class="console" id="console" aria-labelledby="co-title" hidden>
+   <div class="cin">
+    <div class="chead">
+      <h2 id="co-title">Lights and screen</h2>
+      <span class="note grow" id="co-note"></span>
+      <button type="button" class="btn" id="adjust-x" data-i="down" data-tip="Close this panel">Close</button>
     </div>
-    <div class="lcwrap" id="rdwrap">
-      <button class="ib" id="rd" data-i="layout" data-tip="What the screen shows" aria-label="What the screen shows" aria-haspopup="true"></button>
-      <div class="pop glassy" id="rdpop" role="group" aria-label="What the screen shows" hidden></div>
+    <div class="cpanes">
+    <div class="pane" id="p-lights" role="group" aria-label="Lights">
+      <div class="prow">
+        <button class="switch" id="power" role="switch" data-tip="Lights on or off" aria-label="Lights"></button>
+        <span class="lab" id="lab-lights">Lights</span>
+        <div class="sws" id="colors" role="radiogroup" aria-label="Light color"></div>
+      </div>
+      <div class="prow" id="row2" hidden>
+        <span class="lab">Second color</span>
+        <div class="sws" id="colors2" role="radiogroup" aria-label="Second color"></div>
+      </div>
+      <div class="prow">
+        <label class="lever" data-tip="Light brightness"><span data-i="bulb"></span><span class="lab" id="lab-lb">Brightness</span><input type="range" id="lb" min="5" max="100" step="1" aria-label="Light brightness"><output id="lb-n"></output></label>
+        <label class="lever" data-tip="Effect speed"><span data-i="speed"></span><span class="lab">Speed</span><input type="range" id="ls" min="0" max="100" step="1" aria-label="Effect speed"><output id="ls-n"></output></label>
+      </div>
+      <div class="prow ownrow" role="group" aria-label="My looks">
+        <span class="lab">My looks</span>
+        <div class="sws ownlooks" id="ownlooks"></div>
+        <button type="button" class="chip" id="own-new" data-i="plus" data-tip="Save look&#10;Click to save these lights as a look">Save look</button>
+      </div>
     </div>
-    <label class="ctl" id="sbwrap" data-tip="Screen brightness"><span data-i="sun"></span><input type="range" id="sb" min="5" max="100" step="1" aria-label="Screen brightness"></label>
-    <label class="ctl" data-tip="Light brightness"><span data-i="bulb"></span><input type="range" id="lb" min="5" max="100" step="1" aria-label="Light brightness"></label>
-    <div class="seg" id="fx" role="group" aria-label="Light effect">
-      <button class="ib" data-fx="breathing" data-i="breath" data-tip="Breathing, for this look" aria-label="Breathing"></button>
-      <button class="ib" data-fx="pulse" data-i="pulse" data-tip="Pulsing, for this look" aria-label="Pulsing"></button>
-      <button class="ib" data-fx="static" data-i="strip" data-tip="Steady, for this look" aria-label="Steady"></button>
-      <button class="ib" data-fx="rotate" data-i="fan" data-tip="Rotating, for this look" aria-label="Rotating"></button>
+    <div class="pane" id="p-screen" role="group" aria-label="Screen">
+      <div class="prow">
+        <label class="lever" id="sbwrap" data-tip="Screen brightness&#10;Saved per theme"><span data-i="sun"></span><span class="lab" id="lab-sb">Screen brightness</span><input type="range" id="sb" min="5" max="100" step="1" aria-label="Screen brightness"><output id="sb-n"></output></label>
+      </div>
+      <div class="prow" id="readouts" role="group" aria-label="What the screen shows"></div>
     </div>
-    <div class="lcwrap">
-      <button class="ib" id="lc" data-tip="Light colour, for this look" aria-label="Light colour" aria-haspopup="true"><span class="sw" id="lcsw"></span></button>
-      <div class="pop glassy" id="lcpop" role="group" aria-label="Light colours" hidden></div>
+    <div class="pane fxpane" role="group" aria-label="Light effects">
+      <div class="fxline">
+        <span class="lab" id="lab-fx">Effects</span>
+        <div class="fxrow" id="fx" role="group" aria-label="Light effect"></div>
+      </div>
+      <!-- parts with light effects of their own (a graphics card, memory): one line each, hidden until one is found -->
+      <div class="devs" id="dvwrap" hidden><div class="devlist" id="dvpop" role="group" aria-label="Parts with their own effects"></div></div>
     </div>
-    <label class="ctl" data-tip="Effect speed"><span data-i="speed"></span><input type="range" id="ls" min="0" max="100" step="1" aria-label="Effect speed"></label>
-    <button class="ib" id="power" data-i="power" data-tip="Lights on or off" role="switch"></button>
-  </div>
-  <button class="ib upd" id="upd" data-i="down" data-tip="Install an update your builder sent you" aria-haspopup="dialog" hidden></button>
+    </div>
+   </div>
+  </section>
+  <!-- one part's own lights: opens over the page from the part's button, so nothing below the preview moves -->
+  <div class="pop glassy rows dvpanel" id="dvpanel" role="group" hidden></div>
+
+  <dialog class="wheel glassy" id="wheel" aria-labelledby="wh-title">
+    <h3 id="wh-title">Color</h3>
+    <div class="disc" id="wh-disc" tabindex="0" role="group" aria-label="Color wheel"><i class="mark" id="wh-mark"></i></div>
+    <label class="lever" data-tip="Lighter or darker" data-tip-side="right"><span data-i="sun"></span><input type="range" id="wh-v" min="12" max="100" step="1" aria-label="Lighter or darker"></label>
+    <div class="hexrow"><span class="sw" id="wh-sw"></span><input type="text" id="wh-hex" maxlength="7" spellcheck="false" autocomplete="off" aria-label="Color code" data-tip="Color code, like #45C4FF" data-tip-side="right"><button type="button" class="ib" id="wh-undo" data-i="rotate" data-tip="Undo" hidden></button></div>
+    <div class="note" id="wh-note" aria-live="polite"></div>
+    <div class="acts"><button type="button" class="btn" id="wh-reset" data-i="rotate" data-tip="Use the theme's color" hidden>Theme color</button><span class="grow"></span><button type="button" class="btn primary" id="wh-done">Done</button></div>
+  </dialog>
+
+  <dialog class="maker glassy bgpick" id="bgpick" aria-labelledby="bp-title">
+    <form method="dialog">
+      <h2 id="bp-title">Choose a video or picture</h2>
+      <div class="bpgrid" id="bp-grid" role="listbox" aria-label="Videos and pictures on this PC"></div>
+      <div class="progress" id="bp-busy" hidden><i></i></div>
+      <div class="note" id="bp-note" aria-live="polite"></div>
+      <div class="acts"><button type="button" class="btn" id="bp-own" data-i="upload" data-tip="Pick a file on this PC&#10;Videos use the first minute">Your own file...</button><span class="grow"></span><button type="button" class="btn" id="bp-cancel">Cancel</button></div>
+    </form>
+  </dialog>
+
+  <dialog class="maker glassy" id="ownlk" aria-labelledby="ol-title">
+    <form method="dialog">
+      <h2 id="ol-title">Save look</h2>
+      <label class="fld"><span>Name</span><input type="text" id="ol-name" maxlength="24" autocomplete="off" spellcheck="false"></label>
+      <div class="note" id="ol-note" aria-live="polite"></div>
+      <div class="acts"><button type="button" class="btn" id="ol-del" hidden>Delete</button><span class="grow"></span><button type="button" class="btn" id="ol-cancel">Cancel</button><button type="button" class="btn primary" id="ol-save">Save</button></div>
+    </form>
+  </dialog>
   <dialog class="maker glassy" id="updater" aria-labelledby="up-title">
     <form method="dialog">
       <h2 id="up-title">Update RigTheme</h2>
-      <button type="button" class="drop" id="up-pick" data-tip="The file your builder sent you. Its name ends in .rtupdate"><span data-i="down"></span><b id="up-file"></b></button>
+      <button type="button" class="drop" id="up-pick" data-tip="Pick the update file (.rtupdate)"><span data-i="down"></span><b id="up-file"></b></button>
       <div class="upinfo" id="up-info" hidden><b id="up-ver"></b><span id="up-notes"></span></div>
       <div class="swrow" id="up-online" hidden>
-        <label class="swlab" data-tip="Once a day RigTheme asks your builder's website whether there is an update. Nothing about you or this PC is sent, and nothing installs until you press Install."><button type="button" class="switch" id="up-look" role="switch"></button><span>Look for updates online</span></label>
-        <button type="button" class="btn" id="up-now" data-tip="Ask your builder's website now">Check now</button>
+        <label class="swlab" data-tip="Checks once a day. Nothing installs without you."><button type="button" class="switch" id="up-look" role="switch"></button><span>Check for updates online</span></label>
+        <button type="button" class="btn" id="up-now" data-tip="Check for an update now">Check now</button>
       </div>
       <div class="progress" id="up-busy" hidden><i></i></div>
       <div class="note" id="up-note" aria-live="polite"></div>
       <div class="acts"><button type="button" class="btn" id="up-cancel">Close</button><button type="button" class="btn primary" id="up-go" disabled>Install</button></div>
     </form>
   </dialog>
-  <button class="ib add" id="new" data-i="plus" data-tip="Make a theme from your own video" aria-haspopup="dialog"></button>
+  <dialog class="maker glassy wxset" id="wx" aria-labelledby="wx-title">
+    <form method="dialog">
+      <h2 id="wx-title">Weather</h2>
+      <div class="wxq" id="wx-q" aria-live="polite"></div>
+      <label class="fld" id="wx-typel" hidden><span>Town or ZIP</span><input type="text" id="wx-text" maxlength="60" autocomplete="off" spellcheck="false" placeholder="Springfield, IL or 62701"></label>
+      <div class="wxlist" id="wx-list" role="listbox" aria-label="Places" hidden></div>
+      <div class="progress" id="wx-busy" hidden><i></i></div>
+      <div class="note" id="wx-note" aria-live="polite"></div>
+      <div class="acts"><button type="button" class="btn" id="wx-off">No thanks</button><button type="button" class="btn" id="wx-here" data-i="pin" hidden>Find my town</button><span class="grow"></span><button type="button" class="btn" id="wx-change">Other town</button><button type="button" class="btn" id="wx-cancel" hidden>Cancel</button><button type="button" class="btn primary" id="wx-yes">Yes</button></div>
+    </form>
+  </dialog>
   <dialog class="maker glassy" id="maker" aria-labelledby="mk-title">
     <form method="dialog">
       <h2 id="mk-title">New theme</h2>
       <button type="button" class="drop" id="mk-pick"><span data-i="upload"></span><b id="mk-file"></b></button>
       <label class="fld"><span>Name</span><input type="text" id="mk-name" maxlength="40" placeholder="My theme" autocomplete="off"></label>
-      <div class="fld"><span>Light colour</span><div class="swrow" id="mk-colors" role="radiogroup" aria-label="Light colour"></div></div>
+      <div class="fld"><span>Light color</span><div class="swrow" id="mk-colors" role="radiogroup" aria-label="Light color"></div></div>
       <div class="progress" id="mk-busy" hidden><i></i></div>
       <div class="note" id="mk-note" aria-live="polite"></div>
       <div class="acts"><button type="button" class="btn" id="mk-cancel">Cancel</button><button type="button" class="btn primary" id="mk-go" disabled>Make theme</button></div>
     </form>
   </dialog>
-  <dialog class="maker editor glassy" id="editor" aria-labelledby="ed-title">
+  <dialog class="maker glassy rotor" id="rotor" aria-labelledby="ro-title">
     <form method="dialog">
-      <h2 id="ed-title">Edit theme</h2>
-      <div class="prev"><img id="ed-img" alt=""></div>
-      <label class="fld"><span>Name</span><input type="text" id="ed-name" maxlength="40" autocomplete="off"></label>
-      <div class="fld"><span>Video or picture</span>
-        <div class="filerow"><button type="button" class="btn" id="ed-pick" data-i="upload">Replace</button><b id="ed-file"></b></div>
+      <h2 id="ro-title">Rotating themes</h2>
+      <div class="rohead">
+        <label class="swlab" data-tip="Switch to the next color on a timer"><button type="button" class="switch" id="ro-on" role="switch"></button><span>Rotate colors</span></label>
+        <div class="fld rotime" id="ro-time" role="group" aria-label="How often"></div>
       </div>
-      <div class="fld" id="ed-place"><span>Where it sits</span>
-        <label class="ctl" data-tip="Move it left or right"><span data-i="leftright"></span><input type="range" id="ed-x" min="0" max="100" step="1" aria-label="Left or right"></label>
-        <label class="ctl" data-tip="Move it up or down"><span data-i="updown"></span><input type="range" id="ed-y" min="0" max="100" step="1" aria-label="Up or down"></label>
-        <label class="ctl" data-tip="Zoom in"><span data-i="zoom"></span><input type="range" id="ed-z" min="100" max="300" step="1" aria-label="Zoom"></label>
-      </div>
-      <div class="fld" id="ed-cols"><span>Readout colours</span>
-        <div class="swrow">
-          <label class="swlab" data-tip="The clock and the dials take their colour from the light colour. Switch this off to pick your own."><button type="button" class="switch" id="ed-match" role="switch"></button><span>Match the lights</span></label>
-          <label class="swlab" data-tip="The clock, the numbers and the words"><input type="color" id="ed-text"><span>Numbers</span></label>
-          <label class="swlab" data-tip="The dials and bars"><input type="color" id="ed-dials"><span>Dials</span></label>
-        </div>
-      </div>
-      <div class="progress" id="ed-busy" hidden><i></i></div>
-      <div class="note" id="ed-note" aria-live="polite"></div>
-      <div class="acts"><button type="button" class="btn" id="ed-restore" data-i="rotate" data-tip="Back to this theme as it came with the PC" hidden>Original</button><span class="grow"></span>
-        <button type="button" class="btn" id="ed-cancel">Cancel</button><button type="button" class="btn primary" id="ed-save">Save</button></div>
+      <div class="note" id="ro-note" aria-live="polite"></div>
+      <div class="rolist" id="ro-list"></div>
+      <div class="acts"><span class="note grow" id="ro-sum"></span><button type="button" class="btn primary" id="ro-done" data-tip="Changes save right away">Done</button></div>
     </form>
   </dialog>
-  <button class="ib help" data-i="help" data-tip="Pick a look, or press a colour. It changes on your PC right away and stays after a restart."></button>
+  <dialog class="maker glassy lit" id="lit" aria-labelledby="lt-title">
+    <form method="dialog">
+      <h2 id="lt-title">Add a lit part</h2>
+      <ol class="ltsteps" id="lt-steps" aria-label="Steps"></ol>
+      <div class="ltbody" id="lt-body"></div>
+      <div class="progress" id="lt-busy" hidden><i></i></div>
+      <div class="note" id="lt-note" aria-live="polite"></div>
+      <div class="acts"><button type="button" class="btn" id="lt-back" data-tip="Previous step">Back</button><span class="grow"></span><button type="button" class="btn" id="lt-cancel" data-tip="Close without adding">Cancel</button><button type="button" class="btn primary" id="lt-next">Next</button></div>
+    </form>
+  </dialog>
 </div>
 <script src="/static/common.js"></script>
 <script src="/static/home.js"></script>

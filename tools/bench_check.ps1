@@ -38,13 +38,17 @@ function Usb-Device([string]$Id) { Get-PnpDevice -PresentOnly | Where-Object { $
 
 function Look {
     '--- what this PC has (found by RigTheme, not listed by hand)'
-    @(& "$app\rigtheme.exe" hardware 2>&1) | ForEach-Object { "  $_" }
+    $hw = @(& "$app\rigtheme.exe" hardware 2>&1)
+    $hw | ForEach-Object { "  $_" }
+    # A PC with no screen is a lights-only PC: nothing to plug in and nothing to feed (found on the Gigabyte PC, 2026-12-14).
+    $noScreen = [bool]($hw | Where-Object { "$_" -match 'runs the lights only' })
     '--- screen'
+    if ($noScreen) { '  (this PC has no screen: RigTheme runs the lights only)' }
     $det = @(& "$app\rigtheme.exe" detect 2>&1 | Where-Object { "$_" -match '\(driver \w+\)' })
     $short = ($det | ForEach-Object { ("$_" -split '\s+on\s+')[0] }) -join '; '
-    Check 'a RigTheme screen is plugged in and has a driver' ($det.Count -gt 0) $short
+    if (-not $noScreen) { Check 'a RigTheme screen is plugged in and has a driver' ($det.Count -gt 0) $short }
     Check 'the agent is running' ([bool](Get-Process rigthemew -ErrorAction SilentlyContinue) -and (Get-ScheduledTask RigTheme -ErrorAction SilentlyContinue).State -eq 'Running')
-    Check 'the screen is being fed' (Wait-For { Screen-Fed } 60) "theme $((Status).theme)"
+    if (-not $noScreen) { Check 'the screen is being fed' (Wait-For { Screen-Fed } 60) "theme $((Status).theme)" }
     '--- lights'
     if (Test-Path "$app\OpenRGB\OpenRGB.exe") {
         Check 'the lighting server is running and listening' ((Get-ScheduledTask RigTheme-OpenRGB).State -eq 'Running' -and [bool](Get-NetTCPConnection -LocalPort 6742 -State Listen -ErrorAction SilentlyContinue))
@@ -62,7 +66,8 @@ function Look {
     Check 'the program can take an update file' ($can -and (Test-Path "$app\apply_update.ps1"))
     $sd = ''
     try { $svc = New-Object -ComObject Schedule.Service; $svc.Connect(); $sd = $svc.GetFolder('\').GetTask('RigTheme-Update').GetSecurityDescriptor(4) } catch { }
-    Check 'the update task is there and the owner may start it' ($sd -match 'GRGX;;;BU') $(if (-not $sd) { 'no task RigTheme-Update' } elseif ($sd -notmatch 'GRGX;;;BU') { 'the app will ask Windows for permission each time' } else { '' })
+    $may = '\(A;[^;]*;(GRGX|FRFX|0x1200a9);;;BU\)'      # "read and run" for Users: Windows spells the same right three ways
+    Check 'the update task is there and the owner may start it' ($sd -match $may) $(if (-not $sd) { 'no task RigTheme-Update' } elseif ($sd -notmatch $may) { 'the app will ask Windows for permission each time' } else { '' })
     $opens = (Get-ItemProperty 'HKLM:\Software\Classes\RigTheme.Update\shell\open\command' -ErrorAction SilentlyContinue).'(default)'
     Check 'an update file opens in RigTheme when double-clicked' ("$opens" -like "*rigthemew.exe*--update*")
     '--- cooler maker''s program (AIO screen and ring light)'

@@ -41,7 +41,7 @@
   "lighting": {
     "effect": "wave",
     "colors": [
-      "#7CCBFF",
+      "#0B9DFF",
       "#FFFFFF"
     ],
     "speed": 0.35

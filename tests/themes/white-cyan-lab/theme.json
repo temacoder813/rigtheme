@@ -1,0 +1,54 @@
+{
+  "schema": 1,
+  "id": "white-cyan-lab",
+  "name": "White and Cyan Lab",
+  "version": 1,
+  "author": "RigTheme starter set",
+  "license": "CC0-1.0 (generated background, original palette)",
+  "tags": [
+    "white-build",
+    "cyan",
+    "light"
+  ],
+  "screen": {
+    "fps": 24,
+    "brightness": 85,
+    "background": {
+      "type": "generated",
+      "generator": "grid",
+      "params": {
+        "color": "#F5FAFC",
+        "line": "#DCEFF5",
+        "scan": "#00B8D9",
+        "spacing": 0.08,
+        "scan_seconds": 6,
+        "loop_seconds": 12
+      }
+    },
+    "overlay": {
+      "layout": "gauges",
+      "text": "#0F2A33",
+      "label": "#5B8996",
+      "accent": "#00B8D9",
+      "track": "#0F2A3322",
+      "font": "display",
+      "warn": "#FF4D6D"
+    }
+  },
+  "lighting": {
+    "effect": "static",
+    "colors": [
+      "#E6FCFF"
+    ],
+    "speed": 0.4,
+    "zones": {
+      "strip": {
+        "effect": "chase",
+        "colors": [
+          "#5FE3FF",
+          "#00B8D9"
+        ]
+      }
+    }
+  }
+}

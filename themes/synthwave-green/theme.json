@@ -1,0 +1,49 @@
+{
+  "schema": 1,
+  "id": "synthwave-green",
+  "name": "Synthwave, emerald green",
+  "version": 1,
+  "author": "RigTheme (footage from Pixabay)",
+  "license": "Footage: Pixabay Content License, pixabay.com/videos/sunset-sun-mountain-wireframe-grid-35889 (modified: grid recoloured green). Use on builds; do not pass the clip on by itself.",
+  "tags": [
+    "green",
+    "synthwave",
+    "retro",
+    "neon",
+    "footage",
+    "calm",
+    "emerald green"
+  ],
+  "screen": {
+    "fps": 24,
+    "brightness": 100,
+    "background": {
+      "type": "video",
+      "file": "assets/synthwave-green-loop.mp4",
+      "focus": [
+        0.5,
+        0.32
+      ],
+      "params": {
+        "loop_seconds": 10
+      }
+    },
+    "overlay": {
+      "layout": "gpu",
+      "text": "#FFFFFF",
+      "label": "#FFFFFFEB",
+      "accent": "#7DFFB5",
+      "track": "#7DFFB566",
+      "font": "sans",
+      "warn": "#FF5A5A",
+      "clock": "12h",
+      "outline": "#000000D0"
+    }
+  },
+  "lighting": {
+    "effect": "static",
+    "colors": [
+      "#009E10"
+    ]
+  }
+}

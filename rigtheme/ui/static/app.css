@@ -1,16 +1,32 @@
 /* RigTheme UI. One stylesheet for Studio and Home.
-   Everything is vector or rendered at the display's pixel density, so it stays sharp at any scaling. */
+   Everything is vector or rendered at the display's pixel density, so it stays sharp at any scaling.
+
+   Dark and light: the colours below are the light app. The dark app is the same names with other values.
+   Windows decides which one shows (prefers-color-scheme) until the owner chooses; the choice is put on the
+   page as <html data-theme="dark|light"> and wins over Windows. The dark values are therefore written twice:
+   once for the choice, once for Windows. Keep the two blocks the same. */
 :root {
-  --bg: #F2F3F6; --surface: #FFFFFF; --sunk: #F7F8FA; --line: #E3E6EB; --ink: #131720; --mute: #667080; --faint: #A3ABB7;
-  --accent: #2B6CFF; --danger: #D93A4A; --ok: #1E9E6A; --warn: #C98A00;
+  --bg: #ECEEF2; --surface: #FFFFFF; --sunk: #F4F5F8; --line: #DDE1E7; --ink: #131720; --mute: #566070; --faint: #A3ABB7;
+  --accent: #2B6CFF; --accent-ink: #1F55D6; --on-accent: #FFFFFF; --danger: #C92F40; --ok: #1E9E6A; --warn: #C98A00;
+  --tip-bg: #1B1F27; --tip-ink: #F2F4F7;
   --r: 14px; --r-s: 9px;
   --shadow: 0 1px 2px rgba(16, 24, 40, .05), 0 10px 30px rgba(16, 24, 40, .07);
   --bezel: #0B0D11;
-  color-scheme: light dark;
+  color-scheme: light;
+}
+:root[data-theme="dark"] {
+  --bg: #0B0D12; --surface: #161A21; --sunk: #10131A; --line: #272D38; --ink: #EDF0F4; --mute: #9BA5B3; --faint: #596270;
+  --danger: #FF6B7B; --tip-bg: #EDF0F4; --tip-ink: #131720;
+  --shadow: 0 1px 2px rgba(0, 0, 0, .4), 0 12px 32px rgba(0, 0, 0, .35); --bezel: #000;
+  color-scheme: dark;
 }
 @media (prefers-color-scheme: dark) {
-  :root { --bg: #0D1015; --surface: #161A21; --sunk: #11141A; --line: #252B35; --ink: #EDF0F4; --mute: #97A1AF; --faint: #596270;
-          --shadow: 0 1px 2px rgba(0, 0, 0, .4), 0 12px 32px rgba(0, 0, 0, .35); --bezel: #000; }
+  :root:not([data-theme="light"]) {
+    --bg: #0B0D12; --surface: #161A21; --sunk: #10131A; --line: #272D38; --ink: #EDF0F4; --mute: #9BA5B3; --faint: #596270;
+    --danger: #FF6B7B; --tip-bg: #EDF0F4; --tip-ink: #131720;
+    --shadow: 0 1px 2px rgba(0, 0, 0, .4), 0 12px 32px rgba(0, 0, 0, .35); --bezel: #000;
+    color-scheme: dark;
+  }
 }
 * { box-sizing: border-box; }
 html, body { height: 100%; }
@@ -18,15 +34,14 @@ body { margin: 0; background: var(--bg); color: var(--ink); overflow: hidden; us
        font: 14px/1.4 "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
 button, input, select { font: inherit; color: inherit; }
 svg.i { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; flex: none; }
-:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
 .hidden { display: none !important; }
 
 /* ---- tooltip: the only place help text lives ---- */
-#tip { position: fixed; z-index: 100; max-width: 260px; padding: 7px 10px; border-radius: 8px; pointer-events: none;
-       background: #1B1F27; color: #F2F4F7; font-size: 12.5px; line-height: 1.35; opacity: 0; transform: translateY(2px);
+#tip { position: fixed; inset: auto; margin: 0; border: 0; overflow: visible; z-index: 100; max-width: 260px; padding: 7px 10px; border-radius: 8px; pointer-events: none; white-space: pre-line;
+       background: var(--tip-bg); color: var(--tip-ink); font-size: 12.5px; line-height: 1.35; opacity: 0; transform: translateY(2px);
        transition: opacity .12s, transform .12s; box-shadow: 0 6px 20px rgba(0, 0, 0, .25); }
 #tip.on { opacity: 1; transform: none; }
-@media (prefers-color-scheme: dark) { #tip { background: #EDF0F4; color: #131720; } }
 
 /* ---- controls ---- */
 .btn { display: inline-flex; align-items: center; gap: 8px; height: 36px; padding: 0 14px; border-radius: 10px; border: 1px solid var(--line);
@@ -36,10 +51,14 @@ svg.i { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-widt
 .btn.primary { background: var(--accent); border-color: transparent; color: var(--on-accent, #fff); }
 .btn.primary:hover { filter: brightness(1.06); }
 .btn:disabled { opacity: .45; cursor: default; }
+.btn.small { height: 28px; padding: 0 10px 0 8px; font-size: 12.5px; border-radius: 9px; gap: 6px; }
+.btn.small svg.i { width: 15px; height: 15px; }
+.btn.armed, .btn.armed:hover { color: #fff; background: #C92F40; border-color: transparent; }
+h3 { margin: 0; font: 600 14px/1.3 "Segoe UI Variable Display", "Segoe UI", sans-serif; }
 .ib { display: inline-grid; place-items: center; width: 36px; height: 36px; border-radius: 10px; border: 0; background: transparent;
       color: var(--mute); cursor: pointer; position: relative; transition: background .12s, color .12s; }
 .ib:hover { background: color-mix(in srgb, var(--ink) 7%, transparent); color: var(--ink); }
-.ib.on { color: var(--accent); background: color-mix(in srgb, var(--accent) 12%, transparent); }
+.ib.on { color: var(--accent-ink); background: color-mix(in srgb, var(--accent) 14%, transparent); }
 .ib:disabled { opacity: .35; cursor: default; background: none; }
 .ib.danger:hover { color: var(--danger); }
 .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--faint); flex: none; }
@@ -55,9 +74,9 @@ svg.i { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-widt
 
 input[type=range] { -webkit-appearance: none; appearance: none; width: 100%; height: 22px; background: none; margin: 0; cursor: pointer; }
 input[type=range]::-webkit-slider-runnable-track { height: 4px; border-radius: 4px;
-  background: linear-gradient(to right, var(--accent) var(--fill, 50%), var(--line) var(--fill, 50%)); }
+  background: linear-gradient(to right, var(--accent) var(--fill, 50%), color-mix(in srgb, var(--ink) 46%, var(--surface)) var(--fill, 50%)); }
 input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 16px; height: 16px; margin-top: -6px; border-radius: 50%;
-  background: var(--surface); border: 1px solid var(--line); box-shadow: 0 1px 4px rgba(16, 24, 40, .25); }
+  background: #fff; border: 1px solid var(--line); box-shadow: 0 1px 4px rgba(16, 24, 40, .35); }
 input[type=range]:disabled { opacity: .35; cursor: default; }
 input[type=text], input[type=number], input[type=password] { height: 36px; border-radius: 10px; border: 1px solid var(--line); background: var(--sunk);
   padding: 0 12px; width: 100%; user-select: text; }
@@ -67,10 +86,10 @@ input[type=text]:focus, input[type=number]:focus, input[type=password]:focus { o
 .swatch::-webkit-color-swatch-wrapper { padding: 0; } .swatch::-webkit-color-swatch { border: 0; border-radius: 50%; }
 .swatches { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
 .swatches .ib { width: 28px; height: 28px; border-radius: 50%; }
-.switch { width: 38px; height: 22px; border-radius: 22px; background: var(--line); border: 0; cursor: pointer; position: relative; transition: background .15s; flex: none; }
+.switch { width: 38px; height: 22px; border-radius: 22px; background: var(--faint); border: 0; cursor: pointer; position: relative; transition: background .15s; flex: none; }
 .switch::after { content: ""; position: absolute; left: 3px; top: 3px; width: 16px; height: 16px; border-radius: 50%; background: #fff;
                  box-shadow: 0 1px 3px rgba(0, 0, 0, .3); transition: transform .15s; }
-.switch.on { background: var(--accent); } .switch.on::after { transform: translateX(16px); }
+.switch.on { background: var(--accent); } .switch.on::after { transform: translateX(16px); background: var(--on-accent, #fff); }
 
 /* ---- the screen preview and the lights under it ---- */
 .screen { background: var(--bezel); border-radius: calc(var(--bz, 18px)); padding: calc(var(--bz, 18px) * .45); box-shadow: var(--shadow), 0 0 0 1px rgba(255, 255, 255, .06) inset;
@@ -81,10 +100,12 @@ input[type=text]:focus, input[type=number]:focus, input[type=password]:focus { o
 canvas.lights { display: block; width: 100%; background: var(--bezel); border-radius: 18px; box-shadow: 0 0 0 1px rgba(255, 255, 255, .06) inset; }
 
 /* ---- toast ---- */
-#toast { position: fixed; left: 50%; bottom: 26px; transform: translate(-50%, 20px); padding: 10px 16px; border-radius: 12px; background: #1B1F27;
-         color: #fff; font-weight: 600; opacity: 0; transition: all .2s; z-index: 90; pointer-events: none; display: flex; gap: 8px; align-items: center; }
+#toast { position: fixed; inset: auto auto 26px 50%; margin: 0; border: 0; overflow: visible; max-width: min(560px, 92vw); transform: translate(-50%, 20px); padding: 10px 16px; border-radius: 12px;
+         background: var(--tip-bg); color: var(--tip-ink); font-weight: 600; opacity: 0; transition: opacity .2s, transform .2s; z-index: 90; pointer-events: none; gap: 8px; align-items: center;
+         box-shadow: 0 8px 28px rgba(0, 0, 0, .35); }
+#toast:popover-open, #toast:not([popover]) { display: flex; }
 #toast.on { opacity: 1; transform: translate(-50%, 0); }
-#toast.bad { background: var(--danger); }
+#toast.bad { background: #C92F40; color: #fff; }
 
 /* =====================  STUDIO  ===================== */
 .studio { display: grid; grid-template-columns: 60px minmax(0, 1fr); grid-template-rows: minmax(0, 1fr); height: 100%; }
@@ -120,14 +141,15 @@ canvas.lights { display: block; width: 100%; background: var(--bezel); border-ra
 .seg { display: inline-flex; background: color-mix(in srgb, var(--ink) 6%, transparent); border-radius: 10px; padding: 3px; gap: 2px; }
 .seg .ib { width: 32px; height: 30px; border-radius: 8px; }
 .seg .ib.on { background: var(--surface); color: var(--ink); box-shadow: 0 1px 3px rgba(16, 24, 40, .14); }
-.canvas, .home .fit { display: grid; grid-template-rows: auto auto; align-content: center; justify-items: center; gap: 20px; overflow: hidden; }
-.canvas canvas.lights, .home .fit canvas.lights { width: min(100%, 400px); height: 80px; }
+.seg .ib:disabled { opacity: .35; }
+.canvas { display: grid; grid-template-rows: auto auto; align-content: center; justify-items: center; gap: 20px; overflow: hidden; }
+.canvas canvas.lights { width: min(100%, 400px); height: 80px; }
 .canvas { flex: 1; min-height: 0; padding: 6px 28px 22px; position: relative; }
 
 .inspector { border-left: 1px solid var(--line); overflow-y: auto; background: var(--surface); padding: 8px 18px 28px; }
 .group { padding: 16px 0; border-bottom: 1px solid var(--line); display: grid; gap: 14px; }
 .group:last-child { border-bottom: 0; }
-.group > h3 { margin: 0; font-size: 11.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--faint); font-weight: 700; display: flex; align-items: center; gap: 8px; }
+.group > h3 { margin: 0; font-size: 11.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--mute); font-weight: 700; display: flex; align-items: center; gap: 8px; }
 .group > h3 .grow { flex: 1; }
 .row { display: grid; grid-template-columns: 22px 1fr; gap: 12px; align-items: center; min-height: 28px; }
 .row > svg.i, .row > .lead { color: var(--mute); justify-self: center; }
@@ -140,7 +162,7 @@ canvas.lights { display: block; width: 100%; background: var(--bezel); border-ra
 .vsep { width: 1px; height: 18px; background: var(--line); flex: none; }
 .file { font-size: 13px; color: var(--mute); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; flex: 1; }
 [aria-disabled=true] { opacity: .38; cursor: default !important; }
-.ib.armed, .ib.armed:hover { color: #fff !important; background: var(--danger) !important; }
+.ib.armed, .ib.armed:hover { color: #fff !important; background: #C92F40 !important; }
 pre.log { margin: 0; font: 12px/1.45 Consolas, monospace; color: var(--mute); white-space: pre-wrap; max-height: 160px; overflow: auto; user-select: text; }
 
 /* build + ship */
@@ -167,99 +189,261 @@ pre.log { margin: 0; font: 12px/1.45 Consolas, monospace; color: var(--mute); wh
        box-shadow: var(--shadow); padding: 16px; display: grid; gap: 12px; z-index: 50; }
 .pop .line { display: flex; gap: 8px; align-items: center; }
 
-/* =====================  HOME  ===================== */
-.home { display: grid; grid-template-rows: minmax(0, 1fr) auto auto; grid-template-columns: minmax(0, 1fr); height: 100%; position: relative; }
-.ambient { position: fixed; inset: -12%; background-size: cover; background-position: center; filter: blur(70px) saturate(1.25); opacity: .55; z-index: -1;
+/* =====================  HOME  =====================
+   Three boxes, one for each thing the page does, each nine tenths of the window wide with a twentieth free on
+   either side. Top: the preview (the screen, the lights, what is running now). Under it: the themes to choose
+   from. At the bottom, once Lights and screen is pressed: the panel that changes things on the fly. The
+   preview's size comes from the window's width alone, so it is the same whether the panel is open or shut;
+   the themes take the height that is left, and the page scrolls only when the window is too short for all. */
+.home { height: 100%; overflow: hidden auto; display: flex; flex-direction: column; gap: 10px; padding: 12px 0 12px; position: relative; scrollbar-width: thin; }
+/* Measured from the window, not from the page: a scroll bar that comes when the panel opens moves nothing. */
+.home > section { width: 90vw; margin-left: 5vw; flex-shrink: 0; }
+.home .hero, .themes, .editor, .console { background: color-mix(in srgb, var(--surface) 86%, transparent); backdrop-filter: blur(22px); border-radius: 18px;
+  border: 1px solid color-mix(in srgb, var(--line) 75%, transparent); padding: 10px 14px; min-width: 0; }
+/* Inside a box the groups are tinted, not boxed again. */
+.console .pane, .editor .pane { background: color-mix(in srgb, var(--ink) 5%, transparent); backdrop-filter: none; border: 0; border-radius: 12px; }
+.ambient { position: fixed; inset: -12%; background-size: cover; background-position: center; filter: blur(70px) saturate(1.25); opacity: .62; z-index: -1;
            transition: background-image .6s; }
-.ambient::after { content: ""; position: absolute; inset: 0; background: color-mix(in srgb, var(--bg) 55%, transparent); }
-.home .hero { min-height: 0; padding: 34px 40px 6px; }
-.home .hero .fit { width: 100%; height: 100%; min-height: 0; }
-.home .name { text-align: center; font: 600 17px/1.2 "Segoe UI Variable Display", "Segoe UI", sans-serif; padding: 2px 0 12px; min-height: 35px; }
+.ambient::after { content: ""; position: absolute; inset: 0; background: color-mix(in srgb, var(--bg) 60%, transparent); }
+.glassy { background: color-mix(in srgb, var(--surface) 88%, transparent); backdrop-filter: blur(22px); border: 1px solid color-mix(in srgb, var(--line) 75%, transparent);
+          border-radius: 18px; }
+.grow { flex: 1; }
+.ib[hidden], .btn[hidden], .progress[hidden] { display: none; }
+
+/* 1. the preview */
+/* The preview's box holds the screen and the lights (the stage) and, right under them, the theme's name and
+   details. A wide screen fills the box from side to side and the box is as tall as that makes it; a tall or
+   square screen, and a PC with lights only, get a height from the window (--stage-h, set by the page). */
+.home .hero { flex: none; position: relative; display: grid; }
+.home .fit { width: 100%; min-width: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; }
+.home .stage { width: 100%; min-height: 0; flex: none; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; }
+.home .fit.side .stage { flex-direction: row; gap: 22px; }
+/* --want and --more come from the lights preview: a PC with many fans, cables and parts gets a wider, taller plate. */
+.home .fit canvas.lights { width: 100%; --grow: min(var(--more, 0px), max(0px, 100vh - 700px)); height: clamp(calc(62px + var(--grow)), calc(13vh - 22px + var(--grow)), calc(140px + var(--grow))); flex: none; border-radius: 14px; }
+.home .fit.side canvas.lights { width: min(34%, 250px); height: calc(150px + 3 * var(--more, 0px)); max-height: var(--stage-h, 300px); border-radius: 18px; }
+/* A wide screen in a wide window (home.js, BESIDE_MIN): the screen on the left, the lights fill the rest of the row. */
+.home .fit.side.beside canvas.lights { flex: 1 1 0; width: auto; min-width: 0; height: var(--stage-h, 240px); max-height: none; }
 .home .glass { background-size: cover; background-position: center; transition: filter .15s; }
-.tray { display: flex; gap: 12px; overflow-x: auto; padding: 6px 40px 14px; scroll-snap-type: x proximity; justify-content: safe center; scrollbar-width: none; }
-.tray::-webkit-scrollbar { display: none; }
-.traywrap { position: relative; }
-.traywrap .nav { position: absolute; top: calc(50% - 4px); transform: translateY(-50%); z-index: 2; border-radius: 50%;
-                 background: color-mix(in srgb, var(--surface) 92%, transparent); box-shadow: 0 1px 8px rgba(16, 24, 40, .22); color: var(--ink); }
-.traywrap .nav.prev { left: 8px; }
-.traywrap .nav.next { right: 8px; }
-.traywrap .nav[hidden] { display: none; }
-.tray .card { flex: none; width: var(--tw, 62px); scroll-snap-align: center; }
-.tray .card .thumb { border-radius: 10px; }
-.dock { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 12px 16px; padding: 12px 24px 22px; }
-.dock .ctl { display: flex; align-items: center; gap: 10px; width: 148px; color: var(--mute); }
-/* A PC with no screen (build.json "lights_only"): no screen picture, no screen choices, a larger light preview. */
-.lightsonly #screen, .lightsonly .traywrap, .lightsonly #rswrap, .lightsonly #rdwrap, .lightsonly #sbwrap, .lightsonly .ambient { display: none; }
-.lightsonly .home .fit canvas.lights { width: min(100%, 640px); height: 170px; }
-.lightsonly .home .name { padding-top: 10px; }
-.seg .ib:disabled { opacity: .35; }
-.home .help { position: fixed; top: 12px; right: 12px; }
-/* The owner's own theme: a button by the help mark, one small dialog, and a way to take the theme away again. */
-.ib[hidden], .progress[hidden] { display: none; }
-.home .add { position: fixed; top: 12px; right: 52px; }
-.home .upd { position: fixed; top: 12px; right: 92px; }
-.lightsonly .home .upd { right: 52px; }
-.upinfo { display: grid; gap: 5px; padding: 12px 14px; border-radius: 12px; background: var(--sunk); font-size: 13px; color: var(--mute); }
-.upinfo[hidden], #up-online[hidden] { display: none; }
-#up-online { justify-content: space-between; }
-#updater .swlab { display: inline-flex; align-items: center; gap: 8px; color: var(--ink); font-size: 13px; cursor: pointer; }
-.home .upd.has { color: var(--accent); background: color-mix(in srgb, var(--accent) 12%, transparent); }
-.upinfo b { color: var(--ink); font-weight: 600; }
-.upinfo span { white-space: pre-line; overflow-wrap: anywhere; }
-.lightsonly .home .add, .lightsonly .nameacts { display: none; }
-.namerow { display: grid; grid-template-columns: 1fr auto 1fr; align-items: start; }
-.namerow .name { grid-column: 2; }
-.namerow .nameacts { grid-column: 3; justify-self: start; display: flex; gap: 2px; margin: -5px 0 0 6px; }
-.nameacts .ib { width: 30px; height: 30px; }
-.nameacts .ib svg.i { width: 17px; height: 17px; }
-dialog.maker { width: min(420px, 92vw); padding: 22px; color: var(--ink); box-shadow: 0 24px 70px rgba(8, 12, 20, .35); }
-dialog.maker::backdrop { background: rgba(8, 12, 20, .38); backdrop-filter: blur(3px); }
-.maker form { display: grid; gap: 16px; margin: 0; }
-.maker h2 { margin: 0; font: 600 18px/1.2 "Segoe UI Variable Display", "Segoe UI", sans-serif; }
-.maker .drop { display: grid; justify-items: center; gap: 6px; padding: 22px 14px; border-radius: 14px; border: 1.5px dashed var(--faint);
-               background: var(--sunk); color: var(--mute); cursor: pointer; font: inherit; min-width: 0; }
-.maker .drop:hover, .maker .drop.over { border-color: var(--accent); color: var(--ink); }
-.maker .drop:disabled { opacity: .55; cursor: default; }
-.maker .drop b { color: var(--ink); font-weight: 600; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.maker .fld { display: grid; gap: 7px; font-size: 12.5px; color: var(--mute); }
-.maker .swrow { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; padding: 5px 3px; }
-.maker .swrow input[type=color] { width: 28px; height: 28px; border: 0; padding: 0; background: none; cursor: pointer; }
-.maker .swrow input[type=color].on { outline: 2px solid var(--ink); outline-offset: 2px; border-radius: 6px; }
-.maker .note { min-height: 18px; font-size: 12.5px; color: var(--mute); }
-.maker .acts { display: flex; justify-content: flex-end; gap: 10px; }
-.maker .acts .grow { flex: 1; }
-.maker .fld[hidden], .btn[hidden] { display: none; }
-/* Changing a theme: the same small dialog, with the screen's picture at the top so every change is seen at once. */
-dialog.editor { width: min(460px, 94vw); max-height: 94vh; overflow-y: auto; }
-.editor form { gap: 14px; }
-.editor .prev { display: grid; place-items: center; min-height: 70px; padding: 10px; border-radius: 14px; background: var(--sunk); }
-.editor .prev img { display: block; max-width: 100%; max-height: 210px; aspect-ratio: var(--ar, 1 / 2); border-radius: 8px; box-shadow: 0 0 0 1px var(--line); }
-.editor .filerow { display: flex; align-items: center; gap: 12px; min-width: 0; }
-.editor .filerow b { color: var(--ink); font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.editor .ctl { display: flex; align-items: center; gap: 10px; color: var(--mute); }
-.editor .ctl svg.i { width: 17px; height: 17px; }
-.editor .swrow { gap: 22px; }
-.editor .swlab { display: inline-flex; align-items: center; gap: 8px; color: var(--ink); font-size: 13px; cursor: pointer; }
-.editor .swlab:has(input:disabled) { opacity: .4; cursor: default; }
-.editor .swlab input:disabled { cursor: default; }
-.looks { display: flex; align-items: center; gap: 10px; }
-.looks:empty, .looks:empty + #rotate, .looks:empty ~ #rswrap { display: none; }
-.look { width: 26px; height: 26px; border-radius: 50%; border: 0; padding: 0; cursor: pointer; background: var(--c);
-  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ink) 22%, transparent); transition: transform .15s, box-shadow .15s; }
+.home .util { position: absolute; top: 10px; left: 95vw; right: 0; display: grid; justify-items: center; gap: 2px; }
+.home .upd.has { color: var(--on-accent); background: var(--accent); }
+
+/* 2. what is running now */
+.now { flex: none; max-width: 100%; display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 8px 14px; min-height: 38px; }
+.now .name { font: 600 19px/1.2 "Segoe UI Variable Display", "Segoe UI", sans-serif; max-width: 32ch; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.facts { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; }
+.fact { display: inline-flex; align-items: center; gap: 7px; height: 30px; padding: 0 12px 0 9px; border-radius: 999px; font-size: 13px;
+        background: color-mix(in srgb, var(--surface) 78%, transparent); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--line) 80%, transparent); }
+.fact b { font-weight: 600; }
+button.fact { border: 0; color: inherit; font: inherit; font-size: 13px; cursor: pointer; transition: box-shadow .12s; }
+button.fact:hover { box-shadow: inset 0 0 0 1px var(--faint); }
+@keyframes flash { 0%, 55% { box-shadow: 0 0 0 2px var(--accent); } 100% { box-shadow: 0 0 0 2px transparent; } }
+.flash { animation: flash 1.5s ease-out; border-radius: 10px; }
+.fact svg.i { width: 16px; height: 16px; color: var(--mute); }
+.fact .fi, .fact [data-i] { display: grid; place-items: center; }
+.fact[hidden] { display: none; }
+.sw { display: block; width: 16px; height: 16px; border-radius: 50%; background: var(--c, #fff); flex: none;
+      box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ink) 25%, transparent); }
+.nowacts { display: flex; align-items: center; gap: 4px; }
+.nowacts .btn { height: 32px; padding: 0 12px 0 10px; }
+.nowacts .btn svg.i { width: 17px; height: 17px; }
+
+/* 3. the themes */
+/* The themes' box takes the height the other boxes leave: all of it under the preview while the panel is shut,
+   the middle of the window while it is open. The pictures are sized to fill it (home.js, ribbon). */
+.themes { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); gap: 6px; flex: 1 0 auto; }
+.themes .traywrap { align-self: center; }
+.thead #lookslab, .chead h2 { margin: 0; font: 600 15px/1.2 "Segoe UI Variable Display", "Segoe UI", sans-serif; color: var(--ink); white-space: nowrap; flex: none; }
+.thead { display: flex; align-items: center; gap: 8px; min-height: 36px; }
+.thead .btn { height: 32px; padding: 0 12px 0 9px; white-space: nowrap; flex: none; }
+.thead .btn svg.i { width: 17px; height: 17px; }
+.looks { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; padding: 4px 6px 4px 4px; }
+.looks:empty, .looks:empty + #rotate, .looks:empty ~ #rs, .lightsonly #lookslab { display: none; }
+#rotate { white-space: nowrap; flex: none; height: 30px; }
+#rotate .short, #rs .short { display: none; }
+#rs { flex: none; white-space: nowrap; }
+.look { width: 26px; height: 26px; border-radius: 50%; border: 0; padding: 0; cursor: pointer; background: var(--c); flex: none;
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ink) 34%, transparent); transition: transform .15s, box-shadow .15s; }
 .look:hover { transform: scale(1.12); }
-.lcwrap { position: relative; }
-.sw { display: block; width: 18px; height: 18px; border-radius: 50%; background: var(--c, #fff);
-  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ink) 25%, transparent); }
-.pop { position: absolute; bottom: 46px; left: 50%; transform: translateX(-50%); display: flex; align-items: center; gap: 12px;
-  padding: 12px 14px; z-index: 30; }
-.pop[hidden] { display: none; }
-#rdpop { gap: 8px; width: max-content; }
-#rdpop .chip { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; cursor: pointer; }
-#rdpop .chip svg.i { width: 15px; height: 15px; }
-.pop.rows { position: fixed; bottom: 84px; flex-direction: column; align-items: stretch; gap: 10px; width: max-content; max-width: 94vw; max-height: 62vh; overflow-y: auto; }
+.look.on { box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ink) 22%, transparent), 0 0 0 2px var(--surface), 0 0 0 4px var(--ink); }
+.look:focus-visible { outline: 2px dashed var(--accent-ink); outline-offset: 5px; }
+.look:disabled { cursor: default; transform: none; opacity: .4; }
+.look .lname { display: none; }
+.traywrap { position: relative; margin: 0 -14px; }
+.tray { display: grid; grid-auto-flow: column; grid-template-rows: repeat(var(--rows, 1), auto); grid-auto-columns: var(--tw, 68px); gap: 10px 18px;
+        overflow-x: auto; padding: 10px 18px 12px; scroll-snap-type: x proximity; scroll-padding-inline: 18px; justify-content: safe center; scrollbar-width: none; }
+.tray::-webkit-scrollbar { display: none; }
+.traywrap .nav { position: absolute; top: calc(50% - 2px); transform: translateY(-50%); z-index: 2; border-radius: 50%;
+                 background: var(--surface); box-shadow: 0 1px 8px rgba(16, 24, 40, .3); color: var(--ink); }
+.traywrap .nav.prev { left: 10px; }
+.traywrap .nav.next { right: 10px; }
+.tray .card { scroll-snap-align: start; }
+/* Under the ribbon: how much of it is in view, and where. Pressing or dragging it moves the ribbon. */
+.trackbar { position: relative; height: 12px; margin: 0 18px; cursor: pointer; }
+.trackbar[hidden] { display: none; }
+.trackbar::before { content: ""; position: absolute; left: 0; right: 0; top: 4px; height: 4px; border-radius: 4px; background: color-mix(in srgb, var(--ink) 12%, transparent); }
+.trackbar i { position: absolute; top: 4px; height: 4px; min-width: 24px; border-radius: 4px; background: color-mix(in srgb, var(--ink) 55%, transparent); transition: left .12s; }
+.tray .card .thumb { border-radius: 10px; }
+/* The theme in use stands out: a bright ring with a glow in the colour of its lights, and the others step back. */
+.tray .card.on { z-index: 1; }
+.tray .card.on .thumb { box-shadow: 0 0 0 2px var(--bg), 0 0 0 5px var(--ink), 0 0 10px 6px var(--glow, var(--accent)), 0 0 18px 7px color-mix(in srgb, var(--glow, var(--accent)) 45%, transparent); }
+.tray .card .thumb img { transition: opacity .15s; }
+.tray .card:not(.on):not(:hover):not(:focus-visible) .thumb img { opacity: .62; }
+/* Each picture carries its light colour, so two themes with the same video are told apart at a glance. */
+.card .tint { position: absolute; left: 6px; bottom: 6px; width: 14px; height: 14px; border-radius: 50%; background: var(--c, #fff);
+              box-shadow: 0 0 0 2px #fff, 0 1px 4px 2px rgba(0, 0, 0, .45); pointer-events: none; }
+/* and its name beside it, on a dark tag that reads on any picture */
+.card .cap { position: absolute; left: 5px; bottom: 5px; max-width: calc(100% - 10px); display: flex; align-items: center; gap: 6px; padding: 2px 9px 2px 3px; border-radius: 999px;
+             background: rgba(8, 10, 14, .68); color: #fff; font-size: 11.5px; line-height: 16px; pointer-events: none; }
+.card .cap .tint { position: static; width: 12px; height: 12px; box-shadow: 0 0 0 1.5px #fff; flex: none; }
+.card .cap b { font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+/* A narrow picture (a tall screen): the name takes up to two lines across its foot. */
+.tray.slim .card .cap { left: 3px; right: 3px; bottom: 3px; max-width: none; border-radius: 7px; padding: 2px 3px; text-align: center; font-size: 10.5px; line-height: 12px;
+                        display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; overflow-wrap: anywhere; }
+.tray.slim .card .cap .tint { display: inline-block; width: 8px; height: 8px; margin-right: 3px; box-shadow: 0 0 0 1px #fff; }
+.tray.slim .card .cap b { white-space: normal; }
+
+/* 4. the levers and the colours; 5. the effects */
+/* The panel slides open from nothing to its own height (a grid row going from 0fr to 1fr); while it is shut
+   it is not on the page at all. */
+.console { flex: none; display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: 1fr; padding: 0; overflow: hidden; transition: grid-template-rows .24s ease, opacity .24s ease; }
+.console.shut { grid-template-rows: 0fr; opacity: 0; }
+.console[hidden] { display: none; }
+.cin { min-height: 0; overflow: hidden; display: grid; grid-template-columns: minmax(0, 1fr); }
+.chead { display: flex; align-items: center; gap: 10px; min-height: 30px; margin: 8px 14px 6px; }
+.chead .btn { height: 28px; padding: 0 12px 0 8px; flex: none; }
+.console .pane { padding: 8px 14px; gap: 7px; }
+.chead .btn svg.i { width: 16px; height: 16px; }
+.chead .note { min-width: 0; font-size: 12.5px; color: var(--mute); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.editing #adjust-x { visibility: hidden; }
+.cpanes { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 8px; margin: 0 14px 10px; }
+#adjust[aria-expanded=true] { background: var(--ink); color: var(--surface); border-color: var(--ink); }
+.pane { background: color-mix(in srgb, var(--surface) 88%, transparent); backdrop-filter: blur(22px); border-radius: 16px; padding: 11px 14px;
+        border: 1px solid color-mix(in srgb, var(--line) 75%, transparent); display: grid; gap: 9px; align-content: center; min-width: 0; }
+.pane.fxpane { grid-column: 1 / -1; }
+.prow { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 16px; min-width: 0; min-height: 32px; }
+.lab { font-size: 12.5px; font-weight: 600; color: var(--mute); flex: none; }
+.lab small { display: block; font-size: 10.5px; font-weight: 500; line-height: 1.15; }
+.prow > .switch + .lab { margin-left: -8px; color: var(--ink); }
+.sws { display: flex; align-items: center; flex-wrap: wrap; gap: 9px; padding: 3px 3px 3px 6px; margin-left: auto; }
+.sws[aria-disabled=true] .look { cursor: default; }
+.lever { display: flex; align-items: center; gap: 9px; flex: 1 1 200px; min-width: 0; color: var(--mute); }
+.lever [data-i] { display: grid; place-items: center; }
+.lever svg.i { width: 18px; height: 18px; }
+.lever input { flex: 1; min-width: 60px; }
+.lever output { width: 30px; text-align: right; font-size: 12.5px; font-variant-numeric: tabular-nums; color: var(--ink); flex: none; }
+.lever:has(input:disabled) output { opacity: .4; }
+#readouts { gap: 6px; }
+#readouts .chip { white-space: nowrap; background: transparent; padding: 0 11px 0 9px; }
+#readouts .chip.on { background: var(--ink); }
+#readouts .btn.small { white-space: nowrap; }
+/* The colour-wheel button: the wheel itself when a listed colour is on, the picked colour when it is one of the owner's own. */
+.pickc { width: 26px; height: 26px; border-radius: 50%; border: 0; padding: 0; cursor: pointer; flex: none; position: relative;
+         background: conic-gradient(#f00, #ff0, #0f0, #0ff, #00f, #f0f, #f00); transition: transform .15s, box-shadow .15s;
+         box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ink) 22%, transparent); }
+.pickc::after { content: ""; position: absolute; inset: 5px; border-radius: 50%; background: var(--c, var(--surface)); box-shadow: 0 0 0 1px rgba(0, 0, 0, .18); }
+.pickc:hover { transform: scale(1.12); }
+.pickc.on { box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ink) 22%, transparent), 0 0 0 2px var(--surface), 0 0 0 4px var(--ink); }
+.pickc:disabled { opacity: .4; cursor: default; transform: none; }
+.pickc:focus-visible { outline: 2px dashed var(--accent-ink); outline-offset: 5px; }
+/* The wheel button with no colour of the owner's on it wears a plus: it is where a colour is made, not another rainbow. */
+.pickc[role=radio]:not(.on)::after { content: "+"; display: grid; place-items: center; font: 700 14px/1 "Segoe UI", sans-serif; color: var(--ink); padding-bottom: 1px; }
+.fxline { display: flex; align-items: center; gap: 14px; min-width: 0; }
+.fxrow { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; min-width: 0; }
+.fx { display: inline-grid; place-items: center; width: 48px; height: 40px; border-radius: 11px; border: 0; cursor: pointer; color: var(--ink);
+      background: color-mix(in srgb, var(--ink) 7%, transparent); transition: background .12s, color .12s, transform .06s; }
+.fx svg.i { width: 22px; height: 22px; }
+.fx { position: relative; }
+.fx.own::after { content: ""; position: absolute; right: 6px; top: 6px; width: 5px; height: 5px; border-radius: 50%; background: currentColor; opacity: .75; }
+.fx:hover { background: color-mix(in srgb, var(--ink) 14%, transparent); }
+.fx:active { transform: scale(.96); }
+.fx.on { background: var(--accent); color: var(--on-accent); }
+.fx:disabled { opacity: .35; cursor: default; }
+.fxsep { width: 1px; height: 24px; background: var(--line); margin: 0 4px; flex: none; }
+/* Parts with light effects of their own (graphics card, memory): one button each under the rig's effects,
+   saying what the part runs; the part's choices open in a panel over the page. */
+.devs[hidden] { display: none; }
+.devlist { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 8px; padding-top: 9px; border-top: 1px solid color-mix(in srgb, var(--line) 80%, transparent); }
+.devlist .lab { margin-right: 6px; }
+.dvchip { gap: 7px; background: transparent; white-space: nowrap; }
+.dvchip b { color: var(--ink); font-weight: 600; }
+.dvchip svg.i { width: 14px; height: 14px; transition: transform .15s; }
+.dvchip[aria-expanded=true] { border-color: var(--ink); color: var(--ink); }
+.dvchip[aria-expanded=true] svg.i { transform: rotate(180deg); }
+.dvchip:disabled { opacity: .4; cursor: default; }
+.home .pop.dvpanel { width: min(700px, 94vw); padding: 14px 16px; gap: 12px; }
+.dvrows { display: grid; gap: 10px; }
+.dvrow { display: grid; grid-template-columns: 124px minmax(0, 1fr); gap: 10px; align-items: center; }
+.dvrow .chips { gap: 6px; }
+.dvrow .chip { background: transparent; }
+.dvrow .chip.on { background: var(--ink); }
+.dvrow .line { display: flex; align-items: center; flex-wrap: wrap; gap: 9px; min-height: 30px; padding-left: 3px; }
+.dvrow .lever { max-width: 340px; }
+
+/* A PC with no screen: no screen picture, no ribbon, no screen levers. The lights take the top, and the colour
+   looks become the row of choices (a name under each, since there is no picture to tell them by). */
+/* Hidden on a PC with no screen: only what needs a screen (the owner, 2026-12-22: "all the effects are for fans, not for the
+   screen"). Every light control stays, whatever the PC: tests/test_screen_or_not.py lists both sides. */
+/* New, Edit and Delete theme stay (the owner, 2026-12-22: with no screen a theme IS its lights); the owner's own
+   themes are then in the colors row above, so the My looks row in the Lights panel steps aside. */
+.lightsonly #screen, .lightsonly .traywrap, .lightsonly #p-screen, .lightsonly .ropicks, .lightsonly .edpanes, .lightsonly #mk-pick { display: none; }
+.lightsonly .home .fit canvas.lights { width: 100%; height: var(--stage-h, 300px); border-radius: 22px; }
+.lightsonly .themes { grid-template-rows: auto; align-content: center; }
+.lightsonly .cpanes { grid-template-columns: minmax(0, 1fr); }
+.lightsonly .thead { justify-content: center; }
+.lightsonly .thead .grow { display: none; }
+.lightsonly .looks { gap: 6px; justify-content: center; }
+.lightsonly .looks .look { width: auto; height: auto; border-radius: 14px; background: transparent; box-shadow: none; padding: 8px 10px 7px; display: grid; justify-items: center; gap: 6px;
+                    min-width: 74px; color: var(--ink); }
+.lightsonly .looks .look::before { content: ""; width: 34px; height: 34px; border-radius: 50%; background: var(--c);
+                            box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ink) 22%, transparent); }
+.lightsonly .looks .look .lname { display: block; font-size: 12px; font-weight: 600; max-width: 92px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.lightsonly .looks .look:hover { transform: none; background: color-mix(in srgb, var(--ink) 7%, transparent); }
+.lightsonly .looks .look.on { background: color-mix(in srgb, var(--surface) 88%, transparent); box-shadow: inset 0 0 0 2px var(--ink); }
+.lightsonly .looks .look:focus-visible { outline-offset: 2px; }
+/* Any color, last in that row: the color wheel with a plus in it, or the owner's own color once one is on. */
+.lightsonly .looks .look.anyl::before { content: "+"; display: grid; place-items: center; font: 700 18px/1 "Segoe UI", sans-serif; color: var(--ink); padding-bottom: 2px; box-sizing: border-box;
+                                  background: radial-gradient(circle closest-side, var(--surface) 0 64%, transparent 66%), conic-gradient(#f00, #ff0, #0f0, #0ff, #00f, #f0f, #f00); }
+.lightsonly .looks .look.anyl.on::before { content: ""; background: radial-gradient(circle closest-side, var(--c) 0 64%, transparent 66%), conic-gradient(#f00, #ff0, #0f0, #0ff, #00f, #f0f, #f00); }
+.lightsonly .looks .look.anyl .lname { font-variant-numeric: tabular-nums; }
+/* With a screen, Any color is a dot like the colors beside it: the same wheel with a plus, or the owner's color in it. */
+body:not(.lightsonly) .looks .look.anyl { display: grid; place-items: center; font: 700 15px/1 "Segoe UI", sans-serif; color: var(--ink);
+                                  background: radial-gradient(circle closest-side, var(--surface) 0 58%, transparent 61%), conic-gradient(#f00, #ff0, #0f0, #0ff, #00f, #f0f, #f00); }
+body:not(.lightsonly) .looks .look.anyl::before { content: "+"; padding-bottom: 2px; }
+body:not(.lightsonly) .looks .look.anyl.on { background: radial-gradient(circle closest-side, var(--c) 0 58%, transparent 61%), conic-gradient(#f00, #ff0, #0f0, #0ff, #00f, #f0f, #f00); }
+body:not(.lightsonly) .looks .look.anyl.on::before { content: ""; }
+
+/* ---- popovers and dialogs ---- */
+/* Themes that rotate: one row for each colour, its themes as pictures with their names, each in or out. */
+dialog.maker.rotor { width: min(1040px, 94vw); max-height: 94vh; }
+.rotor form { grid-template-rows: auto auto auto minmax(0, 1fr) auto; max-height: calc(94vh - 46px); }
+.rohead { display: flex; align-items: center; flex-wrap: wrap; gap: 10px 26px; }
+.rotor .swlab { display: inline-flex; align-items: center; gap: 8px; color: var(--ink); font-size: 13px; cursor: pointer; }
+.rotime { display: flex !important; align-items: center; flex-wrap: wrap; gap: 6px; }
+.rotime .chip { height: 28px; padding: 0 10px; font-size: 12.5px; }
+.rotor .note:empty { display: none; }
+.rolist { display: grid; gap: 8px; overflow-y: auto; min-height: 0; padding: 2px; }
+.rorow { display: grid; grid-template-columns: 148px minmax(0, 1fr); gap: 14px; align-items: start; padding: 10px 12px; border-radius: 12px; background: color-mix(in srgb, var(--ink) 5%, transparent); }
+.rowho { display: grid; gap: 7px; justify-items: start; }
+.rowho .who { display: flex; align-items: center; gap: 8px; font-weight: 600; font-size: 13.5px; }
+.rowho .look { cursor: default; width: 22px; height: 22px; }
+.rowho .look:hover { transform: none; }
+.rowho .count { font-size: 12px; color: var(--mute); line-height: 1.3; }
+.rorow.none .count { color: var(--danger); }
+.rowho .both { display: flex; gap: 6px; }
+.ropicks { display: flex; flex-wrap: wrap; gap: 10px 10px; }
+.pick .pname { display: block; margin-top: 4px; font-size: 11.5px; line-height: 1.25; color: var(--ink); text-align: center; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pick.off .pname { color: var(--mute); }
+.pick .badge.out { display: none; background: color-mix(in srgb, var(--ink) 55%, transparent); }
+.pick.off .badge.out { display: grid; }
+.rotor .acts { align-items: center; }
+.rotor .acts .note { min-height: 0; }
+@media (max-width: 760px) { .rorow { grid-template-columns: minmax(0, 1fr); } .rowho { grid-template-columns: auto auto 1fr; align-items: center; } }
+.home .pop { position: fixed; left: 0; top: 0; bottom: auto; width: max-content; transform: none; display: flex; align-items: center; gap: 12px; padding: 12px 14px; z-index: 30;
+             background: color-mix(in srgb, var(--surface) 94%, transparent); box-shadow: 0 18px 50px rgba(8, 12, 20, .32); }
+.home .pop[hidden] { display: none; }
+.home .pop.rows { flex-direction: column; align-items: stretch; gap: 10px; max-width: 94vw; max-height: 62vh; overflow-y: auto; }
 .pop.rows .row { display: flex; align-items: center; gap: 12px; flex: none; }
-.pop.rows .row > .look { flex: none; }
-.pop.rows .row > .look { cursor: default; }
+.pop.rows .row > .look { flex: none; cursor: default; }
 .pop.rows .lname { flex: none; width: 76px; font-size: 12px; line-height: 1.25; color: var(--mute); }
 .pop.rows .row > .look:hover { transform: none; }
 .pop.rows .picks { display: flex; flex-wrap: wrap; gap: 8px; }
@@ -267,14 +451,216 @@ dialog.editor { width: min(460px, 94vw); max-height: 94vh; overflow-y: auto; }
 .pick img { display: block; width: 100%; aspect-ratio: var(--ar, 1 / 2); object-fit: cover; border-radius: 8px; box-shadow: 0 0 0 1px var(--line);
   transition: opacity .15s, filter .15s; -webkit-user-drag: none; }
 .pick.off img { opacity: .3; filter: grayscale(1); }
-.pick .badge { position: absolute; top: 4px; right: 4px; width: 16px; height: 16px; border-radius: 50%; display: grid; place-items: center; background: var(--ok); color: #fff; }
+.pick .badge { position: absolute; top: 4px; right: 4px; width: 18px; height: 18px; border-radius: 50%; display: grid; place-items: center; background: var(--ok); color: #fff; }
 .pick .badge svg.i { width: 10px; height: 10px; stroke-width: 2.6; }
 .pick.off .badge { display: none; }
-.pick:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.pick:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
 .pop .look { width: 22px; height: 22px; flex: none; }
-.pop input[type=color] { width: 24px; height: 24px; flex: none; border: 0; padding: 0; background: none; cursor: pointer; }
-.look.on { box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ink) 22%, transparent), 0 0 0 2px var(--surface), 0 0 0 4px var(--ring, var(--c)); }
-.look:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
-.glassy { background: color-mix(in srgb, var(--surface) 72%, transparent); backdrop-filter: blur(18px); border: 1px solid color-mix(in srgb, var(--line) 70%, transparent);
-          border-radius: 18px; }
+.pop.rows h3 { flex: none; }
+
+dialog.maker { width: min(420px, 92vw); padding: 22px; color: var(--ink); box-shadow: 0 24px 70px rgba(8, 12, 20, .35); }
+dialog.maker::backdrop { background: rgba(8, 12, 20, .38); backdrop-filter: blur(3px); }
+dialog.maker.bgpick { width: min(760px, 94vw); max-height: 92vh; }
+.bgpick form { grid-template-rows: auto minmax(0, 1fr) auto auto auto; max-height: calc(92vh - 46px); }
+.bpgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; overflow-y: auto; min-height: 0; padding: 2px; }
+.bpcard { display: grid; gap: 6px; padding: 6px; border: 0; border-radius: 12px; background: color-mix(in srgb, var(--ink) 5%, transparent); color: var(--ink); font: inherit; font-size: 12.5px; text-align: left; cursor: pointer; }
+.bpcard:hover, .bpcard:focus-visible { background: color-mix(in srgb, var(--ink) 11%, transparent); }
+.bpcard img { width: 100%; border-radius: 8px; object-fit: cover; background: #0b0e14; }
+.bpcard span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.bpcard:disabled { opacity: .5; cursor: progress; }
+.bgpick .note:empty { display: none; }
+.maker form { display: grid; gap: 16px; margin: 0; }
+.maker h2 { margin: 0; font: 600 18px/1.2 "Segoe UI Variable Display", "Segoe UI", sans-serif; }
+.maker .drop { display: grid; justify-items: center; gap: 6px; padding: 22px 14px; border-radius: 14px; border: 1.5px dashed var(--faint);
+               background: var(--sunk); color: var(--mute); cursor: pointer; font: inherit; min-width: 0; }
+.maker .drop:hover, .maker .drop.over { border-color: var(--ink); color: var(--ink); }
+.maker .drop:disabled { opacity: .55; cursor: default; }
+.maker .drop b { color: var(--ink); font-weight: 600; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.maker .fld { display: grid; gap: 7px; font-size: 12.5px; color: var(--mute); }
+.maker .swrow { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; padding: 5px 3px; }
+.maker .note { min-height: 18px; font-size: 12.5px; color: var(--mute); }
+/* "Lights not changing?": a quiet link under the light levers, and its short list of bench fixes (2026-12-22). */
+.hint { align-self: flex-start; margin-top: 2px; padding: 0; border: 0; background: none; color: var(--mute);
+        font-size: 12.5px; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.hint:hover, .hint:focus-visible { color: var(--ink); }
+/* My looks (2026-12-22): the owner's saved light settings, a chip each with its color, on a PC with a screen or without. */
+.ownrow { flex-wrap: wrap; }
+.ownlooks { display: flex; flex-wrap: wrap; gap: 6px; }
+.ownlooks:empty { display: none; }
+.ownlooks .chip::before { content: ""; width: 12px; height: 12px; border-radius: 50%; background: var(--c); flex: none; }
+.fx.no { opacity: .38; cursor: not-allowed; }       /* an effect these lights cannot show: there, with the reason */
+.maker .tips { margin: 0; padding-left: 18px; display: grid; gap: 8px; font-size: 14px; line-height: 1.4; max-width: 440px; }
+.maker .acts, .wheel .acts { display: flex; justify-content: flex-end; gap: 10px; }
+.maker .fld[hidden] { display: none; }
+/* Weather: where it is for (the first-run card and Change). */
+dialog.maker.wxset { width: min(460px, 92vw); }
+.wxq { margin: 0; font-size: 14.5px; line-height: 1.4; }
+.wxq:empty, .wxset .note:empty { display: none; }
+.wxlist { display: grid; gap: 4px; max-height: 236px; overflow-y: auto; padding: 2px; }
+.wxlist[hidden], .wxset .btn[hidden] { display: none; }
+.wxlist button { display: flex; align-items: center; gap: 8px; padding: 8px 12px; border: 0; border-radius: 10px; background: transparent;
+                 color: var(--ink); font: inherit; font-size: 13.5px; text-align: left; cursor: pointer; }
+.wxlist button:hover, .wxlist button:focus-visible { background: color-mix(in srgb, var(--ink) 8%, transparent); }
+.wxlist button[aria-selected="true"] { background: color-mix(in srgb, var(--ink) 14%, transparent); font-weight: 600; }
+.wxlist .i { width: 16px; height: 16px; flex: none; opacity: .7; }
+.wxset .acts { flex-wrap: wrap; }
+.upinfo { display: grid; gap: 5px; padding: 12px 14px; border-radius: 12px; background: var(--sunk); font-size: 13px; color: var(--mute); }
+.upinfo[hidden], #up-online[hidden] { display: none; }
+#up-online { justify-content: space-between; }
+#updater .swlab { display: inline-flex; align-items: center; gap: 8px; color: var(--ink); font-size: 13px; cursor: pointer; }
+.upinfo b { color: var(--ink); font-weight: 600; }
+.upinfo span { white-space: pre-line; overflow-wrap: anywhere; }
+/* Changing a theme. The editor takes the ribbon's place, so the preview above it shows every change at once
+   and the lights, levers and effects below it stay in reach. */
+.editor { flex: 1 0 auto; display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; align-content: start; }
+.editor[hidden], .editing .themes { display: none; }
+.editing .nowacts { visibility: hidden; }            /* the preview's box keeps its size: its buttons only step aside */
+.edhead { display: flex; align-items: center; gap: 10px; min-height: 38px; min-width: 0; }
+.edhead h2 { margin: 0; font: 600 19px/1.2 "Segoe UI Variable Display", "Segoe UI", sans-serif; white-space: nowrap; }
+.edhead input { width: min(260px, 28vw); height: 32px; flex: none; }
+.edhead .note { min-width: 0; font-size: 12.5px; color: var(--mute); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.edhead .btn { height: 32px; padding: 0 13px; flex: none; }
+.edhead .btn svg.i { width: 17px; height: 17px; }
+.edpanes { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; }
+.editing .screen.movable { cursor: grab; touch-action: none; }
+.editing .screen.movable.moving { cursor: grabbing; }
+.editor .pane[hidden], .editor .prow[hidden] { display: none; }
+.editor .prow .btn { height: 30px; padding: 0 12px 0 9px; }
+.editor .prow .btn svg.i { width: 16px; height: 16px; }
+.editor .prow b { min-width: 0; font-size: 12.5px; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.editor .progress { min-width: 60px; }
+.editor .lever { flex: 1 1 260px; }
+.editor .lever .lab { min-width: 62px; }
+.editor .lever output { width: 36px; }
+.editor .lever { gap: 8px; }
+.editor .lever:has(input:disabled) .lab, .editor .lever:has(input:disabled) svg.i { opacity: .5; }
+.editor .swlab { display: inline-flex; align-items: center; gap: 8px; color: var(--ink); font-size: 13px; cursor: pointer; }
+.editor .swlab:has(button.pickc:disabled) { opacity: .4; cursor: default; }
+.editor .swlab .pickc:disabled { opacity: 1; }
+.editor #ed-cols .prow { gap: 8px 28px; }
+/* The colour wheel: press or drag in the wheel, or type the colour's number. It opens beside what it colours. */
+dialog.wheel { width: 248px; inset: auto; margin: 0; padding: 14px; color: var(--ink); box-shadow: 0 24px 70px rgba(8, 12, 20, .4); }
+dialog.wheel[open] { display: grid; gap: 12px; }
+.wheel .note { font-size: 12px; line-height: 1.3; color: var(--danger); }
+.wheel .note:empty { display: none; }
+.wheel .hexrow .ib { width: 32px; height: 32px; flex: none; }
+dialog.wheel::backdrop { background: transparent; }
+.wheel .disc { width: 218px; height: 218px; border-radius: 50%; position: relative; cursor: crosshair; touch-action: none;
+               background: radial-gradient(closest-side, #fff, rgba(255, 255, 255, 0)), conic-gradient(#f00, #ff0, #0f0, #0ff, #00f, #f0f, #f00);
+               box-shadow: 0 0 0 1px color-mix(in srgb, var(--ink) 18%, transparent); }
+.wheel .disc::after { content: ""; position: absolute; inset: 0; border-radius: 50%; background: #000; opacity: var(--shade, 0); pointer-events: none; }
+.wheel .mark { position: absolute; z-index: 1; width: 20px; height: 20px; margin: -10px; border-radius: 50%; background: var(--c, #fff); pointer-events: none;
+               border: 2.5px solid #fff; box-shadow: 0 0 0 1.5px rgba(0, 0, 0, .6), 0 2px 6px rgba(0, 0, 0, .45); }
+.wheel .hexrow { display: flex; align-items: center; gap: 10px; }
+.wheel .hexrow .sw { width: 30px; height: 30px; }
+.wheel .hexrow input { font: 600 14px/1 Consolas, "Cascadia Mono", monospace; letter-spacing: .04em; text-transform: uppercase; }
+.wheel .lever { flex: none; }
+.wheel .acts .btn { white-space: nowrap; padding-inline: 12px; }
+.wheel .acts .btn[hidden] { display: none; }
+
+/* A wide window: the effects stand beside the levers, and the height that frees goes to the pictures. */
+@media (min-width: 1400px) {
+  body:not(.lightsonly) .cpanes { grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr) minmax(0, 1.25fr); }
+  body:not(.lightsonly) .pane.fxpane { grid-column: auto; align-content: start; }
+}
+/* A short window: tighter gaps before anything has to scroll. */
+@media (max-height: 700px) {
+  .home { gap: 8px; padding-top: 10px; padding-bottom: 10px; }
+  .home .hero, .themes, .editor { padding: 9px 12px; }
+  .chead { margin: 6px 12px 6px; }
+  .cpanes { margin: 0 12px 9px; gap: 6px; }
+  .pane { padding: 8px 12px; gap: 6px; }
+  .home .fit.side canvas.lights { width: min(30%, 190px); height: min(var(--stage-h, 120px), 120px); }
+}
+/* The smallest window: the bar under the ribbon goes (the arrows stay) and every gap gives a little. */
+@media (max-height: 640px) {
+  .home { gap: 6px; padding-top: 6px; padding-bottom: 6px; }
+  .pane { padding: 6px 12px; gap: 5px; }
+  .devlist { padding-top: 6px; }
+  .trackbar { display: none; }
+}
+/* A narrow window: the row over the ribbon keeps to its controls, their words stay in the tooltips. */
+@media (max-width: 960px) {
+  #rotate .long, #rs .long { display: none; }
+  #rotate .short, #rs .short { display: inline; }
+  #readouts .btn.small span { display: none; }
+  #readouts .btn.small { padding: 0 7px; }
+  .editor .lever { flex: 1 1 190px; }
+  .editor .lever .lab { min-width: 0; }
+}
+/* The smallest window: every colour stays on the Lights line and the four readouts on one line. */
+@media (max-width: 900px) {
+  .home .util .ib { width: 28px; height: 28px; }
+  .home .util .ib svg.i { width: 18px; height: 18px; }
+  .sws { gap: 6px; padding-left: 0; }
+  .sws .look, .sws .pickc { width: 23px; height: 23px; }
+  .console .prow { gap: 8px 10px; }
+  .prow > .switch + .lab { margin-left: -2px; }
+  #readouts { gap: 5px; flex-wrap: nowrap; }
+  #readouts .chip { padding: 0 9px; }
+  #readouts .btn.small { padding: 0 5px; gap: 0; flex: none; }
+  #readouts:has(.btn.small) > .lab { display: none; }      /* with the Theme's own button the row is full: the chips say what they are */
+  #readouts .chip svg.i { display: none; }
+}
+/* A narrow window: the screen levers go under the light levers. */
+@media (max-width: 760px) {
+  .cpanes, .edpanes { grid-template-columns: minmax(0, 1fr); }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation-duration: 0s !important; } }
 ::-webkit-scrollbar { width: 10px; height: 10px; } ::-webkit-scrollbar-thumb { background: var(--line); border-radius: 10px; border: 3px solid transparent; background-clip: content-box; }
+
+/* ---- Add a lit part: the wizard ---- */
+dialog.lit { width: min(540px, 94vw); max-height: 96vh; }
+.lit form { gap: 12px; }
+.lit h3 { margin: 0; font: 600 14.5px/1.3 "Segoe UI Variable Text", "Segoe UI", sans-serif; color: var(--ink); }
+.lit .acts { align-items: center; }
+.lit .acts .grow { flex: 1; }
+.ltsteps { display: flex; gap: 6px; margin: 0; padding: 0; list-style: none; counter-reset: lt; font-size: 12px; color: var(--mute); }
+.ltsteps li { counter-increment: lt; display: flex; align-items: center; gap: 6px; flex: 1; min-width: 0; padding-bottom: 7px; border-bottom: 2px solid var(--line); white-space: nowrap; }
+.ltsteps li::before { content: counter(lt); display: grid; place-items: center; width: 18px; height: 18px; border-radius: 50%; background: var(--line); color: var(--ink); font-size: 11px; font-weight: 600; flex: none; }
+.ltsteps li.done { border-color: var(--faint); }
+.ltsteps li.on { color: var(--ink); font-weight: 600; border-color: var(--accent); }
+.ltsteps li.on::before { background: var(--accent); color: var(--on-accent, #fff); }
+.ltbody { display: grid; align-content: start; gap: 11px; min-height: 212px; max-height: calc(96vh - 250px); overflow: auto; padding: 2px; }
+.ltopts { display: grid; gap: 7px; }
+.ltopts.three { grid-template-columns: repeat(3, 1fr); }
+.ltopts.kinds { grid-template-columns: repeat(5, 1fr); gap: 6px; }
+.ltopts.kinds .ltopt { flex-direction: column; gap: 7px; padding: 13px 4px 11px; text-align: center; min-width: 0; }
+.ltopts.kinds .ltopt span { justify-content: center; min-width: 0; }
+.ltopts.kinds .ltopt b { font-size: 12.5px; line-height: 1.2; white-space: normal; }
+.ltopts.kinds .ltopt svg.i { width: 26px; height: 26px; }
+.ltopt { display: flex; align-items: center; gap: 11px; padding: 8px 13px; border-radius: 12px; border: 1px solid var(--line); background: var(--surface); color: var(--mute); text-align: left; cursor: pointer; font: inherit; min-width: 0; }
+.ltopt:hover { border-color: var(--faint); color: var(--ink); }
+.ltopt.on { border-color: var(--ink); box-shadow: 0 0 0 1px var(--ink); color: var(--ink); }
+.ltopt svg.i { width: 22px; height: 22px; flex: none; }
+.ltopt span { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 10px; min-width: 0; }
+.ltopt b { color: var(--ink); font-weight: 600; font-size: 13.5px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ltopt small { font-size: 12px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ltopt small:empty { display: none; }
+.ltopts.three .ltopt { flex-direction: column; gap: 8px; padding: 16px 8px; text-align: center; }
+.ltopts.three .ltopt span { justify-content: center; }
+.ltopts.three .ltopt svg.i { width: 30px; height: 30px; }
+.ltrow { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
+.ltrow .lab { min-width: 86px; }
+.ltnum { display: inline-flex; align-items: center; gap: 4px; }
+.ltnum input { width: 66px; text-align: center; }
+.ltdots { display: grid; gap: 4px; padding: 9px 11px; border-radius: 10px; background: #0b0d12; }
+.ltdots span { display: flex; flex-wrap: wrap; gap: 3px; }
+.ltdots i { width: 7px; height: 7px; border-radius: 50%; background: #f4f6fa; box-shadow: 0 0 4px rgba(255, 255, 255, .55); }
+.ltdots i.end { background: #ff3b30; box-shadow: 0 0 6px #ff3b30; }
+.lthelp, .lthow { font-size: 12.5px; line-height: 1.45; color: var(--mute); }
+.lthow { margin: 0; padding-left: 20px; display: grid; gap: 3px; }
+.ltown { display: grid; gap: 5px; }
+.ltpart { display: flex; align-items: center; gap: 9px; font-size: 13px; color: var(--mute); min-width: 0; }
+.ltpart svg.i { width: 17px; height: 17px; flex: none; }
+.ltpart b { color: var(--ink); font-weight: 600; white-space: nowrap; }
+.ltpart .ltself { flex: none; font-size: 12px; padding: 3px 9px; }
+.ltpart small { flex: 1; min-width: 0; font-size: 12px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.lit .note.bad { color: #E5484D; }
+.lit #lt-name { width: 100%; }
+.ltbody > .btn { justify-self: start; }
+/* In a row too full for its words the Add chip keeps its plus sign; the tooltip says the rest. */
+.dvadd.tight { padding: 0 7px; font-size: 0; gap: 0; }
+.fxline > .dvadd { margin-left: auto; flex: none; }
+.dvadd, .dvnew { gap: 6px; background: transparent; white-space: nowrap; padding: 0 12px 0 9px; }
+.dvnew { border-color: var(--glow, var(--accent)); color: var(--ink); box-shadow: 0 0 9px color-mix(in srgb, var(--glow, var(--accent)) 55%, transparent); }

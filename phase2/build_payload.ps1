@@ -109,7 +109,7 @@ if ($Builds) {
     }
 }
 Copy-Item (Join-Path $PSScriptRoot 'install_rigtheme.ps1'), (Join-Path $PSScriptRoot 'reset_hook.cmd'),
-          (Join-Path $PSScriptRoot 'ResetConfig.xml') $payload -Force
+          (Join-Path $PSScriptRoot 'ResetConfig.xml'), (Join-Path $PSScriptRoot 'retired_themes.json') $payload -Force
 # None of these programs is signed. The list lets whoever ships the payload (the Windows image build) check that
 # every program in it is the one built here.
 $lines = foreach ($f in Get-ChildItem $payload -Recurse -Filter *.exe | Sort-Object FullName) {

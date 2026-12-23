@@ -1,0 +1,48 @@
+{
+  "schema": 1,
+  "id": "fish-school-cyan",
+  "name": "Fish School, light blue",
+  "version": 1,
+  "author": "RigTheme (footage from Pixabay)",
+  "license": "Footage: Pixabay Content License, pixabay.com/videos/fish-school-fish-school-underwater-110879 (modified: looped with a cross-fade). Use on builds; do not pass the clip on by itself.",
+  "tags": [
+    "cyan",
+    "sea",
+    "fish",
+    "footage",
+    "dark"
+  ],
+  "screen": {
+    "fps": 24,
+    "brightness": 100,
+    "background": {
+      "type": "video",
+      "file": "assets/fish-school-cyan.mp4",
+      "focus": [
+        0.5,
+        0.5
+      ],
+      "params": {
+        "loop_seconds": 10
+      }
+    },
+    "overlay": {
+      "layout": "gpu",
+      "text": "#FFFFFF",
+      "label": "#FFFFFFEB",
+      "accent": "#7DFFB5",
+      "track": "#7DFFB566",
+      "font": "sans",
+      "warn": "#FF5A5A",
+      "clock": "12h",
+      "outline": "#000000D0"
+    },
+    "fast_screens_only": true
+  },
+  "lighting": {
+    "effect": "static",
+    "colors": [
+      "#0B9DFF"
+    ]
+  }
+}

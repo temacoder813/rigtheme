@@ -12,6 +12,7 @@ import pytest
 
 from rigtheme import paths, update
 from rigtheme.cli import main
+SAMPLES = Path(__file__).resolve().parent / "themes"      # made-here themes RigTheme no longer ships, kept as test samples
 
 REPO = Path(__file__).resolve().parent.parent
 
@@ -40,7 +41,7 @@ def pc(tmp_path, monkeypatch, keys):
     monkeypatch.setenv("RIGTHEME_UPDATE_KEY", str(keys["folder"] / "private.json"))
     monkeypatch.setenv("RIGTHEME_UPDATE_PUBLIC", str(keys["folder"] / "public.json"))
     monkeypatch.setenv("RIGTHEME_UPDATE_FEED", "")                       # no test ever asks the builder's real website
-    assert main(["install", "glacier-frost", "sakura-drift"]) == 0 and main(["use", "glacier-frost"]) == 0
+    assert main(["install", str(SAMPLES / "glacier-frost"), str(SAMPLES / "sakura-drift")]) == 0 and main(["use", "glacier-frost"]) == 0
     return {"home": home, "app": app, "tmp": tmp_path}
 
 
@@ -55,7 +56,7 @@ def _built(tmp_path, text=b"new program") -> Path:
 
 def _pack(tmp_path, name="u.rtupdate", **kw) -> Path:
     out = tmp_path / name
-    kw.setdefault("themes", [REPO / "themes" / "glacier-frost"])
+    kw.setdefault("themes", [SAMPLES / "glacier-frost"])
     update.pack(out, repo=kw.pop("repo", REPO), **kw)
     return out
 
@@ -236,7 +237,7 @@ def test_command_line_checks_and_reports(pc, capsys):
     assert main(["update", "status"]) == 0
     st = json.loads(capsys.readouterr().out)
     assert st["can"] is (os.name == "nt") and st["serial"] == 0 and st["last"] is None
-    assert main(["update", "pack", "--no-app", "--themes", "sakura-drift", "--notes", "One theme", "--out", str(pc["tmp"] / "cli.rtupdate")]) == 0
+    assert main(["update", "pack", "--no-app", "--themes", str(SAMPLES / "sakura-drift"), "--notes", "One theme", "--out", str(pc["tmp"] / "cli.rtupdate")]) == 0
     assert update.summary(update.check(pc["tmp"] / "cli.rtupdate"))["themes"] == ["sakura-drift"]
 
 
@@ -267,7 +268,7 @@ def test_an_update_installs_and_the_owners_things_stay(pc):
     (themes / "sakura-drift" / "theme.json").write_text(as_it_came.replace('"glacier-frost"', '"sakura-drift"').replace("Glacier Frost", "Old Sakura"), encoding="utf-8")
 
     out = _pack(tmp, app=_built(tmp), notes="Fixes the lights after sleep", serial=20261215090000,
-                themes=[REPO / "themes" / t for t in ("glacier-frost", "sakura-drift", "soft-aurora", "ink-dragons")])
+                themes=[SAMPLES / t for t in ("glacier-frost", "sakura-drift", "soft-aurora")] + [REPO / "themes" / "ink-dragons"])
     assert update.stage(out)["parts"] == ["app", "themes"] and update.pending_path().is_file()
     result = _apply(pc)
     assert result["ok"] is True and result["error"] == "" and result["serial"] == 20261215090000, result
@@ -282,11 +283,12 @@ def test_an_update_installs_and_the_owners_things_stay(pc):
     assert (home / "state.json").read_bytes() == state_before
     # their changed theme stays on the screen; "back to original" now gives the new one
     assert json.loads((themes / "glacier-frost" / "theme.json").read_text(encoding="utf-8"))["name"] == "My Ice"
-    assert json.loads((themes / "glacier-frost" / "theme.orig.json").read_text(encoding="utf-8")) == json.loads((REPO / "themes" / "glacier-frost" / "theme.json").read_text(encoding="utf-8"))
+    assert json.loads((themes / "glacier-frost" / "theme.orig.json").read_text(encoding="utf-8")) == json.loads((SAMPLES / "glacier-frost" / "theme.json").read_text(encoding="utf-8"))
     # a theme they made is left alone even though the update has one of that name
     assert json.loads((themes / "soft-aurora" / "theme.json").read_text(encoding="utf-8"))["name"] == "Mine"
-    # an untouched theme is replaced, a new one arrives
-    assert json.loads((themes / "sakura-drift" / "theme.json").read_text(encoding="utf-8"))["name"] != "Old Sakura"
+    # an untouched theme the update brings is replaced, a new one arrives; and since sakura-drift is on the retired
+    # list (2026-12-21) the installer then takes it off the PC, while the owner's changed and own themes above stay
+    assert not (themes / "sakura-drift").exists()
     assert (themes / "ink-dragons" / "theme.json").is_file() and any((themes / "ink-dragons" / "assets").iterdir())
     # the same file again is refused, by the app and by the installing script itself
     with pytest.raises(update.UpdateError, match="already has this update"):
@@ -315,7 +317,7 @@ def test_a_failed_install_puts_the_program_back_and_a_bad_file_changes_nothing(p
     fake = tmp / "repo"
     (fake / "phase2").mkdir(parents=True)
     (fake / "tools").mkdir()
-    for name in ("reset_hook.cmd", "ResetConfig.xml", "apply_update.ps1"):
+    for name in ("reset_hook.cmd", "ResetConfig.xml", "apply_update.ps1", "retired_themes.json"):
         shutil.copyfile(REPO / "phase2" / name, fake / "phase2" / name)
     shutil.copyfile(REPO / "tools" / "bench_check.ps1", fake / "tools" / "bench_check.ps1")
     (fake / "phase2" / "install_rigtheme.ps1").write_text(
@@ -345,7 +347,7 @@ def test_owner_app_checks_an_update_then_installs_it(pc):
         assert st == {"can": True, "version": update.__version__, "serial": 0, "last": None, "open": False, "pending": None, "error": "",
                       "online": {"on": False, "look": True, "checked": None, "tried": None, "available": None}}   # built without an address
         assert owner.call("/api/update/file", good.read_bytes(), token=False)[0] == 401
-        assert owner.call("/api/update/install", {})[1] == {"ok": False, "errors": ["choose the update file first"]}
+        assert owner.call("/api/update/install", {})[1] == {"ok": False, "errors": ["pick the update file first"]}
         # a file that is not the builder's is refused and nothing is kept
         job = _finished(owner, owner.call("/api/update/file", bad.read_bytes())[1])
         assert job["state"] == "error" and "damaged" in job["log"] and not update.pending_path().exists()
@@ -426,13 +428,18 @@ def test_the_installer_sets_up_updates_and_the_bench_check_looks_for_them():
     assert apply.index("icacls $stage /inheritance:r") < apply.index("Copy-Item -LiteralPath $pending") < apply.index("'update', 'unpack'")
     assert "'--newer'" in apply and "'-Update'" in apply
     check = (REPO / "tools" / "bench_check.ps1").read_text("utf-8")
-    assert "RigTheme-Update" in check and "GRGX;;;BU" in check and "update status" in check
+    assert "RigTheme-Update" in check and "update status" in check
+    # Windows hands the owner's right to start the task back as GRGX, FRFX or 0x1200a9: all three must count
+    # (the Gigabyte PC gave the number, and the check called a good install a failure, 2026-12-14).
+    assert "(GRGX|FRFX|0x1200a9);;;BU" in check
+    # a PC with no screen is not failed for having no screen
+    assert "runs the lights only" in check and check.count("if (-not $noScreen) { Check") == 2
 
 
 @pytest.mark.skipif(os.name != "nt", reason="the installer is a Windows script")
 def test_the_installing_script_follows_no_link_in_the_owners_folder(pc):
     tmp, home, app = pc["tmp"], pc["home"], pc["app"]
-    good = _pack(tmp, serial=20261215090000, themes=[REPO / "themes" / "glacier-frost", REPO / "themes" / "ink-dragons"])
+    good = _pack(tmp, serial=20261215090000, themes=[SAMPLES / "glacier-frost", REPO / "themes" / "ink-dragons"])
     # the folder the update waits in is a link to somewhere else
     elsewhere = tmp / "elsewhere"
     elsewhere.mkdir()
@@ -685,3 +692,268 @@ def test_owner_app_offers_the_update_from_the_website_and_installs_it(pc, site):
         assert job["state"] == "error" and "could not reach" in job["log"]
     finally:
         owner.close()
+
+
+# --- a new PC's missing root certificates (rigtheme/net.py) -----------------------------------------------------
+
+def _cert_error():
+    import ssl
+    import urllib.error
+    return urllib.error.URLError(ssl.SSLCertVerificationError(1, "certificate verify failed: unable to get local issuer certificate"))
+
+
+def test_a_site_whose_root_windows_has_not_fetched_yet_is_tried_again_after_windows_fetches_it(monkeypatch):
+    # The Cougar fresh from the image, 2026-12-14: no weather for 80 minutes, every try CERTIFICATE_VERIFY_FAILED.
+    import urllib.request
+    from rigtheme import net
+    tries, asked = [], []
+
+    def do_open(self, conn, req, **kw):
+        tries.append(kw["context"])
+        if len(tries) == 1:
+            raise _cert_error()
+        return "the page"
+    monkeypatch.setattr(net.Https, "do_open", do_open)
+    monkeypatch.setattr(net, "learn_root", lambda host: asked.append(host) or True)
+    assert net.Https().https_open(urllib.request.Request("https://api.weather.gov/points/1,2")) == "the page"
+    assert asked == ["api.weather.gov"] and len(tries) == 2
+    assert tries[0] is not tries[1]               # the second try reads the Windows store again
+
+
+def test_a_site_windows_does_not_trust_stays_refused(monkeypatch):
+    import urllib.error
+    import urllib.request
+    from rigtheme import net
+    tries = []
+
+    def do_open(self, conn, req, **kw):
+        tries.append(1)
+        raise _cert_error()
+    monkeypatch.setattr(net.Https, "do_open", do_open)
+    monkeypatch.setattr(net, "learn_root", lambda host: False)
+    with pytest.raises(urllib.error.URLError):
+        net.Https().https_open(urllib.request.Request("https://example.com/"))
+    assert len(tries) == 1
+    monkeypatch.setattr(net, "learn_root", lambda host: True)      # Windows says yes, the check still says no
+    with pytest.raises(urllib.error.URLError):
+        net.Https().https_open(urllib.request.Request("https://example.com/"))
+    assert len(tries) == 3                        # one more try, never a loop
+
+
+def test_other_failures_do_not_ask_windows_about_certificates(monkeypatch):
+    import urllib.error
+    import urllib.request
+    from rigtheme import net
+    asked = []
+
+    def do_open(self, conn, req, **kw):
+        raise urllib.error.URLError(TimeoutError("timed out"))
+    monkeypatch.setattr(net.Https, "do_open", do_open)
+    monkeypatch.setattr(net, "learn_root", lambda host: asked.append(host) or True)
+    with pytest.raises(urllib.error.URLError):
+        net.Https().https_open(urllib.request.Request("https://example.com/"))
+    assert asked == []
+
+
+def test_weather_and_updates_both_go_through_it_and_the_program_carries_it():
+    root = Path(__file__).resolve().parent.parent
+    weather = (root / "rigtheme" / "weather.py").read_text("utf-8")
+    assert "net.opener().open(" in weather and "urllib.request.urlopen(" not in weather
+    assert "net.opener(Careful)" in (root / "rigtheme" / "update.py").read_text("utf-8")
+    assert '"rigtheme.net"' in (root / "phase2" / "rigtheme.spec").read_text("utf-8")
+
+
+def test_the_installer_restarts_the_lighting_server_once_after_installing():
+    # The Windows image installs RigTheme after the first sign-in, so the sign-in restart is missed: the Cougar
+    # fresh from the image showed red and green exchanged until someone restarted the server (2026-12-14).
+    inst = (Path(__file__).resolve().parent.parent / "phase2" / "install_rigtheme.ps1").read_text("utf-8")
+    assert "$afterInstall = New-ScheduledTaskTrigger -Once -At (Get-Date).AddSeconds(40)" in inst
+    assert "Set-ScheduledTask -TaskName 'RigTheme-Wake' -Trigger @($onWake, $afterSignIn, $afterInstall)" in inst
+    assert inst.index("Register-ScheduledTask -TaskName 'RigTheme-Wake'") < inst.index("Set-ScheduledTask -TaskName 'RigTheme-Wake'")
+
+
+def test_the_installer_removes_retired_and_lights_only_themes_but_keeps_the_owner_s(tmp_path):
+    """The owner, 2026-12-21, of the made-here themes: "remove all of them". An update has to take them off the
+    PCs too, and on a PC with a screen the lights-only ones go; a theme the owner made or changed stays."""
+    import subprocess
+    if not shutil.which("powershell"):
+        pytest.skip("needs Windows PowerShell")
+    inst = (REPO / "phase2" / "install_rigtheme.ps1").read_text("utf-8")
+    block = inst[inst.index("# Themes this PC should not have"):inst.index("# One payload serves several PC types")]
+    here, data = tmp_path / "update", tmp_path / "data"
+    here.mkdir()
+    (here / "retired_themes.json").write_text(json.dumps({"themes": ["old-a", "old-b", "old-c"]}), encoding="utf-8")
+    def put(tid, tags, orig=False):
+        d = data / "themes" / tid
+        d.mkdir(parents=True)
+        (d / "theme.json").write_text(json.dumps({"id": tid, "tags": tags}), encoding="utf-8")
+        if orig:
+            (d / "theme.orig.json").write_text("{}", encoding="utf-8")
+    put("old-a", ["white-build"])                  # retired: goes
+    put("old-b", ["custom"])                       # the owner's own of that name: stays
+    put("old-c", ["white-build"], orig=True)       # retired but the owner changed it: stays
+    put("duo-x", ["duo", "lights-only"])           # lights-only on a screen PC: goes
+    put("keep", ["footage"])
+    def run(screens: bool) -> str:
+        script = (f"$ErrorActionPreference = 'Stop'; $data = '{data}'; $screens = @({'\"screen\"' if screens else ''})\n"
+                  + block.replace("$PSScriptRoot", f"'{here}'"))
+        return subprocess.run(["powershell", "-NoProfile", "-Command", script], capture_output=True, text=True, timeout=60).stdout
+    put("duo-y", ["duo", "lights-only"])
+    out = run(screens=False)                       # a lights-only PC keeps its lights-only themes
+    assert sorted(p.name for p in (data / "themes").iterdir()) == ["duo-x", "duo-y", "keep", "old-b", "old-c"]
+    assert "theme old-a: removed (no longer shipped)" in out and "theme old-c: no longer shipped, but the owner" in out
+    run(screens=True)
+    assert sorted(p.name for p in (data / "themes").iterdir()) == ["keep", "old-b", "old-c"]
+    assert "retired_themes.json" in update.INSTALLER                                      # every update carries the list
+    assert "'retired_themes.json') $payload" in (REPO / "phase2" / "build_payload.ps1").read_text("utf-8")
+
+
+def test_the_installer_puts_the_data_folders_permissions_on_everything_in_it():
+    """The Trofeo (2026-12-21): two themes and build.json were moved into the data folder by an administrator from a
+    staging folder, kept ProgramData's plain permissions, and the owner's app could not save. Every install and update
+    now gives everything in the folder the folder's own permissions, one folder at a time and through no link."""
+    inst = (REPO / "phase2" / "install_rigtheme.ps1").read_text("utf-8")
+    assert "/grant '*S-1-5-32-545:(OI)(CI)M' /T" not in inst                       # the old grant followed links
+    main_path = inst[inst.index("if (-not $NoSystem) {\n    # BUILTIN\\Users may modify"):]
+    assert "Repair-DataPermissions $data" in main_path.split("Register-ScheduledTask")[0]
+    assert inst.index("if ($RepairPermissions) {") < inst.index("$src = Join-Path $Source 'RigTheme'") < inst.index("& $probe detect")
+    assert "/reset /L /C /Q" in inst and "if ($i.PSIsContainer -and -not $link) { $todo.Enqueue" in inst
+    assert "[RigThemeLinks]::Names($held) -eq 1" in inst                    # a hard link is never given them
+
+
+@pytest.mark.skipif(os.name != "nt", reason="the installer is a Windows script")
+def test_repair_permissions_gives_moved_in_files_the_folders_permissions_and_follows_no_link(tmp_path):
+    """Also a hard link (security review 2026-12-21): a second name, in the data folder, for a file elsewhere. Any
+    user may put one there; the file it names keeps its own permissions."""
+    data, outside = tmp_path / "RigTheme", tmp_path / "elsewhere"
+    (data / "themes" / "skull-emblem-red" / "assets").mkdir(parents=True)
+    (data / "themes" / "skull-emblem-red" / "theme.json").write_text("{}", encoding="utf-8")
+    (data / "themes" / "skull-emblem-red" / "assets" / "loop.mp4").write_bytes(b"0")
+    (data / "build.json").write_text("{}", encoding="utf-8")
+    outside.mkdir()
+    (outside / "keep.json").write_text("{}", encoding="utf-8")
+    link = data / "themes" / "a-link"
+    subprocess.run(["cmd", "/c", "mklink", "/J", str(link), str(outside)], capture_output=True, check=True)
+    (outside / "system.dll").write_bytes(b"MZ")                      # stands for a Windows file
+    os.link(outside / "system.dll", data / "themes" / "skull-emblem-red" / "assets" / "frame.png")
+    locked = [data / "themes" / "skull-emblem-red", data / "build.json", outside, outside / "keep.json", outside / "system.dll"]
+    ps = (
+        "$ErrorActionPreference = 'Stop'\n"
+        "$me = [Security.Principal.WindowsIdentity]::GetCurrent().User.Value\n"
+        "function Lock($p) {  # as a move from a staging folder leaves it: its own rules, Users may only read\n"
+        "  $kid = if ((Get-Item -LiteralPath $p).PSIsContainer) { '(OI)(CI)' } else { '' }\n"
+        "  & icacls $p /inheritance:r /grant:r \"*S-1-5-32-545:$($kid)(RX)\" \"*$($me):$($kid)(F)\" /Q | Out-Null\n"
+        "  if ($LASTEXITCODE) { throw \"icacls $p\" } }\n"
+        "function Show($p) {\n"
+        "  $acl = Get-Acl -LiteralPath $p\n"
+        "  $mod = @($acl.Access | Where-Object { $_.IdentityReference.Translate([Security.Principal.SecurityIdentifier]).Value -eq 'S-1-5-32-545' -and\n"
+        "          (($_.FileSystemRights -band [Security.AccessControl.FileSystemRights]::Modify) -eq [Security.AccessControl.FileSystemRights]::Modify) })\n"
+        "  [pscustomobject]@{ path = $p; locked = $acl.AreAccessRulesProtected; users_modify = [bool]$mod; inherited = [bool]($mod | Where-Object IsInherited) } }\n"
+    )
+
+    def run(script: str) -> subprocess.CompletedProcess:
+        return subprocess.run(["powershell", "-NoProfile", "-Command", ps + script], capture_output=True, text=True, timeout=120)
+
+    def show() -> dict:
+        got = run("@(" + ",".join(f"(Show '{p}')" for p in locked + [data / "themes" / "skull-emblem-red" / "assets" / "loop.mp4"]) + ") | ConvertTo-Json")
+        assert got.returncode == 0, got.stderr
+        return {Path(r["path"]).name: r for r in json.loads(got.stdout)}
+
+    try:
+        got = run("; ".join(f"Lock '{p}'" for p in locked))
+        assert got.returncode == 0, got.stderr
+        before = show()
+        assert all(before[p.name]["locked"] and not before[p.name]["users_modify"] for p in locked)
+        fixed = subprocess.run(["powershell", "-NoProfile", "-ExecutionPolicy", "Bypass", "-File", str(REPO / "phase2" / "install_rigtheme.ps1"),
+                                "-RepairPermissions", "-DataDir", str(data)], capture_output=True, text=True, timeout=120)
+        assert fixed.returncode == 0 and "permissions:" in fixed.stdout, fixed.stdout + fixed.stderr
+        after = show()
+        for name in ("skull-emblem-red", "build.json", "loop.mp4"):          # the folder's own permissions, inherited
+            assert not after[name]["locked"] and after[name]["users_modify"] and after[name]["inherited"], after[name]
+        assert after["elsewhere"]["locked"] and after["keep.json"]["locked"]         # what the link points at: untouched
+        assert not after["elsewhere"]["users_modify"] and not after["keep.json"]["users_modify"]
+        assert after["system.dll"]["locked"] and not after["system.dll"]["users_modify"]      # the hard link's file too
+        assert "more than one name on disk" in fixed.stdout + fixed.stderr
+    finally:
+        os.rmdir(link)                                                                # the link, not what it points at
+
+
+def test_no_build_preset_carries_a_place():
+    """A build's *.state.json is merged into every fresh install on that build. A place in it (the weather's town and
+    coordinates) would put one person's home on every customer PC and skip the Windows Location step, so presets hold
+    none (found 2026-12-22 in the Cougar preset)."""
+    import json as _json
+    import pathlib as _pathlib
+
+    def keys(x):
+        if isinstance(x, dict):
+            for k, v in x.items():
+                yield k
+                yield from keys(v)
+        elif isinstance(x, list):
+            for v in x:
+                yield from keys(v)
+
+    builds = _pathlib.Path(__file__).resolve().parents[1] / "deploy" / "builds"
+    for f in builds.glob("*.state.json"):
+        found = set(keys(_json.loads(f.read_text(encoding="utf-8")))) & {"weather", "lat", "lon", "place", "zip"}
+        assert not found, f"{f.name} holds {sorted(found)}"
+
+
+# ---- PawnIO: fetched by the installer, never shipped (the owner, 2026-12-22: "pawnio should come with rigtheme",
+# then "Download it") ----
+KIT_PAWNIO = Path(r"C:\Claudes\custombuild-image\downloads\pawnio\PawnIO_setup.exe")   # the image's copy, if this PC has it
+
+
+def _pawnio(calls: str, tmp_path: Path) -> list[str]:
+    """Runs the installer's Get-PawnIOSetup on its own: one line per call, the file it accepted or why it refused."""
+    inst = (REPO / "phase2" / "install_rigtheme.ps1").read_text("utf-8")
+    block = inst[inst.index("$PawnIOSetupUrl = "):inst.index("$pawnNew = $false")]
+    script = "$ErrorActionPreference = 'Stop'\n" + block + "\n" + calls
+    out = subprocess.run(["powershell", "-NoProfile", "-Command", script], capture_output=True, text=True, timeout=120, cwd=tmp_path)
+    return [line.strip() for line in out.stdout.splitlines() if line.strip()]
+
+
+def test_pawnio_is_fetched_only_from_namazsos_releases_and_run_only_when_signed_by_namazso(tmp_path):
+    if not shutil.which("powershell"):
+        pytest.skip("needs Windows PowerShell")
+    junk = tmp_path / "junk.exe"
+    junk.write_bytes(b"MZ" + os.urandom(4096))                       # unsigned
+    other = Path(os.environ.get("SystemRoot", r"C:\Windows")) / "explorer.exe"   # validly signed, by Microsoft
+    calls = [f"'{u}'" for u in (
+        "http://github.com/namazso/PawnIO.Setup/releases/latest/download/PawnIO_setup.exe",     # not HTTPS
+        "https://example.com/namazso/PawnIO.Setup/releases/latest/download/PawnIO_setup.exe",   # not GitHub
+        "https://github.com/someone/PawnIO.Setup/releases/latest/download/PawnIO_setup.exe",    # not namazso's
+    )]
+    ps = "".join(f"try {{ Get-PawnIOSetup {u} '{tmp_path / 'x.exe'}' }} catch {{ 'refused: ' + $_.Exception.Message }}\n" for u in calls)
+    ps += "".join(f"try {{ Get-PawnIOSetup '' '' '{f}' }} catch {{ 'refused: ' + $_.Exception.Message }}\n" for f in (junk, other))
+    out = _pawnio(ps, tmp_path)
+    assert out[:3] == ["refused: not namazso's PawnIO release page"] * 3
+    assert out[3].startswith("refused: signature not valid")
+    assert out[4] == "refused: not signed by namazso.eu"
+    assert not (tmp_path / "x.exe").exists()                         # nothing was downloaded for a refused address
+    if KIT_PAWNIO.is_file():                                         # the real setup passes; one changed byte does not
+        bad = tmp_path / "PawnIO_setup.exe"
+        data = bytearray(KIT_PAWNIO.read_bytes())
+        data[len(data) // 2] ^= 0xFF
+        bad.write_bytes(bytes(data))
+        out = _pawnio(f"Get-PawnIOSetup '' '' '{KIT_PAWNIO}'\ntry {{ Get-PawnIOSetup '' '' '{bad}' }} catch {{ 'refused: ' + $_.Exception.Message }}", tmp_path)
+        assert out[0] == str(KIT_PAWNIO) and out[1].startswith("refused: signature not valid")
+
+
+def test_the_installer_adds_pawnio_only_where_missing_and_rigtheme_never_ships_it():
+    inst = (REPO / "phase2" / "install_rigtheme.ps1").read_text("utf-8")
+    step = inst[inst.index("$pawnNew = $false"):inst.index("# ==== end PawnIO")]
+    assert "if (Get-Service PawnIO -ErrorAction SilentlyContinue) { Write-Host 'PawnIO: already installed' }" in step
+    assert step.index("Get-PawnIOSetup") < step.index("Start-Process -FilePath $setup -ArgumentList '-install', '-silent'")
+    assert "catch { Write-Host \"PawnIO: not installed ($($_.Exception.Message))\" }" in step    # a failure installs nothing
+    assert "$PawnIOSetupUrl = 'https://github.com/namazso/PawnIO.Setup/releases/latest/download/PawnIO_setup.exe'" in inst
+    assert "if (-not $NoSystem) {" in step                                           # the bench and the tests never touch Windows
+    # an update (task RigTheme-Update runs this script as Windows itself) gets it too, and the lighting server then looks again
+    assert "if ($pawnNew -and -not $hasOrgb -and (Get-ScheduledTask -TaskName 'RigTheme-OpenRGB'" in inst
+    assert "install_rigtheme.ps1" in (REPO / "phase2" / "apply_update.ps1").read_text("utf-8")
+    # no PawnIO setup anywhere in what RigTheme ships or keeps in its repository
+    for f in REPO.rglob("*"):
+        if any(part in (".git", ".venv", "dist", ".devhome", "node_modules") for part in f.parts):
+            continue
+        assert not f.name.lower().startswith("pawnio_setup"), f

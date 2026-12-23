@@ -2,12 +2,14 @@
 from __future__ import annotations
 
 import json
+import time
 from pathlib import Path
 
 import pytest
 
 from rigtheme import hardware, paths
 from rigtheme.lighting import HEADER_LEDS, LightingRunner, SimLighting
+SAMPLES = Path(__file__).resolve().parent / "themes"      # made-here themes RigTheme no longer ships, kept as test samples
 
 REPO = Path(__file__).resolve().parent.parent
 
@@ -110,7 +112,9 @@ def test_a_pc_with_no_screen_shows_the_lights_only_and_a_screen_once_seen_stays(
     again = hardware.Watch()                                             # and after a restart of the agent
     again.update([], lighting, now=again.started + 600)
     assert hardware.note()["screen_seen"] is True
-    assert hardware.lights_only({"lights_only": True})                   # a light map can still say so itself
+    # a light map that says "lights only" yields to a screen the agent has opened: the screen is driven anyway, and
+    # a PC installed before its screen was known (Thermalright Trofeo, 2026-12-20) shows it after the update
+    assert not hardware.lights_only({"lights_only": True})
 
 
 def test_the_agents_note_lists_the_lights_it_found_and_the_headers_it_gave_a_length(home):
@@ -139,7 +143,7 @@ def test_the_agents_note_lists_the_lights_it_found_and_the_headers_it_gave_a_len
 def test_owner_app_follows_what_was_found(home):
     from rigtheme.cli import main
     from test_ui import Client
-    assert main(["install", "glacier-frost"]) == 0 and main(["use", "glacier-frost"]) == 0
+    assert main(["install", str(SAMPLES / "glacier-frost")]) == 0 and main(["use", "glacier-frost"]) == 0
     owner = Client("home")
     try:
         assert owner.call("/api/state")[1]["lights_only"] is False
@@ -164,3 +168,150 @@ def test_the_installer_can_ask_what_lights_a_pc_has():
     assert """'{"screen_seen": false}'""" in inst
     spec = (REPO / "phase2" / "rigtheme.spec").read_text("utf-8")
     assert "rigtheme.hardware" in spec and "rigtheme._update_feed" in spec
+
+
+def test_windows_dynamic_lighting_is_turned_off_only_for_devices_rigtheme_drives():
+    from rigtheme import winlighting
+
+    class Reg:
+        def __init__(self):
+            self.on = {"HID#VID_048D&PID_5711&MI_00#8&1f&0&0000#{4d1e55b2}": True,     # the board: RigTheme drives it
+                       "HID#VID_046D&PID_C33F&MI_01#9&aa&0&0000#{4d1e55b2}": True,     # a keyboard: Windows keeps it
+                       "HID#VID_0B05&PID_19AF&MI_02#7&bb&0&0000#{4d1e55b2}": False}    # already off: left alone
+        def keys(self):
+            return list(self.on)
+        def enabled(self, key):
+            return self.on[key]
+        def disable(self, key):
+            self.on[key] = False
+
+    reg = Reg()
+    drives = ["HID: \\\\?\\hid#vid_048d&pid_5711&mi_00#8&1f1de452&0&0000#{4d1e55b2}", "I2C: PIIX4 #0, 0x58",
+              "HID: \\\\?\\hid#vid_0b05&pid_19af&mi_02"]
+    changed = winlighting.release(drives, reg)
+    assert changed == ["HID#VID_048D&PID_5711&MI_00#8&1f&0&0000#{4d1e55b2}"]
+    assert reg.on["HID#VID_046D&PID_C33F&MI_01#9&aa&0&0000#{4d1e55b2}"] is True
+    assert winlighting.release(drives, reg) == []                       # once off, nothing more to do
+    assert winlighting.release(["I2C: PIIX4 #0, 0x58"], reg) == []      # no USB device: nothing to look up
+
+
+class _LightingReg:
+    """Windows' Dynamic Lighting keys as a test sets them (HKCU\\Software\\Microsoft\\Lighting)."""
+
+    def __init__(self, on, providers=("WindowsLighting",), refuse=False):
+        self.on, self._providers, self.refuse, self.writes = dict(on), list(providers), refuse, 0
+
+    def keys(self):
+        return list(self.on)
+
+    def enabled(self, key):
+        return self.on[key]
+
+    def disable(self, key):
+        self.writes += 1
+        if self.refuse:
+            raise PermissionError("Access is denied")
+        self.on[key] = False
+
+    def providers(self):
+        return list(self._providers)
+
+
+BOARD_KEY = "HID#VID_048D&PID_5711&MI_00#8&1f&0&0000#{4d1e55b2}"
+BOARD_AT = "HID: \\\\?\\hid#vid_048d&pid_5711&mi_01#8&1f1de452&0&0000#{4d1e55b2}"   # OpenRGB uses MI_01
+
+
+def test_windows_dynamic_lighting_check_says_how_each_driven_device_stands():
+    from rigtheme import winlighting
+    held = _LightingReg({BOARD_KEY: True})
+    got = winlighting.check([BOARD_AT], held)
+    assert got["devices"] == [{"key": BOARD_KEY, "ids": "048D:5711", "state": "released"}] and not held.on[BOARD_KEY]
+    assert winlighting.check([BOARD_AT], held)["devices"][0]["state"] == "already off"
+    # A driven device Windows keeps no entry for (the Z790's 048D:5702 on a PC where it is not a lamp array)
+    got = winlighting.check([BOARD_AT, "HID: \\\\?\\hid#vid_048d&pid_5702&col01"], held)
+    assert got["missing"] == ["048D:5702"]
+    # Windows refuses the write: said, not swallowed
+    refused = _LightingReg({BOARD_KEY: True}, refuse=True)
+    got = winlighting.check([BOARD_AT], refused)
+    assert got["devices"][0]["state"].startswith("write refused") and refused.on[BOARD_KEY]
+    assert winlighting.release([BOARD_AT], refused) == []
+    # A bench test that keeps Windows' hold: looked at, never written
+    bench = _LightingReg({BOARD_KEY: True})
+    assert winlighting.check([BOARD_AT], bench, release=False)["devices"][0]["state"] == "held"
+    assert bench.writes == 0 and bench.on[BOARD_KEY]
+    # Another program set up to paint the lights through Windows (Gigabyte's, left by its Control Center)
+    gcc = _LightingReg({BOARD_KEY: False}, providers=["WindowsLighting", "65d483df-x_1mmjbktjj1mkp"])
+    assert winlighting.check([BOARD_AT], gcc)["providers"] == ["65d483df-x_1mmjbktjj1mkp"]
+
+
+def _run_board_with_windows(monkeypatch, reg, profile=None, seconds=0.6):
+    from rigtheme import winlighting
+    from rigtheme.lighting import LightingRunner
+    monkeypatch.setattr(winlighting, "_Registry", lambda: reg)
+    monkeypatch.setattr(winlighting.sys, "platform", "win32")
+
+    class Board:
+        direct = True
+
+        def __init__(self):
+            self.connects, self.closed, self.sent = 0, 0, []
+
+        def connect(self):
+            self.connects += 1
+
+        def locations(self):
+            return [BOARD_AT]
+
+        def zones(self):
+            return [{"device": "B550M", "zone": "z", "leds": 2}]
+
+        def set_zone(self, index, colors):
+            self.sent.append(self.connects)
+
+        def resize(self, index, leds):
+            pass
+
+        def close(self):
+            self.closed += 1
+
+    board, said = Board(), []
+    runner = LightingRunner(board, fps=100, log=said.append)
+    runner.set_theme({"effect": "static", "colors": ["#FF0000"], "speed": 1.0},
+                     dict({"zones": [{"device": "B550M", "zone": "z", "leds": 2, "role": "fans"}]}, **(profile or {})))
+    runner.start()
+    time.sleep(seconds)
+    runner.stop()
+    return board, said, runner
+
+
+def test_the_lights_connect_again_after_windows_lets_go(monkeypatch):
+    """CUSTOMPC-3429, 2026-12-22: the release and the first colours went out in the same second. Now the agent
+    waits and connects afresh, and only then sends colours."""
+    reg = _LightingReg({BOARD_KEY: True})
+    board, said, runner = _run_board_with_windows(monkeypatch, reg, seconds=2.8)
+    assert not reg.on[BOARD_KEY] and board.connects == 2 and board.closed >= 1
+    assert board.sent and set(board.sent) == {2}                  # nothing sent on the connection Windows still held
+    assert any("turned off for 048D:5711" in m for m in said) and any("connecting again in 2 s" in m for m in said)
+    assert runner.windows_lighting["devices"] == [{"ids": "048D:5711", "state": "already off"}]
+
+
+def test_windows_lighting_already_off_needs_no_second_connection(monkeypatch):
+    board, said, runner = _run_board_with_windows(monkeypatch, _LightingReg({BOARD_KEY: False}))
+    assert board.connects == 1 and board.sent
+    assert any("048D:5711: already off" in m for m in said)
+
+
+def test_a_refused_write_is_logged_and_the_lights_still_run(monkeypatch):
+    board, said, runner = _run_board_with_windows(monkeypatch, _LightingReg({BOARD_KEY: True}, refuse=True))
+    assert board.connects == 1 and board.sent
+    assert any("write refused" in m for m in said)
+    assert runner.windows_lighting["devices"][0]["state"].startswith("write refused")
+
+
+def test_a_bench_profile_can_keep_windows_lighting(monkeypatch):
+    reg = _LightingReg({BOARD_KEY: True}, providers=["WindowsLighting", "65d483df-x_1mmjbktjj1mkp"])
+    board, said, runner = _run_board_with_windows(monkeypatch, reg, {"keep_windows_lighting": True})
+    assert reg.on[BOARD_KEY] and reg.writes == 0 and board.connects == 1
+    assert any("still holds 048D:5711" in m for m in said)
+    assert any("65d483df-x_1mmjbktjj1mkp. Remove it" in m for m in said)
+    assert runner.windows_lighting["kept"] is True

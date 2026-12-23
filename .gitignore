@@ -13,6 +13,7 @@ listing-media/
 tools/listing/
 vendor/
 themes/*/assets/*.mp4
+themes-retired/
 deploy/builds/*.state.json
 deploy/hub/DEPLOY-ISSUE.md
 phase2/usb/
@@ -24,3 +25,4 @@ docs/seedvr2-test-before-after.jpg
 *.before-*
 *.rtupdate
 update-signing-key.json
+research/new-pc-lights-2026-12-22.html

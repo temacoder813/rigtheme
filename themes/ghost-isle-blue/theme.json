@@ -42,7 +42,7 @@
   "lighting": {
     "effect": "rotate",
     "colors": [
-      "#0020FF"
+      "#0004FF"
     ],
     "speed": 0.4
   }

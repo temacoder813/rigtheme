@@ -1,0 +1,49 @@
+{
+  "schema": 1,
+  "id": "kaleidoscope",
+  "name": "Kaleidoscope",
+  "version": 1,
+  "author": "RigTheme (footage from Pixabay)",
+  "license": "Footage: Pixabay Content License, pixabay.com/videos/abstract-kaleidoscope-8560 (modified: looped with a cross-fade). Use on builds; do not pass the clip on by itself.",
+  "tags": [
+    "rgb",
+    "abstract",
+    "kaleidoscope",
+    "footage",
+    "action"
+  ],
+  "screen": {
+    "fps": 24,
+    "brightness": 100,
+    "background": {
+      "type": "video",
+      "file": "assets/kaleidoscope-loop.mp4",
+      "focus": [
+        0.5,
+        0.5
+      ],
+      "params": {
+        "loop_seconds": 20
+      }
+    },
+    "overlay": {
+      "layout": "gpu",
+      "text": "#FFFFFF",
+      "label": "#FFFFFFEB",
+      "accent": "#7DFFB5",
+      "track": "#7DFFB566",
+      "font": "sans",
+      "warn": "#FF5A5A",
+      "clock": "12h",
+      "outline": "#000000D0"
+    }
+  },
+  "lighting": {
+    "effect": "static",
+    "colors": [
+      "#FFFFFF"
+    ],
+    "speed": 0.4,
+    "hue_cycle": 12
+  }
+}

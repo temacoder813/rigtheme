@@ -37,6 +37,15 @@ def cmd_detect(a) -> int:
         state = f"driver {c['driver']}" if c["driver"] else "recognised, no driver yet"
         where = c["address"].decode("ascii", "replace") if isinstance(c["address"], bytes) else c["address"]
         print(f"{c['name']}  USB {c['vid']:04X}:{c['pid']:04X}  on {where}  ({state})")
+    # What else is on USB: a screen RigTheme has no row for is named here by its maker and ids (never opened).
+    usb = devices.usb_devices() if (a.all or not found) else []
+    for d in devices.maybe_screens(usb):
+        print(f"may be a screen: {d['maker']}  USB {d['vid']:04X}:{d['pid']:04X}  {d['name']}  "
+              f"(no row in RigTheme's screen table: not opened)")
+    if a.all:
+        print("every USB device:")
+        for d in sorted(usb, key=lambda d: (d["vid"], d["pid"])):
+            print(f"  {d['vid']:04X}:{d['pid']:04X}  {d['kind'] or '-'}  {d['service'] or '-'}  {d['status']}  {d['name']}")
     return 0
 
 
@@ -98,15 +107,34 @@ def _test_card(w: int, h: int, label: str) -> Image.Image:
     return img
 
 
+# The forms a first test shows, per driver. `probe --keep <letter>` keeps the one the owner saw right.
+PROBE_VARIANTS = {"hongtai": [("A", {"terminator": False, "keepalive_each": False}),
+                              ("B", {"terminator": True, "keepalive_each": True})],
+                  "cougar": [("A", {"video_upload": False})],
+                  # A: the picture as it is. B: turned a quarter (480x1280 inside a 1280x480 header); some Trofeo
+                  # Vision 360 units with the same firmware want one, some the other (A on the Trofeo test PC, 2026-12-20).
+                  "thermalright": [("A", {"turned": False}), ("B", {"turned": True})]}
+
+
 def cmd_probe(a) -> int:
     """First contact with a real panel: read its identity, then show labelled test cards."""
     found = [c for c in devices.detect() if c["driver"]]
     if not found:
         print("No supported LCD panel is plugged in. Run `rigtheme detect` to see what USB reports.")
         return 1
-    variants = {"hongtai": [("A", {"terminator": False, "keepalive_each": False}),
-                            ("B", {"terminator": True, "keepalive_each": True})],
-                "cougar": [("A", {"video_upload": False})]}
+    variants = PROBE_VARIANTS
+    if a.keep:                                   # the owner saw which card was right: keep it for this PC's screen
+        kept = 0
+        for cand in found:
+            quirks = dict(variants.get(cand["driver"], [])).get(a.keep.upper())
+            if quirks is None:
+                print(f"{cand['name']}: has no variant {a.keep.upper()}")
+                continue
+            devices.remember(cand["vid"], cand["pid"], cand["driver"], cand["name"], {**cand.get("quirks", {}), **quirks})
+            print(f"{cand['name']} (USB {cand['vid']:04X}:{cand['pid']:04X}): keeps variant {a.keep.upper()} {quirks}; "
+                  "restart RigTheme (or the PC) to use it")
+            kept += 1
+        return 0 if kept else 1
     report = []
     for cand in found:
         for label, quirks in variants.get(cand["driver"], [("A", {})]):
@@ -225,6 +253,70 @@ def cmd_run(a) -> int:
     return 0
 
 
+def _header_test() -> int:
+    """A short sequence to film: which header carries which lights, and does the board run its own effects.
+
+    Needs the agent on hold (lights --hold on) so the two do not fight. Steady colours and the board's
+    Breathing go through the board's own modes; the per-header colours through Direct (a colour per light)."""
+    from .lighting import OpenRGBLighting
+    if not paths.get_state().get("lights_hold"):
+        print("put the lights on hold first: rigtheme lights --hold on")
+        return 1
+    cfg = paths.load_config()
+    backend = OpenRGBLighting(cfg["openrgb_host"], int(cfg["openrgb_port"]))
+    backend.direct = False                       # connecting must not switch the board to Direct
+    backend.connect()
+    say = lambda m: print(f"{time.strftime('%H:%M:%S')}  {m}", flush=True)
+    say("devices: " + ", ".join(f"{z['device']} / {z['zone']} ({z['leds']})" for z in backend.zones()))
+    for label, effect, color, wait in (("1. all WHITE, steady", "Static", (255, 255, 255), 6),
+                                       ("2. all RED, steady", "Static", (255, 0, 0), 6),
+                                       ("3. GREEN, the board's Breathing effect", "Breathing", (0, 255, 0), 10)):
+        say(label)
+        backend.board_effect(effect, color, 0.7)
+        time.sleep(wait)
+    say("4. each header its own colour: D_LED1 RED, D_LED2 BLUE, the board's small lights GREEN")
+    from openrgb.utils import RGBColor
+    pick = {"D_LED1": (255, 0, 0), "D_LED2": (0, 0, 255)}
+    done = set()
+    for dev, zone in backend._flat:
+        if id(dev) not in done:
+            dev.set_mode("direct")
+            done.add(id(dev))
+            time.sleep(0.2)
+        zone.set_colors([RGBColor(*pick.get(zone.name, (0, 255, 0)))] * len(zone.leds))
+    time.sleep(10)
+    say("5. all OFF")
+    for dev, zone in backend._flat:
+        zone.set_colors([RGBColor(0, 0, 0)] * len(zone.leds))
+    time.sleep(4)
+    say("done: lights --hold off gives them back to the theme")
+    return 0
+
+
+def cmd_light_timing(a) -> int:
+    """How long one colour write takes per device (lighting.write_timing). The lights go on hold while it runs,
+    since two writers spoil both, and come back to the look afterwards unless they were on hold already."""
+    import time
+    from .lighting import light_timing
+    state = paths.get_state()
+    held = bool(state.get("lights_hold"))
+    if not held:
+        state["lights_hold"] = True
+        paths.write_json(paths.home() / "state.json", state)
+        time.sleep(3)                            # the agent sees the hold before the probe writes
+    try:
+        out = light_timing(a.host, a.port, a.writes, log=print)
+        if a.json:
+            print(json.dumps(out, indent=2, default=str))
+    finally:
+        if not held:
+            state = paths.get_state()
+            if state:                            # never write back a state that could not be read: it would wipe it
+                state["lights_hold"] = False
+                paths.write_json(paths.home() / "state.json", state)
+    return 0
+
+
 def cmd_lights(a) -> int:
     from .lighting import OpenRGBLighting
     if a.hold:                                   # before anything touches OpenRGB: connecting changes its mode
@@ -233,7 +325,9 @@ def cmd_lights(a) -> int:
         paths.write_json(paths.home() / "state.json", state)
         print("lights are " + ("on hold: RigTheme sends them nothing" if a.hold == "on" else "back under RigTheme"))
         return 0
-    if a.effect or a.speed is not None or a.delay is not None or a.color is not None:
+    if a.header_test:
+        return _header_test()
+    if a.effect or a.speed is not None or a.delay is not None or a.color is not None or a.color2 is not None:
         from . import looks
         if a.delay is not None:
             state = paths.get_state()
@@ -241,15 +335,20 @@ def cmd_lights(a) -> int:
             paths.write_json(paths.home() / "state.json", state)
         tid = a.theme or paths.get_state().get("active_theme", "")
         row = looks.styles().get(tid, {})
-        if a.effect or a.speed is not None or a.color is not None:
+        if a.effect or a.speed is not None or a.color is not None or a.color2 is not None:
             row = looks.set_style(tid, None if not a.effect else "" if a.effect == "theme" else a.effect, a.speed,
-                                  None if a.color is None else "" if a.color == "theme" else a.color)
+                                  None if a.color is None else "" if a.color == "theme" else a.color,
+                                  None if a.color2 is None else "" if a.color2 == "theme" else a.color2)
         print(f"{tid}: style {row.get('effect') or 'as the theme came'}, speed {row.get('speed', 'as the theme came')}, "
-              f"colour {row.get('color') or 'as the theme came'}; "
+              f"colour {row.get('color') or 'as the theme came'}"
+              f"{', second colour ' + row['color2'] if row.get('color2') else ''}; "
               f"lights follow the screen after {float(paths.get_state().get('lights_delay', 0)):g} s")
         return 0
     cfg = paths.load_config()
     backend = OpenRGBLighting(cfg["openrgb_host"], int(cfg["openrgb_port"]))
+    # Only listed here (identify and the test are the agent's): connecting must not switch a board to Direct.
+    # Before 2026-12-22 it did, and a board that runs its own effects stayed dark until the next change of look.
+    backend.direct = False
     try:
         backend.connect()
     except Exception as e:
@@ -274,7 +373,7 @@ def cmd_lights(a) -> int:
         state["identify"] = a.identify == "on"
         paths.write_json(paths.home() / "state.json", state)
         print("identify is " + ("ON: each zone shows its colour, with a white dot running from LED 0 to the end"
-                                if a.identify == "on" else "off: the theme is back"))
+                                if a.identify == "on" else "off: theme colors sent to the lights again"))
     if a.write_profile:
         path = paths.ensure_home() / "build.json"
         prof = paths.read_json(path, {})
@@ -344,6 +443,47 @@ def cmd_hub(a) -> int:
     return 0
 
 
+def cmd_snapshot(a) -> int:
+    """The screen's picture as the agent draws it now (theme, the owner's readouts and colour, live readings), to a
+    file: lets the builder see a customer's screen from a distance without a camera."""
+    from . import layouts, looks
+    from .render import Compositor
+    from .sensors import Sensors
+    st = paths.get_state()
+    status = paths.read_json(paths.home() / "status.json", {})
+    size = next((s.get("logical") for s in status.get("screens") or [] if s.get("logical")), None)
+    w, h = (int(size[0]), int(size[1])) if size else (1280, 480)
+    theme = load_theme(paths.themes_dir() / st.get("active_theme", "")) if st.get("active_theme") else list_themes(paths.themes_dir())[0]
+    shown = layouts.chosen(st.get("readouts"))
+    if shown is not None:
+        theme.data["readouts"] = shown
+    if layouts.opacity(st.get("panel_opacity")) is not None:
+        theme.data["panel_opacity"] = layouts.opacity(st.get("panel_opacity"))
+    own = (looks.styles(st).get(theme.id) or {}).get("color")
+    if own:
+        theme.data["key_color"] = own
+    sensors = Sensors()
+    sensors.read()
+    time.sleep(1.0)
+    values = sensors.read()
+    # The agent has been reading for long: what is still missing after these two reads it has given up on.
+    values["_gone"] = tuple(k for k in values if not k.startswith("_") and values[k] is None)
+    try:
+        from .weather import Weather
+        wx = Weather()
+        wx.poll()
+        values.update({k: v for k, v in wx.values.items() if v is not None})
+    except Exception:
+        pass
+    comp = Compositor(theme, w, h, paths.find_ffmpeg())
+    try:
+        comp.frame(float(a.at), values).save(a.out)
+    finally:
+        comp.close()
+    print(f"{theme.id} at {w}x{h}, readouts {shown or 'the theme\'s own'}: {a.out}")
+    return 0
+
+
 def cmd_look(a) -> int:
     """Put on a colour look, or list them."""
     from . import looks
@@ -383,6 +523,107 @@ def cmd_rotate(a) -> int:
         rot = looks.rotation()
     order = ", ".join(r["id"] for r in looks.looks()) or "no looks installed"
     print(f"rotation is {'on' if rot['on'] else 'off'}: {order}; every {rot['seconds']} seconds")
+    return 0
+
+
+def _part_line(part: dict) -> str:
+    where = f"{part['device']} / {part['zone']}, lights {part['start']}..{part['start'] + part['leds'] - 1}" if part.get("zone") \
+        else "lit by its own controller, not by RigTheme" if part.get("self_lit") else "follows the board"
+    also = "".join(f", also {x}..{x + n - 1}" for x, n in part.get("also") or [])
+    return f"  {part['id']}  {part['kind']:<13}  {part['name'] or '(no name)'}  [{where}{also}]"
+
+
+def cmd_parts(a) -> int:
+    """The lit parts this PC has (fans, a cooler, strimers, light strips), as the lights preview lists them. The builder
+    fills the list in before the PC ships; the owner adds to it and changes it in the app. Same list, same checks."""
+    from . import looks
+    try:
+        if a.action == "add":
+            if not a.args:
+                raise ValueError("say what it is: " + ", ".join(looks.PART_KINDS))
+            row = {"kind": a.args[0], "name": a.name or ""}
+            for key in ("device", "zone", "leds", "start", "lanes", "fans", "ring"):
+                if getattr(a, key) is not None:
+                    row[key] = getattr(a, key)
+            if a.reverse:
+                row["reverse"] = True
+            if a.outside:
+                row["outside"] = True
+            if a.self_lit:
+                row["self_lit"] = True
+                looks._part(row)                     # a header and a controller of its own do not go together: said before anything is added
+            for _ in range(max(1, min(looks.MOST_PARTS, a.count))):
+                print("added" + _part_line(looks.add_part(dict(row))))
+        elif a.action == "set":                      # the whole list at once: fan:4 cooler "strip=Under the shroud"
+            rows = []
+            for spec in a.args:
+                kind, sep, rest = spec.partition("=")
+                if sep:
+                    rows.append({"kind": kind, "name": rest})
+                    continue
+                kind, sep, rest = spec.partition(":")
+                if sep and not rest.isdigit():
+                    raise ValueError(f"{spec}: after the colon comes how many, as in fan:4")
+                rows += [{"kind": kind, "name": ""}] * (int(rest) if sep else 1)
+            if not rows:
+                raise ValueError("give the parts, as in: parts set fan:4 cooler")
+            if len(rows) > looks.MOST_PARTS:
+                raise ValueError(f"no more than {looks.MOST_PARTS} parts")
+            for row in rows:                         # every row is checked before anything is taken away
+                if looks.part_kind(row["kind"], row["name"]) is None:
+                    raise ValueError(f"{row['kind']}: not a kind of part (" + ", ".join(looks.PART_KINDS) + ")")
+            for part in looks.own_parts():
+                looks.remove_part(part["id"])
+            for row in rows:
+                looks.add_part({**row, "self_lit": bool(a.self_lit)})
+        elif a.action == "outside":                  # parts outside <id> ... [off]: lights on the outside of the case
+            off = bool(a.args) and a.args[-1] == "off"
+            named = a.args[:-1] if a.args and a.args[-1] in ("on", "off") else a.args
+            if not named:
+                raise ValueError("give the part's id (the first column of the list). Add off to take it back inside")
+            for pid in named:
+                if not looks.set_outside(pid, not off):
+                    raise ValueError(f"no part with the id {pid}")
+        elif a.action == "self-lit":                 # parts self-lit all | parts self-lit <id> ... [off]
+            off = bool(a.args) and a.args[-1] == "off"
+            named = a.args[:-1] if a.args and a.args[-1] in ("on", "off") else a.args
+            if not named:
+                raise ValueError("give the part's id (the first column of the list), or: all. Add off to hand it back to the board")
+            ids = [part["id"] for part in looks.own_parts() if not part["zone"]] if named == ["all"] else named
+            for pid in ids:
+                if not looks.set_self_lit(pid, not off):
+                    raise ValueError(f"no part with the id {pid}")
+        elif a.action == "remove":
+            if not a.args:
+                raise ValueError("give the part's id (the first column of the list), or: all")
+            ids = [part["id"] for part in looks.own_parts()] if a.args == ["all"] else a.args
+            for pid in ids:
+                if not looks.remove_part(pid):
+                    raise ValueError(f"no part with the id {pid}")
+        elif a.action == "also":                     # parts also <id> <first light>:<how many> ... | parts also <id> none
+            if len(a.args) < 2:
+                raise ValueError("give the part's id, then the other parts' lights it shows too, as in 0:20 (or none)")
+            runs = []
+            for spec in [] if a.args[1:] == ["none"] else a.args[1:]:
+                first, sep, count = spec.partition(":")
+                if not (sep and first.isdigit() and count.isdigit()):
+                    raise ValueError(f"{spec}: give the first light and how many, as in 0:20")
+                runs.append([int(first), int(count)])
+            if not looks.set_also(a.args[0], runs):
+                raise ValueError(f"no part with the id {a.args[0]}")
+        elif a.action == "rename":
+            if len(a.args) != 2:
+                raise ValueError("give the part's id and its new name")
+            if not looks.rename_part(a.args[0], a.args[1]):
+                raise ValueError(f"no part with the id {a.args[0]}")
+    except ValueError as e:
+        print(f"parts: {e}", file=sys.stderr)
+        return 1
+    parts = looks.own_parts()
+    tied = looks.shared(parts)
+    print(f"{len(parts)} part(s) set for this PC" + (":" if parts else " (the app shows what the light map alone gives)"))
+    for part in parts:
+        print(_part_line(part) + (f"  (shares lights with {', '.join(tied[part['id']])}, not changed on its own)" if part["id"] in tied else ""))
     return 0
 
 
@@ -480,9 +721,13 @@ def main(argv=None) -> int:
     p.add_argument("--version", action="version", version=__version__)
     p.add_argument("--home", help="use this folder for themes and settings instead of the PC-wide one")
     sub = p.add_subparsers(dest="cmd", required=True)
-    sub.add_parser("detect", help="list LCD panels plugged in").set_defaults(fn=cmd_detect)
+    s = sub.add_parser("detect", help="list LCD panels plugged in (and USB devices that may be a screen RigTheme does not know)")
+    s.add_argument("--all", action="store_true", help="also list every USB device Windows sees, with its ids")
+    s.set_defaults(fn=cmd_detect)
     s = sub.add_parser("probe", help="first test on a real panel: show labelled test cards")
     s.add_argument("--seconds", type=float, default=5.0)
+    s.add_argument("--keep", metavar="LETTER", help="keep the variant that showed a clean, complete picture for this "
+                                                    "PC's screen (no test cards are shown)")
     s.set_defaults(fn=cmd_probe)
     sub.add_parser("themes", help="list themes").set_defaults(fn=cmd_themes)
     s = sub.add_parser("hardware", help="what this PC has: its screen, and every light device the lighting server found")
@@ -521,6 +766,10 @@ def main(argv=None) -> int:
     s.add_argument("--preview", help="folder for simulated screens' preview.png")
     s.add_argument("--seconds", type=float)
     s.set_defaults(fn=cmd_run)
+    s = sub.add_parser("snapshot", help="save the screen's picture as the agent draws it now")
+    s.add_argument("--out", default="snapshot.png")
+    s.add_argument("--at", default="2.0", help="seconds into the theme's video")
+    s.set_defaults(fn=cmd_snapshot)
     s = sub.add_parser("look", help="put on a colour look (green, white, blue), or list them")
     s.add_argument("name", nargs="?")
     s.add_argument("--skip", nargs="+", metavar="THEME", help="take these screens out of the rotation")
@@ -530,6 +779,25 @@ def main(argv=None) -> int:
     s.add_argument("action", nargs="?", choices=["on", "off"])
     s.add_argument("--seconds", type=int, help="how long each look stays (10 or more)")
     s.set_defaults(fn=cmd_rotate)
+    s = sub.add_parser("parts", help="the lit parts this PC has (fans, a cooler, strimers, light strips), for the lights preview")
+    s.add_argument("action", nargs="?", choices=["list", "add", "set", "remove", "rename", "self-lit", "outside", "also"], default="list")
+    s.add_argument("args", nargs="*", help='add: fan | cooler | gpu_strimer | board_strimer | strip.  set: fan:4 cooler "strip=Under the shroud".  remove: an id, or all.  rename: id and name.  '
+                                           'self-lit: ids, or all, then on (the default) or off.  outside: ids, then on or off.  '
+                                           'also: id, then other parts\' lights it shows too through a splitter (0:20), or none')
+    s.add_argument("--self-lit", action="store_true", help="add, set: these parts are lit by a controller of their own (a case hub with a button, a remote), "
+                                                           "not by RigTheme: the app draws them gray instead of in the theme's color")
+    s.add_argument("--name", help="add: what the owner sees, as in \"Rear fan\"")
+    s.add_argument("--count", type=int, default=1, help="add: this many of them")
+    s.add_argument("--device", help="add: the light device the header is on (a header whose lights are counted)")
+    s.add_argument("--zone", help="add: the header")
+    s.add_argument("--leds", type=int, help="add: how many lights the part has")
+    s.add_argument("--start", type=int, help="add: its first light on the header, from 0")
+    s.add_argument("--lanes", type=int, help="add: light guides of a strimer, or rings of a cooler")
+    s.add_argument("--outside", action="store_true", help="add: its lights are on the outside of the case")
+    s.add_argument("--ring", type=int, help="add: lights in one fan ring, where fans share one signal (a case hub)")
+    s.add_argument("--fans", type=int, help="add: a group of fans that is one part (\"Bottom fans\": 3), sharing its lights")
+    s.add_argument("--reverse", action="store_true", help="add: its lights run the other way")
+    s.set_defaults(fn=cmd_parts)
     s = sub.add_parser("lights", help="list OpenRGB lighting zones")
     s.add_argument("--write-profile", action="store_true")
     s.set_defaults(fn=cmd_lights)
@@ -543,14 +811,23 @@ def main(argv=None) -> int:
     s.add_argument("--identify", choices=["on", "off"], help="paint every zone its own colour (the agent does it)")
     s.add_argument("--test", action="store_true", help="play the bench sequence made to be filmed")
     s.add_argument("--hold", choices=["on", "off"], help="on: the agent leaves the lights alone")
+    s.add_argument("--header-test", action="store_true", help="with the lights on hold: steady white, red, the board's "
+                                                               "Breathing, then each header its own colour (to film)")
     s.add_argument("--test-delay", type=float, default=5.0)
-    s.add_argument("--effect", choices=["breathing", "pulse", "static", "rotate", "theme"],
+    s.add_argument("--effect", choices=["breathing", "pulse", "static", "rotate", "cycle", "rainbow", "stream", "stream2", "streamout", "theme"],
                    help="the owner's light style for one theme (theme: as it came)")
     s.add_argument("--theme", help="the theme the style is for (default: the active one)")
     s.add_argument("--speed", type=int, help="effect speed, 0 to 100")
     s.add_argument("--color", help="light colour for a theme: #RRGGBB, rainbow (the RGB cycle), or theme (its own)")
+    s.add_argument("--color2", help="second light colour, for the two-colour effects: #RRGGBB, or theme (its own)")
     s.add_argument("--delay", type=float, help="extra seconds the lights wait after the screen on a new look")
     s.set_defaults(fn=cmd_lights)
+    s = sub.add_parser("light-timing", help="time one colour write per lighting device (the lights hold meanwhile)")
+    s.add_argument("--writes", type=int, default=20)
+    s.add_argument("--host", default="127.0.0.1")
+    s.add_argument("--port", type=int, default=6742)
+    s.add_argument("--json", action="store_true")
+    s.set_defaults(fn=cmd_light_timing)
     s = sub.add_parser("hub", help="the shared theme library")
     s.add_argument("action", choices=["serve", "list", "pull", "push", "record"])
     s.add_argument("theme", nargs="*")

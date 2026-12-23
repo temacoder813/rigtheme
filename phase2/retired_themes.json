@@ -1,0 +1,18 @@
+{
+  "note": "Themes RigTheme no longer ships. The installer removes them from a PC (an update included) unless the owner made a theme of that name or changed it. The owner, 2026-12-21: remove all of the made-here themes (\"remove all the slop\", then \"remove all of them\"). Kept as test samples in tests/themes.",
+  "themes": [
+    "blush-pearl",
+    "cloud-nine",
+    "glacier-frost",
+    "ice-crystal-night",
+    "midnight-pop",
+    "monochrome-studio",
+    "pastel-candy",
+    "sakura-drift",
+    "snowfall",
+    "snowfield-minimal",
+    "soft-aurora",
+    "white-cyan-lab",
+    "white-gold-atelier"
+  ]
+}

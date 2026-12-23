@@ -1,24 +1,24 @@
 {
   "schema": 1,
   "id": "moon-cave-rich-green",
-  "name": "Moonlit Cave, rich green",
-  "version": 1,
+  "name": "Moonlit Cave, emerald green",
+  "version": 2,
   "author": "RigTheme (footage from Pixabay)",
-  "license": "Footage: Pixabay Content License, pixabay.com/videos/fantasy-cave-waterfall-river-moon-188673 (modified: looped, scaled). Use on builds; do not pass the clip on by itself.",
+  "license": "Footage: Pixabay Content License, pixabay.com/videos/fantasy-cave-waterfall-river-moon-188673 (modified: looped, scaled, recoloured). Use on builds; do not pass the clip on by itself.",
   "tags": [
     "green",
     "fantasy",
     "night",
     "footage",
     "calm",
-    "rich green"
+    "emerald green"
   ],
   "screen": {
     "fps": 24,
     "brightness": 100,
     "background": {
       "type": "video",
-      "file": "assets/moon-cave-loop.mp4",
+      "file": "assets/moon-cave-green-loop.mp4",
       "focus": [
         0.5,
         0.33
@@ -42,7 +42,7 @@
   "lighting": {
     "effect": "rotate",
     "colors": [
-      "#00C81E"
+      "#009E10"
     ],
     "speed": 0.4
   }

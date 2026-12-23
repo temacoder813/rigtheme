@@ -1,0 +1,47 @@
+{
+  "schema": 1,
+  "id": "particle-orb-rich-green",
+  "name": "Particle Orb, emerald green",
+  "version": 1,
+  "author": "RigTheme (footage from Pixabay)",
+  "license": "Footage: Pixabay Content License, pixabay.com/videos/abstract-sphere-orb-particle-orbit-337 (modified: looped with a cross-fade, fitted to the screen's height on black). Use on builds; do not pass the clip on by itself.",
+  "tags": [
+    "green",
+    "abstract",
+    "orb",
+    "footage",
+    "dark"
+  ],
+  "screen": {
+    "fps": 24,
+    "brightness": 100,
+    "background": {
+      "type": "video",
+      "file": "assets/particle-orb-loop.mp4",
+      "focus": [
+        0.5,
+        0.5
+      ],
+      "params": {
+        "loop_seconds": 11
+      }
+    },
+    "overlay": {
+      "layout": "gpu",
+      "text": "#FFFFFF",
+      "label": "#FFFFFFEB",
+      "accent": "#7DFFB5",
+      "track": "#7DFFB566",
+      "font": "sans",
+      "warn": "#FF5A5A",
+      "clock": "12h",
+      "outline": "#000000D0"
+    }
+  },
+  "lighting": {
+    "effect": "static",
+    "colors": [
+      "#009E10"
+    ]
+  }
+}

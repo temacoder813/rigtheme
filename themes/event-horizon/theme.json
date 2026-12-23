@@ -41,7 +41,7 @@
   "lighting": {
     "effect": "rotate",
     "colors": [
-      "#FFC800"
+      "#FF4500"
     ],
     "speed": 0.4
   }

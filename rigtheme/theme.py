@@ -19,9 +19,9 @@ from pathlib import Path
 SCHEMA = 1
 ID_RE = re.compile(r"^[a-z0-9][a-z0-9-]{1,48}$")
 BG_TYPES = {"generated", "video", "image"}
-WIDGET_TYPES = {"text", "clock", "ring", "bar", "card", "scrim", "gauge", "icon"}
+WIDGET_TYPES = {"text", "clock", "ring", "bar", "card", "scrim", "gauge", "icon", "panel", "strip", "rule"}
 SHAPES = {"tall", "square", "wide"}
-EFFECTS = {"static", "breathing", "pulse", "rotate", "gradient", "wave", "chase", "sparkle", "snowfall", "meadow", "screen",
+EFFECTS = {"static", "breathing", "pulse", "rotate", "gradient", "wave", "chase", "sparkle", "snowfall", "meadow", "stream", "stream2", "streamout", "screen",
            "off"}
 MAX_BUNDLE_BYTES = 300 * 1024 * 1024
 MAX_FILES = 200
@@ -68,6 +68,9 @@ def validate(data: dict) -> list[str]:
             for key in ("text", "label", "accent", "track", "shadow", "card", "warn", "scrim", "outline"):
                 if overlay.get(key) and not _is_hex(overlay[key]):
                     errs.append(f"screen.overlay.{key} must be a #RRGGBB or #RRGGBBAA colour")
+            pin = overlay.get("key")             # pins the readouts' colour key (Theme.key_color)
+            if pin and not (str(pin).lower() in ("neutral", "rainbow") or re.fullmatch(r"#[0-9a-fA-F]{6}", str(pin))):
+                errs.append('screen.overlay.key must be a #RRGGBB colour, "neutral" or "rainbow"')
     layouts = {"widgets": screen.get("widgets") or []}
     for shape, items in (screen.get("layouts") or {}).items():
         if shape not in SHAPES:
@@ -123,14 +126,43 @@ class Theme:
         # `readouts` in the data is the owner's own choice of what the screen shows (time, weather, GPU, CPU):
         # the agent and the owner's app put it there, as they do `key_color`. It applies to every theme.
         parts = self.data.get("readouts")
+        # `panel_opacity` likewise: how solid the owner wants the panels the readouts sit on (layouts.OPACITY).
+        strength = {"panel_opacity": self.data["panel_opacity"]} if self.data.get("panel_opacity") is not None else {}
+        # and `text_size`: how large the owner wants the CPU and GPU boxes, text and all (layouts.TEXT_SIZES).
+        if self.data.get("text_size") is not None:
+            strength["text_size"] = self.data["text_size"]
         if parts is not None:
-            return expand(self.screen.get("overlay") or {"layout": "gpu", "outline": "#000000D0"}, shape,
-                          self.key_color(), parts=parts)
-        if self.screen.get("overlay"):
-            return expand(self.screen["overlay"], shape, self.key_color())
-        return []
+            overlay = {**(self.screen.get("overlay") or {"layout": "gpu", "outline": "#000000D0"}), **strength}
+        elif self.screen.get("overlay"):
+            overlay = {**self.screen["overlay"], **strength}
+        else:
+            return []
+        # The screen draws this every frame; the layout only changes when one of expand's inputs does (the owner's
+        # readouts, panel strength or colors, or the theme's overlay), so the last one is kept and reused.
+        args = (shape, self.key_color(), min(w, h) / max(w, h))
+        stamp = (args, repr(overlay), repr(parts))
+        last = getattr(self, "_laid", None)
+        if last is None or last[0] != stamp:
+            last = self._laid = (stamp, expand(overlay, args[0], args[1], parts=parts, aspect=args[2]))
+        return last[1]
 
     def key_color(self) -> str | None:
+        """The colour the readouts are matched to: "#RRGGBB", "neutral" or "rainbow" (layouts reads it).
+
+        The owner (2026-12-21): the gauge colours "should go with the picture since that is where the contrast is
+        tied to". So, in this order:
+          1. `screen.overlay.key` in theme.json: a theme that pins its readouts' colour keeps it;
+          2. the picture or video the theme shows (picture_colors): a picture changed in the theme editor, or
+             one the owner uploaded, brings its own colours, whatever the theme's look or lights say;
+          3. a generated background has no file to look at: the colour of the lights (light_color).
+        """
+        pinned = (self.screen.get("overlay") or {}).get("key")
+        if pinned:
+            return str(pinned)
+        from .picture_colors import theme_key
+        return theme_key(self) or self.light_color()
+
+    def light_color(self) -> str | None:
         """The theme's colour: what its lights show ("#RRGGBB", or "rainbow" for a colour cycle).
 
         `key_color` in the data wins: the agent puts the owner's own choice of light colour there.

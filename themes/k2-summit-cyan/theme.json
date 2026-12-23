@@ -1,0 +1,47 @@
+{
+  "schema": 1,
+  "id": "k2-summit-cyan",
+  "name": "K2 Summit, light blue",
+  "version": 1,
+  "author": "RigTheme (footage from Pixabay)",
+  "license": "Footage: Pixabay Content License, pixabay.com/videos/k2-mountain-karakoram-summit-snow-1407 (modified: looped forward and back). Use on builds; do not pass the clip on by itself.",
+  "tags": [
+    "cyan",
+    "mountain",
+    "snow",
+    "stars",
+    "footage"
+  ],
+  "screen": {
+    "fps": 24,
+    "brightness": 100,
+    "background": {
+      "type": "video",
+      "file": "assets/k2-summit-loop.mp4",
+      "focus": [
+        0.5,
+        0.4
+      ],
+      "params": {
+        "loop_seconds": 8
+      }
+    },
+    "overlay": {
+      "layout": "gpu",
+      "text": "#FFFFFF",
+      "label": "#FFFFFFEB",
+      "accent": "#7DFFB5",
+      "track": "#7DFFB566",
+      "font": "sans",
+      "warn": "#FF5A5A",
+      "clock": "12h",
+      "outline": "#000000D0"
+    }
+  },
+  "lighting": {
+    "effect": "static",
+    "colors": [
+      "#0B9DFF"
+    ]
+  }
+}

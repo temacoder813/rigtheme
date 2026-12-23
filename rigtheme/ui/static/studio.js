@@ -82,7 +82,7 @@ function preview() {
   const w = Math.max(32, Math.round(r.width * DPR / 2) * 2), h = Math.max(32, Math.round(r.height * DPR / 2) * 2);
   const id = d ? "~draft" : S.sel, tag = d ? `rev=${S.rev}` : `v=${S.nonce}`;
   live.show(`/api/stream/${id}?w=${w}&h=${h}&fps=20&${tag}`);
-  lights.show(`/api/lights/${id}?fans=36&strip=40&${tag}`);
+  lights.show(`/api/lights/${id}?${tag}`);
 }
 const pushDraft = debounce(async () => {
   if (!dirty()) return preview();
@@ -367,9 +367,13 @@ async function renderBuild() {
     what.firstChild.textContent = s.name;
     what.lastChild.textContent = s.usb + (s.width ? ` · ${s.width}×${s.height}` : "");
     const acts = el("div", { class: "acts" });
-    if (s.driver === "hongtai") {
-      for (const [q, label, tip] of [["terminator", "End mark", "Send an end mark after each picture. Try this if the screen stays black."],
-                                     ["keepalive_each", "Keep-alive", "Send a keep-alive with every picture. Try this if the picture freezes."]]) {
+    const chips = {
+      hongtai: [["terminator", "End mark", "Send an end mark after each picture. Try this if the screen stays black."],
+                ["keepalive_each", "Keep-alive", "Send a keep-alive with every picture. Try this if the picture freezes."]],
+      thermalright: [["turned", "Turned picture", "Send the picture turned a quarter. Some Trofeo screens need this: try it if the picture comes out sideways or cut off."]],
+    }[s.driver];
+    if (chips) {
+      for (const [q, label, tip] of chips) {
         acts.append(el("button", { class: "chip" + (s.quirks[q] ? " on" : ""), "data-tip": tip, onclick: async () => {
           s.quirks[q] = !s.quirks[q];
           if (await act(() => api("build/quirks", { usb: s.usb, driver: s.driver, name: s.name, quirks: s.quirks }))) renderBuild();
@@ -504,6 +508,7 @@ $$(".rail [data-view]").forEach(b => { b.onclick = () => show(b.dataset.view); }
 
 (async function boot() {
   hydrateIcons();
+  modeButton($("#mode"));                                // dark or light: Windows decides until it is chosen here
   await refresh();
   const first = S.state.themes.find(t => t.id === S.state.active) || S.state.themes[0];
   if (first) await load(first.id);

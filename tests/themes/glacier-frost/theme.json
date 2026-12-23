@@ -1,0 +1,55 @@
+{
+  "schema": 1,
+  "id": "glacier-frost",
+  "name": "Glacier Frost",
+  "version": 1,
+  "author": "RigTheme starter set",
+  "license": "CC0-1.0 (generated background, original palette)",
+  "tags": [
+    "white-build",
+    "ice"
+  ],
+  "screen": {
+    "fps": 24,
+    "brightness": 85,
+    "background": {
+      "type": "generated",
+      "generator": "aurora",
+      "params": {
+        "base": "#0A2A3A",
+        "colors": [
+          "#E8FBFF",
+          "#9FEAFF",
+          "#3FC8F0"
+        ],
+        "loop_seconds": 30,
+        "particles": {
+          "count": 30,
+          "color": "#FFFFFFCC",
+          "size": 0.006,
+          "direction": "none"
+        }
+      }
+    },
+    "overlay": {
+      "layout": "gauges",
+      "text": "#FFFFFF",
+      "label": "#CFEFFFCC",
+      "accent": "#7FE3FF",
+      "track": "#FFFFFF33",
+      "font": "light",
+      "warn": "#FF4D6D",
+      "shadow": "#0A2A3A"
+    }
+  },
+  "lighting": {
+    "effect": "gradient",
+    "colors": [
+      "#E8FBFF",
+      "#9FEAFF",
+      "#3FC8F0",
+      "#1A7FD0"
+    ],
+    "speed": 0.25
+  }
+}

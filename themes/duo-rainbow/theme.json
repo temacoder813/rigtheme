@@ -1,0 +1,61 @@
+{
+  "schema": 1,
+  "id": "duo-rainbow",
+  "name": "Rainbow Flow",
+  "version": 1,
+  "author": "RigTheme",
+  "license": "CC0-1.0 (generated background, original palette)",
+  "tags": [
+    "duo",
+    "rgb",
+    "lights-only"
+  ],
+  "screen": {
+    "fps": 24,
+    "brightness": 100,
+    "background": {
+      "type": "generated",
+      "generator": "aurora",
+      "params": {
+        "base": "#101018",
+        "colors": [
+          "#FF3B3B",
+          "#3BFF7A",
+          "#3B6BFF"
+        ],
+        "loop_seconds": 30
+      }
+    },
+    "overlay": {
+      "layout": "gauges",
+      "text": "#FFFFFF",
+      "label": "#FFFFFFCC",
+      "accent": "#FFFFFF",
+      "track": "#FFFFFF33",
+      "font": "light",
+      "warn": "#FF4D6D",
+      "shadow": "#101018"
+    }
+  },
+  "lighting": {
+    "effect": "static",
+    "colors": [
+      "#FFFFFF"
+    ],
+    "speed": 0.4,
+    "hue_cycle": 3.85,
+    "board": {
+      "speed": 1.0
+    },
+    "parts": {
+      "gpu": {
+        "effect": [
+          "Rainbow Wave",
+          "Rainbow",
+          "Spectrum Cycle"
+        ],
+        "speed": 0.55
+      }
+    }
+  }
+}
