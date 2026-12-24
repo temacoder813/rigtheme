@@ -1,0 +1,160 @@
+{
+  "looks": [
+    {
+      "color": "#19E62E",
+      "id": "green",
+      "name": "Light green",
+      "themes": [
+        "ufo-city",
+        "moon-cave",
+        "turquoise-coast",
+        "storm-coast-green",
+        "kelp-school-green",
+        "fish-school-green",
+        "aurora-ribbons-green",
+        "aurora-peak-green",
+        "particle-orb-green"
+      ]
+    },
+    {
+      "color": "#009E10",
+      "id": "rich-green",
+      "name": "Emerald green",
+      "themes": [
+        "ufo-city-rich-green",
+        "moon-cave-rich-green",
+        "evergreen-sun",
+        "synthwave-green",
+        "kelp-school-rich-green",
+        "fish-school-rich-green",
+        "aurora-ribbons-rich-green",
+        "aurora-peak-rich-green",
+        "particle-orb-rich-green"
+      ]
+    },
+    {
+      "color": "#FFFFFF",
+      "id": "white",
+      "name": "White",
+      "themes": [
+        "dragon-oath",
+        "dragon-summit",
+        "ink-dragons",
+        "snowfall-forest",
+        "hidden-cove",
+        "storm-coast-white",
+        "ice-dragon-white",
+        "k2-summit-white",
+        "crochet-lace"
+      ]
+    },
+    {
+      "color": "#0B9DFF",
+      "id": "cyan",
+      "name": "Light blue",
+      "themes": [
+        "prism-eye",
+        "rain-gaze",
+        "ghost-isle-cyan",
+        "ocean-worlds",
+        "storm-coast-cyan",
+        "ice-dragon-cyan",
+        "kelp-school-cyan",
+        "fish-school-cyan",
+        "k2-summit-cyan"
+      ]
+    },
+    {
+      "color": "#0004FF",
+      "id": "blue",
+      "name": "Blue",
+      "themes": [
+        "hyperspace",
+        "moon-tide",
+        "blade-gaze",
+        "blossom-falls",
+        "ghost-isle-blue",
+        "synthwave-blue",
+        "skull-emblem-blue"
+      ]
+    },
+    {
+      "color": "#FF0000",
+      "id": "red",
+      "name": "Red",
+      "themes": [
+        "skull-emblem-red"
+      ]
+    },
+    {
+      "color": "#FF8200",
+      "id": "orange",
+      "name": "Orange",
+      "themes": [
+        "sunset-shore"
+      ]
+    },
+    {
+      "color": "#DD00FF",
+      "id": "purple",
+      "name": "Purple",
+      "themes": [
+        "amethyst-glow",
+        "synthwave-purple",
+        "astro-skull"
+      ]
+    },
+    {
+      "color": "#FF4500",
+      "id": "gold",
+      "name": "Gold",
+      "themes": [
+        "gold-vortex",
+        "event-horizon",
+        "amber-gems-gold"
+      ]
+    },
+    {
+      "color": "#FFC200",
+      "id": "yellow",
+      "name": "Yellow",
+      "themes": [
+        "amber-gems-yellow"
+      ]
+    },
+    {
+      "color": "#FF2B84",
+      "id": "pink",
+      "name": "Light pink",
+      "themes": [
+        "pink-bokeh",
+        "anime-fest-light"
+      ]
+    },
+    {
+      "color": "#F00061",
+      "id": "rich-pink",
+      "name": "Rich pink",
+      "themes": [
+        "pink-nebula",
+        "anime-fest-rich"
+      ]
+    },
+    {
+      "color": "rainbow",
+      "id": "rgb",
+      "name": "RGB color cycle",
+      "themes": [
+        "glow-bloom",
+        "aurora-trees",
+        "kaleidoscope",
+        "kaleido-bloom"
+      ]
+    }
+  ],
+  "replaced": {
+    "#F55F00": "#FF4500",
+    "#FF09FC": "#DD00FF",
+    "#FF7A1A": "#FF8200"
+  }
+}
