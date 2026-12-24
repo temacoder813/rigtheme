@@ -463,6 +463,20 @@ def test_recorded_rotation_moves_color_every_step():
     assert len(set(shown[:13])) == 13
 
 
+def test_recorded_rotation_plays_the_longest_unplayed_video():
+    themes_of = {look["id"]: look["themes"] for look in _reference("colors.json")["looks"]}
+    look_of = {theme: look for look, themes in themes_of.items() for theme in themes}
+    everything = next(run for run in _reference("rotation.json")["runs"] if run["name"] == "everything")
+    last_shown = {}                                            # theme: the step that last showed it
+
+    for step, theme in enumerate(everything["steps"], 1):
+        of_the_look = themes_of[look_of[theme]]
+        unshown = [other for other in of_the_look if other not in last_shown]
+        allowed = unshown or [min(of_the_look, key=last_shown.__getitem__)]
+        assert theme in allowed, f"step {step}"
+        last_shown[theme] = step
+
+
 def test_reference_files_match_their_hashes(tmp_path):
     assert mismatched(REFERENCE) == []
 
