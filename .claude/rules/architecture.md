@@ -16,12 +16,12 @@ Source: `src/rigtheme`.
 
 | Path | What lives there |
 |---|---|
-| `<domain module>` | The leaf: closed value types, immutable records, value objects, the named error hierarchy. No first-party import |
-| `<ports module>` | Small interfaces owned by the code that calls them. They return domain records, never dicts, JSON or SDK objects |
-| `<stages or services>` | Logic that takes records and returns records; each knows the domain and the ports, nothing else |
-| `<adapters>` | One adapter per port and system, over its own SDK, translating both ways; a fake for each port |
-| `<composition root>` | Runs the stages in order; the one place that picks real adapters |
-| `scripts/`, `<entry points>` | Entry points: `main()`, handlers, command-line tools |
+| `src/rigtheme/core` | Values and rules, with no input, output or clock |
+| `src/rigtheme/ports` | The interfaces core's callers depend on |
+| `src/rigtheme/adapters` | One module per outside thing |
+| `src/rigtheme/services` | The running logic over ports |
+| `src/rigtheme/apps` | Puts services and adapters together; the entry points and the composition root |
+| `src/rigtheme/devtools` | For development, never shipped |
 
 ## Dependency direction: a DAG, never a cycle
 - The domain is the leaf. Ports depend on the domain. Stages depend on the domain and the ports. Adapters depend on a
