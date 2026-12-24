@@ -1,0 +1,105 @@
+{
+  "repository": "temacoder813/rigtheme",
+  "branch": "baseline-0.3.2",
+  "commit": "eb7f41a6cbb0e6bf84735162b120e36c3645bf66",
+  "python": "3.12.11",
+  "suite": {
+    "packages": {
+      "bottle": "0.13.5",
+      "cffi": "2.1.1",
+      "clr-loader": "0.3.1",
+      "colorama": "0.4.6",
+      "hidapi": "0.16.0",
+      "iniconfig": "2.3.1",
+      "numpy": "2.5.5",
+      "nvidia-ml-py": "13.620.70",
+      "openrgb-python": "0.3.8",
+      "packaging": "26.4",
+      "pillow": "13.0.0",
+      "pluggy": "1.7.0",
+      "proxy-tools": "0.1.0",
+      "psutil": "7.2.2",
+      "pycparser": "3.12",
+      "pygments": "2.21.1",
+      "pyserial": "3.5",
+      "pytest": "9.2.0",
+      "pythonnet": "3.2.1",
+      "pywebview": "6.2.1",
+      "typing-extensions": "4.16.0"
+    },
+    "passed": 596,
+    "failed": 17,
+    "failures": [
+      {
+        "test": "tests/test_rigtheme.py::test_every_starter_theme_renders_on_every_screen_shape[size0]",
+        "missing_file": "themes/amber-gems-gold/assets/amber-gems-gold.mp4"
+      },
+      {
+        "test": "tests/test_rigtheme.py::test_every_starter_theme_renders_on_every_screen_shape[size1]",
+        "missing_file": "themes/amber-gems-gold/assets/amber-gems-gold.mp4"
+      },
+      {
+        "test": "tests/test_rigtheme.py::test_every_starter_theme_renders_on_every_screen_shape[size2]",
+        "missing_file": "themes/amber-gems-gold/assets/amber-gems-gold.mp4"
+      },
+      {
+        "test": "tests/test_rigtheme.py::test_every_starter_theme_renders_on_every_screen_shape[size3]",
+        "missing_file": "themes/amber-gems-gold/assets/amber-gems-gold.mp4"
+      },
+      {
+        "test": "tests/test_rigtheme.py::test_every_starter_theme_renders_on_every_screen_shape[size4]",
+        "missing_file": "themes/amber-gems-gold/assets/amber-gems-gold.mp4"
+      },
+      {
+        "test": "tests/test_rigtheme.py::test_snowfall_forest_theme_loops_with_its_lights",
+        "missing_file": "themes/snowfall-forest/assets/conifers-loop.mp4"
+      },
+      {
+        "test": "tests/test_rigtheme.py::test_gpu_layout_keeps_text_readable_over_the_forest_video",
+        "missing_file": "themes/snowfall-forest/assets/conifers-loop.mp4"
+      },
+      {
+        "test": "tests/test_rigtheme.py::test_the_clock_and_gauge_stand_out_inside_the_themes_own_colour",
+        "missing_file": "themes/ufo-city/assets/ufo-city-green-loop.mp4"
+      },
+      {
+        "test": "tests/test_ui.py::test_readouts_follow_the_lights_until_the_owner_picks_colours",
+        "missing_file": "themes/ink-dragons/assets/ink-dragons-loop.mp4"
+      },
+      {
+        "test": "tests/test_update.py::test_an_update_installs_and_the_owners_things_stay",
+        "missing_file": "themes/ink-dragons/assets/ink-dragons-loop.mp4"
+      },
+      {
+        "test": "tests/test_part_groups.py::test_the_trofeo_template_holds_the_groups_as_wired",
+        "missing_file": "deploy/builds/gigabyte-b550m-trofeo.state.json"
+      },
+      {
+        "test": "tests/test_part_groups.py::test_a_part_is_set_alone_only_when_no_other_part_lights_its_lights",
+        "missing_file": "deploy/builds/gigabyte-b550m-trofeo.state.json"
+      },
+      {
+        "test": "tests/test_part_groups.py::test_a_shared_part_is_not_offered_and_keeps_no_style_of_its_own",
+        "missing_file": "deploy/builds/gigabyte-b550m-trofeo.state.json"
+      },
+      {
+        "test": "tests/test_part_groups.py::test_the_picture_names_only_the_parts_the_list_offers",
+        "missing_file": "deploy/builds/gigabyte-b550m-trofeo.state.json"
+      },
+      {
+        "test": "tests/test_thermalright.py::test_themes_too_heavy_for_the_trofeo_link_are_left_out",
+        "missing_file": "themes/gold-vortex/assets/gold-vortex-loop.mp4"
+      },
+      {
+        "test": "tests/test_weather_setup.py::test_a_small_move_is_no_move",
+        "missing_file": null,
+        "cause": "Its two places are about 210 km apart and 0.3.2 counts 3 km as a move. The places were replaced with made-up ones before the public push."
+      },
+      {
+        "test": "tests/test_tray.py::test_a_second_start_shows_the_first_window",
+        "missing_file": null,
+        "cause": "RigTheme was open on the build PC during the run; the test expects that it is not."
+      }
+    ]
+  }
+}
