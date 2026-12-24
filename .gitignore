@@ -1,0 +1,28 @@
+# Keys, never committed; .env.example holds the names only
+.env
+.env.*
+!.env.example
+.claude/settings.local.json
+
+# The TDD guard's record of the last test run (.claude/hooks/tdd_record.py), gate output and the tools' caches
+.claude/tdd-state.json
+.claude/worktrees/
+coverage-summary/
+.ruff_cache/
+.DS_Store
+Thumbs.db
+~$*
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+.pytest_cache/
+.coverage
+.coverage.*
+.hypothesis/
+.mutmut-cache/
+mutants/
+build/
+*.egg-info/

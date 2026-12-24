@@ -1,0 +1,16 @@
+# Weekly update pull requests for the packages (decision Q-10): a dependency update is
+# a supply-chain change, so it arrives as a pull request that waits for the owner. After a package update, regenerate
+# the lock in the same pull request (CLAUDE.md says how); the lock is what the bench installs.
+version: 2
+updates:
+  - package-ecosystem: pip
+    directory: /
+    schedule:
+      interval: weekly
+    # The runtime requirements may be open ranges (>=). Only open a pull request when a new version falls outside the
+    # range, which is what a security fix looks like; do not raise the lower bound every week.
+    versioning-strategy: increase-if-necessary
+    groups:
+      python-packages:
+        patterns: ["*"]
+        update-types: ["minor", "patch"]

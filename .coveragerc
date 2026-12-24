@@ -1,0 +1,18 @@
+# Coverage of lines and branches (F-TEST-08). The gate holds the critical paths the design names to every line and
+# branch; nothing is set here. The exclusions are lines that can never run by design; a
+# `# pragma: no cover` stays refused by the hooks. The automated kit owns this file; the owner changes it.
+[run]
+source = src/rigtheme
+branch = True
+concurrency = multiprocessing, thread
+
+[report]
+show_missing = True
+skip_covered = True
+exclude_also =
+    if TYPE_CHECKING:
+    if __name__ == .__main__.:
+    case _ as unreachable:
+    assert_never\(
+    ^\s*\.\.\.\s*$
+    raise InvariantError\(

@@ -1,0 +1,16 @@
+# The dependency direction from .claude/rules/architecture.md, checked by import-linter (lint-imports).
+# Parentheses mark a module as optional, so a contract holds before its modules exist. The layers below are
+# placeholders: replace them with the project's own, top to bottom, as the architecture takes shape. Layers
+# separated by `|` are siblings that may not import each other. This file is the project's to design and a
+# guardrail to change: the owner edits it.
+[importlinter]
+root_package = rigtheme
+
+[importlinter:contract:layers]
+name = Dependencies point down: entry point, adapters, services, domain
+type = layers
+layers =
+    (rigtheme.main)
+    (rigtheme.adapters)
+    (rigtheme.services)
+    (rigtheme.domain)
