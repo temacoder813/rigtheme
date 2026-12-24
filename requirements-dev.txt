@@ -3,11 +3,11 @@
 # pytest and coverage are pinned exactly, like the linters: with filterwarnings = error a new release's own
 # deprecation warnings could turn the suite red overnight. Every package here, and every package they need, is in
 # requirements.lock with its hashes (decision Q-10); regenerate the lock after a change (see requirements.txt).
-pytest==9.1.1
-coverage==7.16.2
+pytest==9.2.0
+coverage==7.18.0
 # The TDD loop and the gate's suite timing run the suite across worker processes (-n); coverage stays one process.
-pytest-xdist==3.8.0
+pytest-xdist==3.9.0
 # Property-based tests for arithmetic and other laws (.claude/rules/tdd.md). CI runs them derandomized.
-hypothesis==6.168.5
+hypothesis==6.177.1
 # Mutation testing on changed code, once the coverage of the critical paths passes 90% (F-TEST-09).
-mutmut==3.8.0
+mutmut==3.10.0
