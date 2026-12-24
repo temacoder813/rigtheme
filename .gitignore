@@ -32,9 +32,9 @@ build/
 update-signing-key.json
 *.rtupdate
 themes/*/assets/*.mp4
-vendor/
-dist/
-preview/
+/vendor/
+/dist/
+/preview/
 .devhome/
 hub-data/
 listing-media/
