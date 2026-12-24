@@ -1,0 +1,4 @@
+{
+  "mode": "unattended",
+  "why": "Set by the automated kit. In unattended mode the agent writes the tests and works alone: guardrail paths are refused, dependencies come only from approved_requirements.txt, and what the agent would have asked the owner goes in docs/decision-log.md. The owner sets it to normal when pairing; the agent cannot edit this file."
+}

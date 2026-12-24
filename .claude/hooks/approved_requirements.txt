@@ -1,0 +1,5 @@
+# The dependencies the owner has approved for this project. In unattended mode protect.py lets requirements.txt
+# list only these lines, exactly as written, and lets package.json list only these name@range lines under
+# "dependencies". A package or version that is not listed here is an owner decision: record it in
+# docs/decision-log.md, under "Owner decisions", and carry on with the work that does not depend on it.
+# The owner adds a line (a package, with its PyPI or npm link in the comment) to approve one.

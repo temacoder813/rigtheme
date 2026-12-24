@@ -1,0 +1,218 @@
+{
+  "kit": "automated-kit",
+  "kit_version": "0.12.1",
+  "profiles": [
+    "python"
+  ],
+  "parameters": {
+    "project": "rigtheme",
+    "source_dirs": {
+      "python": "src/rigtheme"
+    },
+    "test_dirs": {
+      "python": "tests"
+    },
+    "guardrails": [
+      "reference/"
+    ],
+    "python_version": "3.12.11",
+    "node_version": "24",
+    "coverage_exclude": [],
+    "filterwarnings": [],
+    "extra_paths": [],
+    "fakes_packages": [],
+    "composition_roots": [],
+    "boundary_modules": [],
+    "domain_modules": [],
+    "critical_paths": []
+  },
+  "tools": {
+    "RUFF": "0.16.10",
+    "BASEDPYRIGHT": "1.40.2",
+    "DEPTRY": "0.25.1",
+    "IMPORT_LINTER": "2.15",
+    "VULTURE": "2.16",
+    "COMPLEXIPY": "8.0.1",
+    "SEMGREP": "1.179.0",
+    "PIP_AUDIT": "2.10.0",
+    "GITLEAKS": "8.30.1",
+    "GITLEAKS_SHA256": "551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb",
+    "GITLEAKS_SHA256_WINDOWS_X64": "d29144deff3a68aa93ced33dddf84b7fdc26070add4aa0f4513094c8332afc4e",
+    "PYTEST": "9.1.1",
+    "COVERAGE": "7.16.2",
+    "PYTEST_XDIST": "3.8.0",
+    "HYPOTHESIS": "6.168.5",
+    "MUTMUT": "3.8.0",
+    "CPO_SHA": "054417d0fc687dd7d639331f21522d0e06c09cf9",
+    "TOB_SHA": "82fe8226252622fa807643bdca1710901198553a",
+    "ESLINT": "10.11.0",
+    "ESLINT_JS": "10.0.1",
+    "TYPESCRIPT_ESLINT": "8.70.1",
+    "TYPESCRIPT": "6.0.3",
+    "GLOBALS": "17.12.0",
+    "VITEST": "5.0.2",
+    "VITEST_COVERAGE_V8": "5.0.2",
+    "PLAYWRIGHT_TEST": "1.63.0",
+    "TYPES_NODE": "24.19.2",
+    "FAST_CHECK": "4.10.2",
+    "STRYKER_CORE": "10.0.0",
+    "STRYKER_VITEST_RUNNER": "10.0.0"
+  },
+  "required_checks": [
+    "bench/gate",
+    "bench/security",
+    "bench/spec-check",
+    "bench/weakened-tests",
+    "bench/review"
+  ],
+  "files": {
+    ".claude/hooks/after_edit.py": {
+      "sha256": "f60b25534abc41961892d7508c70d7582f968d96afbef1425ee5a82daf31d419",
+      "seed": false
+    },
+    ".claude/hooks/approved_requirements.txt": {
+      "sha256": "0cefa5d7f65b547fb959de9dfbd2bab3b2577cddf6cafa720d4454bdc6958a8b",
+      "seed": true
+    },
+    ".claude/hooks/guardlib.py": {
+      "sha256": "d7c7962d85d76599c3fc08ae9a61e0ef5e5361eca434e82d205cea6f2656e42c",
+      "seed": false
+    },
+    ".claude/hooks/guardrails.json": {
+      "sha256": "62054106db9c1a6771c63df6aae66c140b9559665c87b912bd1932d70e41a7c5",
+      "seed": false
+    },
+    ".claude/hooks/mode.json": {
+      "sha256": "7b99b209aa255353e0d50779ae22d384a95b9a3dd5259598c89ffcda31a30e3e",
+      "seed": true
+    },
+    ".claude/hooks/protect.py": {
+      "sha256": "286ed1c1c377dd33de84436a976b4157542df7c9948932e76d2b4e4f0148f705",
+      "seed": false
+    },
+    ".claude/hooks/stop_gate.py": {
+      "sha256": "a670ffb20c354039397cf4e608e397101e5585c95e0262fd288150bde4d3d841",
+      "seed": false
+    },
+    ".claude/hooks/tdd_record.py": {
+      "sha256": "f67448e2c349358ce8cf74e497e8033d05e70f6405b441c7ea1861738cd32bb0",
+      "seed": false
+    },
+    ".claude/hooks/tdd_state.py": {
+      "sha256": "4172554f7654061da1cfd8543ebf1aacf8f83a47abff5156e3be58699eaa0fea",
+      "seed": false
+    },
+    ".claude/rules/architecture.md": {
+      "sha256": "4ce07ae04deaa8dac5befcbc168eea6944ec3fe36ff31125e5d4e4a4091b31e1",
+      "seed": true
+    },
+    ".claude/rules/composability.md": {
+      "sha256": "a0ba457747d94a31b5c66e2df6139282e17969824f94aaaac623a594e99c0d49",
+      "seed": false
+    },
+    ".claude/rules/readability.md": {
+      "sha256": "a8563f3ef3a885b84d8b283b98a93a0585eca8131ece676dd8a6a582d507626e",
+      "seed": false
+    },
+    ".claude/rules/tdd.md": {
+      "sha256": "a154ee6c4e643615c34897a57a2b82f9d6a939b9c1ca17674da683afe71bbe19",
+      "seed": false
+    },
+    ".claude/settings.json": {
+      "sha256": "6abf299297f87992ef4acaea3884ea956b7d5a1ccc812272177bb03ce282f2bf",
+      "seed": false
+    },
+    ".coveragerc": {
+      "sha256": "f7287bcdc0b2a62555542f22eb4204239f07923f8007fec31a6c6c362c5b7465",
+      "seed": false
+    },
+    ".env.example": {
+      "sha256": "f79c80217f335a83f95a4c1e91b0b1a067b3d17e7053919cacb3b9bc1cb0ac08",
+      "seed": true
+    },
+    ".gitattributes": {
+      "sha256": "7789da41c88ecc91ad188c9ad41e89d951dd577d26deb6e2a505619a4e7ed802",
+      "seed": true
+    },
+    ".github/dependabot.yml": {
+      "sha256": "0c2c515a92b08e9405758b0893707cfe52e97f2aeab567002d4153267dabbc69",
+      "seed": false
+    },
+    ".github/pull_request_template.md": {
+      "sha256": "ed588386bb35933a4aa43ff030479dcfc2f6880716d057520e987a1b8a7e5977",
+      "seed": true
+    },
+    ".github/scripts/review_round.py": {
+      "sha256": "e933b08a0e9036fdf878b0b99ff15577ae13e6ea59a18da2aefe65db265a9c58",
+      "seed": false
+    },
+    ".github/scripts/spec_check.py": {
+      "sha256": "85a137e56f520fe15029f1e72971ba6f239e2942aa06a8da6f18fad6319f07fc",
+      "seed": false
+    },
+    ".github/scripts/weakened_tests.py": {
+      "sha256": "1013cac9130cd712c86cb62d52d0b6cca66f7baae12418ce8bb0ab88390a8254",
+      "seed": false
+    },
+    ".gitignore": {
+      "sha256": "9bcd706cf7e23cea709f11a2de683fa501ee66801f3fd16fc43a2222289fa9f8",
+      "seed": true
+    },
+    ".gitleaksignore": {
+      "sha256": "814d9ac77bb9d7948192f634419e84cf24bc072e873db57bfbed54180a876ee6",
+      "seed": true
+    },
+    ".importlinter": {
+      "sha256": "6d26f28d1b3a922afe64b6de562d746b7153ded5eda1a4c57a6edd846b9cca7b",
+      "seed": true
+    },
+    "CLAUDE.md": {
+      "sha256": "4db19a9b5732fea0c9b3a0392e31d39fdf1214e38a4918db2bb42af0b760b31a",
+      "seed": true
+    },
+    "bench/run.py": {
+      "sha256": "49f35e7dd618356176540a8d764edacf43c19854751639bbab6b4a008e221d13",
+      "seed": false
+    },
+    "docs/decision-log.md": {
+      "sha256": "779e7be0076efa3c73f5881d88c2c18c3d8c3503784bc03498f65b3943014430",
+      "seed": true
+    },
+    "pyproject.toml": {
+      "sha256": "36f721704fd44b268d3d96f24a6247deba8166a6b109696aff1d280880f45e65",
+      "seed": true
+    },
+    "pyrightconfig.json": {
+      "sha256": "cc41eebc483710188559dbcd4024826125e746b980182d22a7fecb63624c81d0",
+      "seed": false
+    },
+    "pytest.ini": {
+      "sha256": "c33942c14521582ec4ba54ce6edad0152e5e11801473c62e4606b4fb0153e0a4",
+      "seed": false
+    },
+    "requirements-dev.txt": {
+      "sha256": "d0f439ac64aa9d5e26f6286645b0905f43d2dc014940adc99aa0630804c135a8",
+      "seed": true
+    },
+    "requirements.lock": {
+      "sha256": "e52182b3031f868345cbfcbc7b2683f929757977d94b2e22e4d6392cfad7bded",
+      "seed": true
+    },
+    "requirements.txt": {
+      "sha256": "67fdab7fc931f47abbec8d42ae9e5db7c378412170d74f7584fc16ddffd27eeb",
+      "seed": true
+    },
+    "ruff.toml": {
+      "sha256": "c3ade1d19651c2f1e1992b64e37727dc2b4ff418247bc5609a34d943099a34d7",
+      "seed": false
+    },
+    "scripts/quality_report.py": {
+      "sha256": "2d2a86302548272a159319e5f12b89031d09353bf38bff33ccce2665c0a99550",
+      "seed": false
+    },
+    "tests/conftest.py": {
+      "sha256": "1816c3ead39acdf21fccf38a6c72eda41e82376802584630f79282f6ef5b6414",
+      "seed": true
+    }
+  }
+}

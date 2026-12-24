@@ -1,0 +1,15 @@
+# The dependency direction from .claude/rules/architecture.md, checked by import-linter (lint-imports).
+# The layers are listed top to bottom (decisions.md, SD-09); every one exists, so none is optional. Layers
+# separated by `|` are siblings that may not import each other. This file is the project's to design and a
+# guardrail to change: the owner edits it.
+[importlinter]
+root_package = rigtheme
+
+[importlinter:contract:layers]
+name = Dependencies point down: apps and devtools, adapters and services, ports, core
+type = layers
+layers =
+    rigtheme.apps | rigtheme.devtools
+    rigtheme.adapters | rigtheme.services
+    rigtheme.ports
+    rigtheme.core

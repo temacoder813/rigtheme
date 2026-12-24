@@ -1,0 +1,50 @@
+# Keys, never committed; .env.example holds the names only
+.env
+.env.*
+!.env.example
+.claude/settings.local.json
+
+# The TDD guard's record of the last test run (.claude/hooks/tdd_record.py), gate output and the tools' caches
+.claude/tdd-state.json
+.claude/worktrees/
+coverage-summary/
+.ruff_cache/
+.DS_Store
+Thumbs.db
+~$*
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+.pytest_cache/
+.coverage
+.coverage.*
+.hypothesis/
+.mutmut-cache/
+mutants/
+build/
+*.egg-info/
+
+# Kept out of this public repository, as in 0.3.2: the update signing key, theme videos, built updates, other
+# makers' programs, and a build PC's own files
+update-signing-key.json
+*.rtupdate
+themes/*/assets/*.mp4
+/vendor/
+/dist/
+/preview/
+.devhome/
+hub-data/
+listing-media/
+tools/listing/
+deploy/builds/*.state.json
+deploy/hub/DEPLOY-ISSUE.md
+phase2/usb/
+phase2/make_usb_kit.ps1
+research/photo-studio-minimum.html
+docs/broll-shopping-list.html
+docs/listing-media-options.html
+docs/seedvr2-test-before-after.jpg
+*.before-*

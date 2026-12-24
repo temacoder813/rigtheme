@@ -1,0 +1,49 @@
+# Ruff for this repository: correctness and hygiene, and the mechanical part of .claude/rules/readability.md and
+# composability.md. It lints and checks only; there is no formatter (F-CODE-01), because the explanatory trailing
+# comments are column-aligned on purpose and `ruff format` collapses them. There is no baseline: every rule applies
+# to every file from the first commit, and a finding is fixed, never listed. The automated kit owns this file; the
+# owner changes it. The pinned Ruff version is in .automated-kit.json, read by the hooks, the gate and CI alike.
+line-length = 120
+target-version = "py312"
+src = ["src", "tests"]
+extend-exclude = ["runs", "build", "node_modules"]
+
+[lint]
+select = [
+    "E",    # pycodestyle errors, including E501 line length at 120 and E741 ambiguous names
+    "F",    # pyflakes: undefined and unused names
+    "UP",   # pyupgrade: deprecated syntax and imports
+    "B",    # bugbear: mutable defaults, loop-variable closures, zip without strict
+    "SIM",  # simplify
+    "I",    # import order
+    "S",    # bandit security checks
+    "BLE",  # blind `except Exception`
+    "PGH",  # blanket `noqa` and `type: ignore` without a code
+    "RUF",  # ruff's own rules, including unused `noqa`
+    "C90",  # McCabe complexity, max 10
+    "ERA",  # commented-out code
+    "DTZ",  # naive datetimes
+    "N",    # pep8 naming: CapWords classes, lowercase functions, Error suffix on exceptions
+    "ARG",  # unused function arguments
+    "PLR0911", "PLR0912", "PLR0913", "PLR0915",  # too many returns (6), branches (12), arguments (5), statements (50)
+    "D101", "D102", "D103",  # public classes, methods and functions carry a docstring
+    "ANN001", "ANN201",      # arguments and return values of public functions carry type hints
+    "RET",  # consistent returns
+    "C4",   # comprehension idioms
+    "PIE",  # misc. simplifications
+]
+
+[lint.isort]
+known-first-party = ["rigtheme"]
+
+[lint.mccabe]
+max-complexity = 10
+
+[lint.per-file-ignores]
+# Standing exceptions, each with its reason. There is no baseline block: a finding is fixed, never listed here.
+"tests/**" = ["S101", "S603", "D101", "D102", "D103", "ANN001", "ANN201"]  # asserts are the point
+".claude/hooks/*.py" = ["S603", "S607"]    # subprocess with a constant argument list, no shell, no user input
+".github/scripts/*.py" = ["S603", "S607"]  # same
+"bench/*.py" = ["S603", "S607"]            # same: the runner starts git, gh, uv, npm and claude
+"scripts/*.py" = ["S603", "S607"]          # same
+"src/rigtheme/**" = ["S603", "S607"]  # same, in the project's own source folder (--source-dir)

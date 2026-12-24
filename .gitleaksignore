@@ -1,0 +1,2 @@
+# Reviewed gitleaks false positives, one fingerprint (commit:file:rule:line) per line. Like the other checks this
+# list only shrinks; a new entry needs the owner's approval and a reason here. Empty at the start.

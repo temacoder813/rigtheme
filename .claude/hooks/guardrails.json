@@ -1,0 +1,82 @@
+{
+  "source": "software-factory philosophy/factory.md, F-GUARD-02 (decision Q-04): the core list, kept as the philosophy states it",
+  "core": [
+    {
+      "what": "hooks and their configuration",
+      "paths": [
+        ".claude/",
+        ".cursor/hooks/",
+        ".cursor/hooks.json"
+      ]
+    },
+    {
+      "what": "the bench's scripts",
+      "paths": [
+        "bench/"
+      ]
+    },
+    {
+      "what": "what remains of .github: the scripts the bench calls",
+      "paths": [
+        ".github/"
+      ]
+    },
+    {
+      "what": "agent instructions, at any depth",
+      "paths": [
+        "CLAUDE.md",
+        "AGENTS.md"
+      ]
+    },
+    {
+      "what": "dependency manifests and lock files",
+      "paths": [
+        "pyproject.toml",
+        "requirements*.txt",
+        "package.json",
+        "*.lock",
+        "*-lock.json"
+      ]
+    },
+    {
+      "what": ".env* and .gitignore",
+      "paths": [
+        ".env*",
+        ".gitignore"
+      ]
+    },
+    {
+      "what": "permission files",
+      "paths": [
+        ".claude/settings.json",
+        ".claude/settings.local.json"
+      ]
+    },
+    {
+      "what": "mode files",
+      "paths": [
+        "mode.json"
+      ]
+    },
+    {
+      "what": "suppression baselines and ignore lists a check reads",
+      "paths": [
+        ".gitleaksignore"
+      ]
+    }
+  ],
+  "kit": [
+    ".automated-kit.json",
+    "scripts/quality_report.py",
+    ".git",
+    ".mcp.json",
+    "ruff.toml",
+    "pyrightconfig.json",
+    "pytest.ini",
+    ".coveragerc",
+    ".importlinter"
+  ],
+  "project": [
+    "reference/"
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "typeCheckingMode": "standard",
+  "enableTypeIgnoreComments": false,
+  "reportMatchNotExhaustive": "error",
+  "reportMissingTypeArgument": "error",
+  "extraPaths": ["src"],
+  "exclude": ["**/__pycache__", "runs", "build", ".claude", ".github", ".venv", "node_modules"]
+}

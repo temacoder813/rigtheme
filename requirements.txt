@@ -1,0 +1,5 @@
+# This project's runtime dependencies; pyproject.toml reads this file, so it is the only list.
+# Rule: a package is listed here only once the code imports it, so deptry stays green and the list stays true.
+# In unattended mode only lines from .claude/hooks/approved_requirements.txt may appear (the protect hook checks).
+# After any change here or in requirements-dev.txt, regenerate the hashed lock that CI and the environment install:
+#   uv pip compile requirements.txt requirements-dev.txt --universal --generate-hashes --python-version 3.12 --output-file requirements.lock
