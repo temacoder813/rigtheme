@@ -58,3 +58,13 @@ words, or "Opus, with no source" when nothing settled it.
 - Chosen: a number written as text (`"6742"`) is a problem and takes the default, where 0.3.2 converted it; an empty maker, board or screen is a problem; `rotate` takes multiples of 90 below nothing too (-90 is 270).
 - Source: the design of issue #18 for the first and the last; Opus, with no source, for the second.
 - To overrule: change `core/config.py` and `core/build_profile.py`.
+
+### 2026-12-26, issue #13: what a bundle may hold beyond the design (review round 1)
+- Chosen: theme.json at most 1 MiB, told by its declared size before it is unpacked, because a small packed one could take gigabytes to parse; a name that is not UTF-8, is over 240 characters, or could be a short name Windows gives another file (`theme~1.jso`) is unsafe; device names are told as Windows tells them (`CON .txt`, `COM¹`); two entries at one place in the zip are damage.
+- Source: Opus, with no source; the largest theme.json of 0.3.2 is 1,222 bytes.
+- To overrule: change `core/bundle.py`.
+
+### 2026-12-26, issue #13: Hypothesis's time limit for one example
+- Chosen: none (`deadline=None` in `tests/conftest.py`). `test_themes_round_trip` failed once and passed in the next run while the PC was busy; its examples take up to 32 milliseconds on an idle PC, and the limit is 200. The cause was not reproduced.
+- Source: Opus, with no source; the gate measures the suite's time, and no rule here gives one example a limit.
+- To overrule: take `deadline=None` out.
