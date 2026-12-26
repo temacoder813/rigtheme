@@ -33,3 +33,18 @@ words, or "Opus, with no source" when nothing settled it.
 - Chosen: `whole` and `number` may have no upper limit, `number` may refuse its low end, `entries` reads a list with paths such as `colors[0]`, and a path shows a key cut to 60 characters with nothing unprintable in it.
 - Source: Opus, with no source; the theme and settings formats (issues #12 and #17) have such limits and lists.
 - To overrule: change `Fields` in `core/document.py`.
+
+### 2026-12-26, issue #11: a video listed twice in one color (review round 1)
+- Chosen: it counts once, at its first place.
+- Source: Opus, with no source; 0.3.2 stuck on such a video when its color was pressed again.
+- To overrule: change `offered_looks` in `core/looks.py`.
+
+### 2026-12-26, issue #14: public field names, and line breaks in a header's name (review round 1)
+- Chosen: `PART_FIELDS` in `core/parts.py`, and the same for each kind of document in `core/styles.py` (issue #15), so the settings reader does not repeat them. A device or zone name with a line break in it is refused.
+- Source: Opus, with no source; state.json joins the two names with a line break.
+- To overrule: change `Part` and `PART_FIELDS` in `core/parts.py`.
+
+### 2026-12-26, issue #12: small forms of theme format 2
+- Chosen: any backslash in a background's `file` is refused; `overlay` must be written, null for no readouts; the speed of a board or a part is 0 to 1 like the theme's; a background that is drawn drops `zoom` and `focus` in format 1 with a problem, even a wrong one.
+- Source: Opus, with no source, for the first three; the design of issue #12 for the last.
+- To overrule: change `core/theme_format.py`.
