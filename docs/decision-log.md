@@ -48,3 +48,13 @@ words, or "Opus, with no source" when nothing settled it.
 - Chosen: any backslash in a background's `file` is refused; `overlay` must be written, null for no readouts; the speed of a board or a part is 0 to 1 like the theme's; a background that is drawn drops `zoom` and `focus` in format 1 with a problem, even a wrong one.
 - Source: Opus, with no source, for the first three; the design of issue #12 for the last.
 - To overrule: change `core/theme_format.py`.
+
+### 2026-12-26, issue #12: a blank zoom, and dotted paths (review round 1)
+- Chosen: format 1 gives a background zoom 1 only when zoom is missing or null; an empty text is refused, as in 0.3.2. A part of `file` that is empty, `.` or `..` is refused, so `./a.png`, which 0.3.2 took, is not.
+- Source: criterion S3-AC-003 for the zoom; Opus, with no source, for the path.
+- To overrule: change `core/theme_format.py`.
+
+### 2026-12-26, issue #18: small forms of config and build profile
+- Chosen: a number written as text (`"6742"`) is a problem and takes the default, where 0.3.2 converted it; an empty maker, board or screen is a problem; `rotate` takes multiples of 90 below nothing too (-90 is 270).
+- Source: the design of issue #18 for the first and the last; Opus, with no source, for the second.
+- To overrule: change `core/config.py` and `core/build_profile.py`.
