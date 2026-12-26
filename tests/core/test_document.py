@@ -25,6 +25,7 @@ from rigtheme.core.document import (
 def _step(name):
     def step(document):
         document["done"].append(name)
+        document["seen"].append(document["schema"])
         return document, (Problem(name, "not known; left out"),)
     return step
 
@@ -48,10 +49,11 @@ def _nested(depth):
     ({}, 1, ["one", "two"], 3),
 ], ids=["no-schema", "first", "middle", "whole-float", "newest", "first-is-one"])
 def test_upgrade_runs_each_step_once(given_keys, first, done, schema):
-    document = {**given_keys, "done": []}
+    document = {**given_keys, "done": [], "seen": []}
     before = copy.deepcopy(document)
     upgraded, problems = upgrade(document, first=first, steps=STEPS)
     assert (upgraded["done"], upgraded["schema"]) == (done, schema)
+    assert upgraded["seen"] == list(range(schema - len(done), schema))    # each step saw the format it takes
     assert [problem.path for problem in problems] == done
     assert document == before
 
@@ -109,6 +111,12 @@ def test_an_unusable_value_takes_the_default(entry, text):
     assert len(problems) == 1
 
 
+def test_a_value_is_defaulted_unless_it_is_an_entry():
+    problems: list[Problem] = []
+    assert or_default(lambda: Fields({}).flag("on"), True, problems) is True
+    assert problems == [Problem("on", "expected yes or no; the default is used")]
+
+
 @pytest.mark.parametrize(("problem", "text"), [
     (unusable("a.b", "a list", entry=False), "expected a list; the default is used"),
     (unusable("a.b", "a list", entry=True), "expected a list; left out"),
@@ -144,6 +152,11 @@ REFUSALS = {
                          "a number from -inf to inf"),
     "whole": (lambda f: f.whole("k", 1, 5), [True, 2.5, "3", 0, 6, float("nan"), float("inf")],
               "a whole number from 1 to 5"),
+    "number-at-least": (lambda f: f.number("k", 0), [-0.1, float("inf"), 10**400], "a number of at least 0"),
+    "number-above": (lambda f: f.number("k", 0, above=True), [0, -1], "a number above 0"),
+    "number-above-up-to": (lambda f: f.number("k", 0, 1, above=True), [0, 1.1], "a number above 0, up to 1"),
+    "whole-at-least": (lambda f: f.whole("k", 1), [0, 1.5], "a whole number of at least 1"),
+    "entries": (lambda f: f.entries("k"), [{}, "a"], "a list"),
     "flag": (lambda f: f.flag("k"), [0, "yes"], "yes or no"),
     "choice": (lambda f: f.choice("k", ("dark", "light")), ["blue", ["dark"]], "one of: dark, light"),
     "items": (lambda f: f.items("k"), [{}, "a"], "a list"),
@@ -173,7 +186,13 @@ def test_fields_refuse_what_does_not_fit(name):
     (lambda f: f.number("k", 0, 1), 0, 0.0),
     (lambda f: f.number("k", 0, 1), 1, 1.0),
     (lambda f: f.whole("k", 1, 5), 3.0, 3),
+    (lambda f: f.whole("k", 1, 5), 1, 1),
     (lambda f: f.whole("k", 1, 5), 5, 5),
+    (lambda f: f.whole("k", 1), 10**20, 10**20),
+    (lambda f: f.number("k", 0), 0, 0.0),
+    (lambda f: f.number("k", 0, above=True), 0.1, 0.1),
+    (lambda f: f.number("k", 0, 1, above=True), 1, 1.0),
+    (lambda f: f.entries("k").keys(), ["a", "b"], ["0", "1"]),
     (lambda f: f.flag("k"), False, False),
     (lambda f: f.choice("k", ("dark", "light")), "light", "light"),
     (lambda f: f.items("k"), [1], [1]),
@@ -183,8 +202,9 @@ def test_fields_refuse_what_does_not_fit(name):
     (lambda f: f.has("k"), 0, True),
     (lambda f: f.has("k"), None, False),
     (lambda f: f.has("other"), 0, False),
-], ids=["text", "words-empty", "number-low", "number-high", "whole-float", "whole-high", "flag", "choice", "items",
-        "value", "section", "parsed", "has", "has-null", "has-missing"])
+], ids=["text", "words-empty", "number-low", "number-high", "whole-float", "whole-low", "whole-high", "whole-open",
+        "number-open", "number-above", "number-above-high", "entries", "flag", "choice", "items", "value", "section",
+        "parsed", "has", "has-null", "has-missing"])
 def test_fields_read_what_fits(read, value, result):
     got = read(Fields({"k": value}))
     assert got == result
@@ -229,3 +249,34 @@ def test_unread_keys_are_found():
     assert str(refused.value) == "weather.town: expected no such field"
     fields.skip("theme")
     fields.finish()
+
+
+@pytest.mark.parametrize("value", [None, 0], ids=["null", "zero"])
+def test_asking_for_a_key_reads_it(value):
+    fields = Fields({"k": value})
+    fields.has("k")
+    assert fields.unread() == []
+
+
+def test_a_list_is_read_entry_by_entry():
+    fields = Fields({"colors": ["#000000", "no", None], "own_parts": [{}, {}, {"leds": 0}]})
+    colors = fields.entries("colors")
+    assert colors.parsed("0", parse_color).hex == "#000000"
+    with pytest.raises(DocumentError) as refused:
+        colors.parsed("1", parse_color)
+    assert refused.value.path == "colors[1]"
+    assert colors.unread() == ["colors[2]"]
+    with pytest.raises(DocumentError) as refused:
+        fields.entries("own_parts").section("2").whole("leds", 1)
+    assert refused.value.path == "own_parts[2].leds"
+
+
+@pytest.mark.parametrize(("key", "shown"), [
+    ("a\nb\x00c\u2028d", "a b c d"),
+    ("k" * 60, "k" * 60),
+    ("k" * 61, "k" * 60 + "..."),
+], ids=["not-printable", "longest", "too-long"])
+def test_a_key_is_made_safe_for_a_path(key, shown):
+    fields = Fields({key: 1}, "weather")
+    assert fields.unread() == [f"weather.{shown}"]
+    assert Fields({key: 1}).at(key) == shown

@@ -28,3 +28,8 @@ words, or "Opus, with no source" when nothing settled it.
 - Chosen: `unknown_key`, `no_longer_used`, `twice`, `over_limit`, `names_nothing` and `unusable` in `core/document.py`, each giving a `Problem`.
 - Source: Opus, with no source; the design asked for one function per wording and named none.
 - To overrule: rename them there; the slices after this one use them.
+
+### 2026-12-26, issue #10: what the reader needs for the slices after this one (review round 1)
+- Chosen: `whole` and `number` may have no upper limit, `number` may refuse its low end, `entries` reads a list with paths such as `colors[0]`, and a path shows a key cut to 60 characters with nothing unprintable in it.
+- Source: Opus, with no source; the theme and settings formats (issues #12 and #17) have such limits and lists.
+- To overrule: change `Fields` in `core/document.py`.

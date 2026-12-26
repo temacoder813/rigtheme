@@ -12,6 +12,7 @@ JsonObject = dict[str, object]
 
 _THE_FILE = "the file"
 _SCHEMA = "schema"
+_LONGEST_KEY = 60                              # of a key in a path: keys come from the document
 
 
 class DocumentError(RigThemeError):
@@ -86,10 +87,14 @@ class Fields:
         self.path = path
         self._object: JsonObject = value
         self._read_keys: set[str] = set()
+        self._in_list = False
 
     def at(self, key: str) -> str:
-        """The path of `key`."""
-        return f"{self.path}.{key}" if self.path else key
+        """The path of `key`, with what cannot be printed made a space and a long key cut."""
+        shown = _shown(key)
+        if self._in_list:
+            return f"{self.path}[{shown}]"
+        return f"{self.path}.{shown}" if self.path else shown
 
     def has(self, key: str) -> bool:
         """Whether `key` is there and not null; either way it counts as read."""
@@ -109,21 +114,23 @@ class Fields:
             return value
         raise self._wrong(key, _text_words(most))
 
-    def number(self, key: str, low: float, high: float) -> float:
-        """A finite number from `low` to `high`; a bool is not one."""
+    def number(self, key: str, low: float, high: float | None = None, *, above: bool = False) -> float:
+        """A finite number from `low` to `high`, or with no upper limit; `above` refuses `low` itself. No bool."""
         value = self._read(key)
         # A float's own limits also refuse the infinities and a whole number too large for float().
-        floor, ceiling = max(low, -sys.float_info.max), min(high, sys.float_info.max)
-        if isinstance(value, int | float) and not isinstance(value, bool) and floor <= value <= ceiling:
+        floor = max(low, -sys.float_info.max)
+        ceiling = sys.float_info.max if high is None else min(high, sys.float_info.max)
+        if (isinstance(value, int | float) and not isinstance(value, bool)
+                and floor <= value <= ceiling and (value > low or not above)):
             return float(value)
-        raise self._wrong(key, f"a number from {low} to {high}")
+        raise self._wrong(key, _range_words("a number", low, high, above=above))
 
-    def whole(self, key: str, low: int, high: int) -> int:
-        """A whole number from `low` to `high`, written as an int or as a float with no fraction."""
+    def whole(self, key: str, low: int, high: int | None = None) -> int:
+        """A whole number from `low` to `high`, or with no upper limit: an int, or a float with no fraction."""
         number = _whole_number(self._read(key))
-        if number is not None and low <= number <= high:
+        if number is not None and number >= low and (high is None or number <= high):
             return number
-        raise self._wrong(key, f"a whole number from {low} to {high}")
+        raise self._wrong(key, _range_words("a whole number", low, high))
 
     def flag(self, key: str) -> bool:
         """True or false."""
@@ -145,6 +152,13 @@ class Fields:
         if isinstance(value, list):
             return value
         raise self._wrong(key, "a list")
+
+    def entries(self, key: str) -> Fields:
+        """The list under `key`, to be read in turn: its keys are `0`, `1`, ... and its paths `key[0]`."""
+        entries = {str(place): value for place, value in enumerate(self.items(key))}
+        fields = Fields(entries, self.at(key))
+        fields._in_list = True
+        return fields
 
     def section(self, key: str) -> Fields:
         """The object under `key`, to be read in turn."""
@@ -220,7 +234,7 @@ def upgrade(document: object, *, first: int, steps: Sequence[Migration]) -> tupl
         raise NewerFormatError(found, newest)
     problems: list[Problem] = []
     for number, step in enumerate(steps[found - first:], start=found + 1):
-        upgraded, dropped = step(_copy(current))
+        upgraded, dropped = step({**_copy(current), _SCHEMA: number - 1})
         current = {**upgraded, _SCHEMA: number}
         problems.extend(dropped)
     return current, tuple(problems)
@@ -238,7 +252,7 @@ def _format_of(document: JsonObject, *, first: int) -> int:
         return first
     number = _whole_number(document[_SCHEMA])
     if number is None or number < first:
-        raise DocumentError(_SCHEMA, f"a whole number of at least {first}")
+        raise DocumentError(_SCHEMA, _range_words("a whole number", first, None))
     return number
 
 
@@ -248,6 +262,17 @@ def _whole_number(value: object) -> int | None:
     if isinstance(value, int) or (isinstance(value, float) and value.is_integer()):
         return int(value)
     return None
+
+
+def _range_words(noun: str, low: float, high: float | None, *, above: bool = False) -> str:
+    if above:
+        return f"{noun} above {low}" if high is None else f"{noun} above {low}, up to {high}"
+    return f"{noun} of at least {low}" if high is None else f"{noun} from {low} to {high}"
+
+
+def _shown(key: str) -> str:
+    printable = "".join(character if character.isprintable() else " " for character in key)
+    return printable if len(printable) <= _LONGEST_KEY else f"{printable[:_LONGEST_KEY]}..."
 
 
 def _fits(text: str, most: int | None) -> bool:
