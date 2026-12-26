@@ -19,6 +19,7 @@ REFERENCE = Path(__file__).resolve().parents[2] / "reference"
 RECORDED = json.loads((REFERENCE / "colors.json").read_text(encoding="utf-8"))
 CYAN = next(row["themes"] for row in RECORDED["looks"] if row["id"] == "cyan")
 GOLD_PAIR = ("gold-vortex", "event-horizon")
+TWICE = Look(id="mine", name="Mine", color=RAINBOW, themes=("x", "y", "x"))
 
 
 def test_named_colors_are_the_recorded_ones():
@@ -47,9 +48,10 @@ def test_a_look_needs_an_id_a_name_and_a_theme(look_id, name, themes):
     (GOLD_PAIR, (), GOLD_PAIR, [("gold", GOLD_PAIR, ())]),
     (("gold-vortex", "sunset-shore", "skull-emblem-red"), ("sunset-shore",), (),
      [("red", ("skull-emblem-red",), ("skull-emblem-red",)), ("gold", ("gold-vortex",), ("gold-vortex",))]),
-], ids=["installed-only", "too-heavy", "taken-out-still-offered", "a-look-with-nothing"])
+    (("x", "y"), (), (), [("mine", ("x", "y"), ("x", "y"))]),
+], ids=["installed-only", "too-heavy", "taken-out-still-offered", "a-look-with-nothing", "listed-twice"])
 def test_offered_looks(installed, too_heavy, taken_out, expected):
-    offered = offered_looks(DEFAULT_LOOKS, installed=installed, too_heavy=too_heavy, taken_out=taken_out)
+    offered = offered_looks((*DEFAULT_LOOKS, TWICE), installed=installed, too_heavy=too_heavy, taken_out=taken_out)
     assert [(one.look.id, one.themes, one.rotating) for one in offered] == expected
 
 

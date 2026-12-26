@@ -4,7 +4,7 @@ from __future__ import annotations
 from collections.abc import Collection, Mapping, Sequence
 from dataclasses import dataclass
 from types import MappingProxyType
-from typing import Final
+from typing import Final, overload
 
 from rigtheme.core.color import RAINBOW, Color, LightColor, parse_color, parse_light_color
 from rigtheme.core.errors import RigThemeError
@@ -25,7 +25,7 @@ class Look:
 
     def __post_init__(self) -> None:
         if not (self.id and self.name and self.themes):
-            raise LookDataError(f"look {self.id!r} ({self.name!r}): needs an id, a name and at least one theme")
+            raise LookDataError("a look needs an id, a name and at least one theme")
 
 
 @dataclass(frozen=True, slots=True)
@@ -76,6 +76,10 @@ REPLACED: Final[Mapping[Color, Color]] = MappingProxyType({
 })
 
 
+@overload
+def current_color(color: Color) -> Color: ...
+@overload
+def current_color(color: LightColor) -> LightColor: ...
 def current_color(color: LightColor) -> LightColor:
     """The color that replaces `color`, or `color` itself when nothing does."""
     return REPLACED.get(color, color) if isinstance(color, Color) else color
@@ -86,7 +90,8 @@ def offered_looks(looks: Sequence[Look], *, installed: Collection[str], too_heav
     """The looks with a theme to show on this PC, in the order given."""
     offered: list[OfferedLook] = []
     for look in looks:
-        themes = tuple(theme for theme in look.themes if theme in installed and theme not in too_heavy)
+        listed = dict.fromkeys(look.themes)      # one listed twice keeps its first place
+        themes = tuple(theme for theme in listed if theme in installed and theme not in too_heavy)
         if themes:
             rotating = tuple(theme for theme in themes if theme not in taken_out)
             offered.append(OfferedLook(look, themes, rotating))

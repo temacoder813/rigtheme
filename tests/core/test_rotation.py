@@ -70,6 +70,21 @@ def test_rotation_matches_the_recorded_runs(run):
     assert steps == run["steps"]
 
 
+def test_a_video_in_two_colors_is_the_first_colors():
+    looks = [Look(id="first", name="First", color=RAINBOW, themes=("one", "both")),
+             Look(id="second", name="Second", color=RAINBOW, themes=("both", "two"))]
+    offered = offered_looks(looks, installed=("one", "both", "two"), too_heavy=(), taken_out=())
+    active, played, steps = None, {}, []
+    for _ in range(8):
+        chosen = next_theme(active, offered, played)
+        assert chosen is not None
+        steps.append(chosen)
+        played = stamp_step(active, chosen, offered, played)
+        active = chosen
+    # every other step is the second color's, and it shows "two" even when "both" was played longer ago
+    assert steps == ["one", "two", "both", "two", "one", "two", "both", "two"]
+
+
 @given(worlds())
 def test_color_changes_at_every_step(world):
     chosen = next_theme(world.active, world.offered, world.played)
