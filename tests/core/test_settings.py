@@ -40,6 +40,7 @@ SPEEDLESS = OwnLook(id="own-00000002", name="Hall", style=LightStyle(color=RED),
 UNLIT = OwnLook(id="own-00000003", name="Loft", style=LightStyle(effect="static"), light=None)
 PLAIN = OwnLook(id="own-00000004", name="Attic", style=LightStyle(), light=10)
 NEW = OwnLook(id="own-00000009", name="Porch", style=LightStyle(speed=3), light=1)
+DARK = OwnLook(id="own-00000005", name="Cellar", style=LightStyle(effect="static"), light=0)
 MINE = (WHOLE, SPEEDLESS, UNLIT, PLAIN)
 
 THEIRS = LightStyle(effect="breathing", color2=BLUE, speed=90)     # theme a's own style
@@ -87,6 +88,24 @@ def test_rotation_on_keeps_the_brightness(settings):
     assert switch_rotation(settings, on=False) == settings
 
 
+FORTY = Settings(active_theme="a", theme_levels={"a": Levels(40, 40), "b": Levels(20, 30)},
+                 everywhere=Levels(70, 70))
+
+# (the settings, the theme asked for, what is shown)
+SHOWN = {
+    "the-themes-own": (FORTY, "a", ShownLevels(40, 40)),
+    "the-pcs-while-rotating": (replace(FORTY, everywhere=Levels(10, 10), rotation=RotationSettings(on=True)), "a",
+                               ShownLevels(10, 10)),
+    "a-theme-not-showing": (FORTY, "b", ShownLevels(20, 30)),
+    "kept-when-the-rotation-is-switched-on": (switch_rotation(FORTY, on=True), "a", ShownLevels(40, 40)),
+}
+
+
+@pytest.mark.parametrize(("settings", "theme_id", "shown"), SHOWN.values(), ids=SHOWN)
+def test_levels_shown(settings, theme_id, shown):
+    assert levels_of(settings, theme_id) == shown
+
+
 A, B = Levels(40, 50), Levels(screen=5)
 LEVELLED = Settings(theme_levels={"a": A, "b": B}, everywhere=Levels(70, 80))
 ROTATING = replace(LEVELLED, rotation=RotationSettings(on=True))
@@ -112,6 +131,8 @@ LEVEL_CHANGES = {
                                {"theme_levels": {"a": Levels(screen=40), "b": B}}),
     "cleared-where-none-is-set": (LEVELLED, partial(clear_level, theme_id="c", which="light"), {}),
     "cleared-with-no-theme": (LEVELLED, partial(clear_level, theme_id=None, which="screen"), {}),
+    "rotation-switched-on-takes-the-themes": (FORTY, partial(switch_rotation, on=True),
+                                              {"rotation": RotationSettings(on=True), "everywhere": Levels(40, 40)}),
 }
 
 
@@ -138,6 +159,10 @@ LOOK_USES = {
                        partial(use_look, look_id=WHOLE.id, theme_id="a"),
                        {"light_styles": {"a": WHOLE.style, "b": OTHER}, "everywhere": Levels(70, 30),
                         "own_look": WHOLE.id}),
+    "light-zero-on-a-theme-not-active": (replace(USING, own_looks=(DARK,)),
+                                         partial(use_look, look_id=DARK.id, theme_id="b"), {
+        "light_styles": {"a": THEIRS, "b": DARK.style},
+        "theme_levels": {"a": Levels(40, 50), "b": Levels(light=0)}, "own_look": DARK.id}),
     "no-theme-showing": (USING, partial(use_look, look_id=WHOLE.id, theme_id=None), NO_THEME),
     "unknown-id": (USING, partial(use_look, look_id="own-0000000f", theme_id="a"), DELETED),
     "dropped-while-in-use": (IN_USE, partial(drop_look, look_id=WHOLE.id),
