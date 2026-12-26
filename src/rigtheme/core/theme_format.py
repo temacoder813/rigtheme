@@ -167,7 +167,9 @@ def _background_1(background: JsonObject, *, problems: list[Problem]) -> JsonObj
         return _with_defaults(new, _GENERATED_DEFAULTS)
     _convert(new, "params", partial(_keep, path="screen.background.params", known=_VIDEO_PARAM_KEYS,
                                     problems=problems))
-    return _with_defaults(new, {"zoom": 1})
+    if new.get("zoom") is None:
+        new["zoom"] = 1                        # only when missing or null: an empty text or list is refused
+    return new
 
 
 def _overlay_1(overlay: JsonObject, *, problems: list[Problem]) -> JsonObject:
@@ -309,7 +311,8 @@ def _read_params(fields: Fields) -> JsonObject:
 def _read_file(fields: Fields) -> str:
     """A path that stays inside the theme's folder, with forward slashes."""
     file = fields.words("file")
-    if not file or file.startswith("/") or "\\" in file or ":" in file or ".." in file.split("/"):
+    # An empty part is also what a leading slash, a trailing one or an empty path gives.
+    if "\\" in file or ":" in file or not {"", ".", ".."}.isdisjoint(file.split("/")):
         raise DocumentError(fields.at("file"), "a relative path inside the theme")
     return file
 

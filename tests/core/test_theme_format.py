@@ -115,7 +115,7 @@ SECONDS = st.floats(0, exclude_min=True, allow_infinity=False)
 COLORS = st.builds(Color, st.integers(0, 255), st.integers(0, 255), st.integers(0, 255))
 TINTS = st.builds(Tint, COLORS, st.integers(0, 255))
 EFFECT_NAMES = st.text(max_size=40)
-FILES = st.lists(st.sampled_from(["assets", "a.mp4", "..a", ".", "b c"]), min_size=1, max_size=3).map("/".join)
+FILES = st.lists(st.sampled_from(["assets", "a.mp4", "..a", ".a", "b c"]), min_size=1, max_size=3).map("/".join)
 FOCUS = st.builds(Focus, across=SHARES, down=SHARES)
 ZOOMS = st.floats(1, 4)
 JSON = st.recursive(
@@ -209,6 +209,10 @@ VALUES: dict[str, tuple[str, object, str | None, tuple[int, ...]]] = {
     "file-up": ("screen.background.file", "../a.mp4", "screen.background.file", BOTH),
     "file-up-inside": ("screen.background.file", "a/../b", "screen.background.file", BOTH),
     "file-drive": ("screen.background.file", "C:a.mp4", "screen.background.file", BOTH),
+    "file-up-last": ("screen.background.file", "a/..", "screen.background.file", BOTH),
+    "file-empty-part": ("screen.background.file", "a//b", "screen.background.file", BOTH),
+    "file-here-first": ("screen.background.file", "./a.png", "screen.background.file", BOTH),
+    "file-here-alone": ("screen.background.file", ".", "screen.background.file", BOTH),
     "file-two-dots-in-name": ("screen.background.file", "a/..b", None, BOTH),
     "picture": ("screen.background", IMAGE, None, BOTH),
     "picture-outside": ("screen.background", {**IMAGE, "file": "../a.png"}, "screen.background.file", BOTH),
@@ -222,6 +226,8 @@ VALUES: dict[str, tuple[str, object, str | None, tuple[int, ...]]] = {
     "zoom-most": ("screen.background.zoom", 4, None, BOTH),
     "zoom-under": ("screen.background.zoom", 0.99, "screen.background.zoom", BOTH),
     "zoom-over": ("screen.background.zoom", 4.01, "screen.background.zoom", BOTH),
+    "zoom-empty-text": ("screen.background.zoom", "", "screen.background.zoom", BOTH),
+    "zoom-empty-list": ("screen.background.zoom", [], "screen.background.zoom", BOTH),
     "video-params-text": ("screen.background.params", "slow", "screen.background.params", BOTH),
     "loop-zero": ("screen.background.params.loop_seconds", 0, "screen.background.params.loop_seconds", BOTH),
     "beat-zero": ("screen.background.params.pulse_seconds", 0, "screen.background.params.pulse_seconds", BOTH),
@@ -230,6 +236,8 @@ VALUES: dict[str, tuple[str, object, str | None, tuple[int, ...]]] = {
     "generated-params-list": ("screen.background", {**GENERATED, "params": [1]}, "screen.background.params", BOTH),
     "no-readouts": ("screen.overlay", None, None, BOTH),
     "overlay-text": ("screen.overlay", "gauges", "screen.overlay", BOTH),
+    "overlay-empty-text": ("screen.overlay", "", "screen.overlay", BOTH),
+    "overlay-empty-list": ("screen.overlay", [], "screen.overlay", BOTH),
     "layout-unknown": ("screen.overlay.layout", "grid", "screen.overlay.layout", BOTH),
     "layout-empty": ("screen.overlay.layout", "", "screen.overlay.layout", BOTH),
     "layout-null": ("screen.overlay.layout", None, "screen.overlay.layout", BOTH),
@@ -361,25 +369,45 @@ def _with_nothing_said(nothing):
     }
 
 
-@pytest.mark.parametrize(("document", "overlay"), [
-    (SMALLEST, None),
-    ({**SMALLEST, "schema": 1}, None),
-    ({**SMALLEST, "lighting": None}, None),
-    ({**SMALLEST, "lighting": {}}, None),
-    (_with_overlay(None), None),
-    (_with_overlay({}), None),
-    (_with_overlay({"clock": ""}), DEFAULT_OVERLAY),
-    (_with_nothing_said(None), DEFAULT_OVERLAY),
-    (_with_nothing_said(""), DEFAULT_OVERLAY),
-    (_with_nothing_said([]), DEFAULT_OVERLAY),
+def _with_video(**said):
+    return {**SMALLEST, "screen": {"background": {"type": "video", "file": "a.mp4", **said}}}
+
+
+# What a row's theme writes under `screen` beside the defaults above.
+NOTHING: dict[str, object] = {}
+READOUTS = {"overlay": DEFAULT_OVERLAY}
+VIDEO = {"background": {"type": "video", "file": "a.mp4", "zoom": 1}}
+
+
+@pytest.mark.parametrize(("document", "screen"), [
+    (SMALLEST, NOTHING),
+    ({**SMALLEST, "schema": 1}, NOTHING),
+    ({**SMALLEST, "lighting": None}, NOTHING),
+    ({**SMALLEST, "lighting": {}}, NOTHING),
+    (_with_overlay(None), NOTHING),
+    (_with_overlay({}), NOTHING),
+    (_with_overlay({"clock": ""}), READOUTS),
+    (_with_nothing_said(None), READOUTS),
+    (_with_nothing_said(""), READOUTS),
+    (_with_nothing_said([]), READOUTS),
+    (_with_video(), VIDEO),
+    (_with_video(zoom=None), VIDEO),
 ], ids=["no-format-number", "format-1", "lighting-null", "lighting-empty", "overlay-null", "overlay-empty",
-        "only-clock", "all-null", "all-empty-text", "all-empty-list"])
-def test_format_1_defaults(document, overlay):
+        "only-clock", "all-null", "all-empty-text", "all-empty-list", "video-only-a-file", "video-null-zoom"])
+def test_format_1_defaults(document, screen):
     before = copy.deepcopy(document)
     read = read_theme(document)
     assert read.problems == ()
-    assert theme_document(read.theme) == {**DEFAULTS, "screen": {**DEFAULTS["screen"], "overlay": overlay}}
+    assert theme_document(read.theme) == {**DEFAULTS, "screen": {**DEFAULTS["screen"], **screen}}
     assert document == before
+
+
+@pytest.mark.parametrize("effect", [
+    "static", "breathing", "pulse", "rotate", "gradient", "wave", "chase", "sparkle", "snowfall", "meadow", "stream",
+    "stream2", "streamout", "screen", "off",
+])
+def test_every_lighting_effect_reads(effect):
+    assert read_theme(_changed("lighting.effect", effect)).theme.lighting.effect == effect
 
 
 def _written(theme_json, place):
@@ -435,9 +463,6 @@ PLACES = sorted({place for place, _, _, _ in VALUES.values()} | {place for place
 
 @given(st.sampled_from(PLACES), JSON, st.sampled_from(BOTH))
 def test_any_value_is_read_or_refused(place, value, schema):
-    holder = place.rsplit(".", 1)[0]
-    if holder == "screen.background.params" and schema == 2:
-        place = holder                         # the key above it is always there
     try:
         read = read_theme(_changed(place, value, schema))
     except DocumentError:
