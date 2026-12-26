@@ -23,6 +23,8 @@ from pathlib import Path
 from types import NoneType
 from typing import IO, Any, Protocol
 
+from rigtheme.core.errors import RigThemeError
+
 REFERENCE = "reference"
 STAGING = ".reference-new"                     # at the repository's root; never staged
 BASELINE, LOCK, SUMS = "baseline.json", "old-program.lock", "SHA256SUMS"
@@ -57,7 +59,7 @@ _BASELINE_KEYS = {"repository", "branch", "commit", "python", "suite"}
 _BASELINE_FORMS = {"commit": r"[0-9a-f]{40}", "branch": r"[A-Za-z0-9][\w./-]*", "python": r"\d+\.\d+\.\d+"}
 
 
-class ReferenceRunError(Exception):
+class ReferenceRunError(RigThemeError):
     """0.3.2 could not be run: the step that failed and what it printed."""
 
     def __init__(self, step: str, output: str) -> None:

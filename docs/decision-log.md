@@ -23,3 +23,8 @@ words, or "Opus, with no source" when nothing settled it.
 - Source: where it comes from (or: Opus, with no source).
 - To overrule: what the owner changes, and where.
 -->
+
+### 2026-12-26, issue #10: the names of the functions that word a problem
+- Chosen: `unknown_key`, `no_longer_used`, `twice`, `over_limit`, `names_nothing` and `unusable` in `core/document.py`, each giving a `Problem`.
+- Source: Opus, with no source; the design asked for one function per wording and named none.
+- To overrule: rename them there; the slices after this one use them.

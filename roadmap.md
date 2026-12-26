@@ -5,8 +5,8 @@ working. While they run, 0.3.x fixes go on in the lighting session, and its rele
 
 | Epic | What it delivers | State |
 |---|---|---|
-| E0 Baseline and adoption | These files, the factory kit, the layer rule, and the first answers recorded from 0.3.2 | in work |
-| E1 Core | Themes with a new format version, colors and looks, rotation, parts, settings and their migrations | next |
+| E0 Baseline and adoption | These files, the factory kit, the layer rule, and the first answers recorded from 0.3.2 | done |
+| E1 Core | Themes with a new format version, colors and looks, rotation, parts, settings and their migrations | in work |
 | E2 Lights | The effects, per-part styles, the lighting server, the light safety list and the DDR5 rule | planned |
 | E3 Pictures | Backgrounds, readouts, the screen's picture, and the screen pictures recorded from 0.3.2 | planned |
 | E4 Screens | The three screen families behind one interface | planned |
