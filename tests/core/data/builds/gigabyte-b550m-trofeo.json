@@ -1,0 +1,31 @@
+{
+  "note": "The Trofeo test PC: Gigabyte B550M GAMING X WIFI6 with a Thermalright Trofeo Vision 360 screen. Its lights: 10 fans and the AIO's light strip on the board's two ARGB headers (D_LED1, D_LED2), and two G.Skill sticks of RAM with lights of their own (the owner, 2026-12-21: \"this pc has 10 fans, ram, and a aio stripe. it doesnt have a strimer\"). The board runs its own effects, as on any Gigabyte board (see gigabyte-lights-only.json); unlike that map this PC has a screen. Gigabyte headers report no length to the lighting server (it starts them at 0 lights), so how many lights each fan has cannot be read off the PC: header_leds gives each header 120, more than the chain, which is harmless. The parts for the lights preview come from the .state.json beside this file.",
+  "match": {
+    "maker": "Gigabyte",
+    "board": "B550M GAMING X",
+    "screen": "Trofeo"
+  },
+  "lighting": {
+    "board_effects": true,
+    "draw_cycle_note": "The RGB colour cycle is drawn by RigTheme itself, light by light, when the rig has at most this many lights and every device takes a colour per light (a B450 AORUS on the SMBus with a graphics card: 13). The board and the card then change at the same moment; each running its own colour cycle they drift apart. Bigger rigs, and boards whose headers were given a length, keep the board's own Color Cycle. draw_fps: frames a second for it.",
+    "draw_cycle_up_to": 40,
+    "draw_fps": 10,
+    "header_leds_note": "Gigabyte starts its ARGB headers (D_LED1, D_LED2) at 0 lights and OpenRGB sends no effect to such a header, so RigTheme gives each this many. Longer than the chain is harmless; raise it for chains of more than about six fans.",
+    "header_leds": 120,
+    "board_map": {
+      "off": "Static",
+      "static": "Static",
+      "gradient": "Static",
+      "screen": "Static",
+      "breathing": "Breathing",
+      "pulse": "Double Flash",
+      "sparkle": "Flashing",
+      "rotate": "Breathing",
+      "wave": "Breathing",
+      "chase": "Breathing",
+      "snowfall": "Breathing",
+      "meadow": "Breathing",
+      "hue_cycle": "Color Cycle"
+    }
+  }
+}

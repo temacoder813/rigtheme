@@ -1,0 +1,66 @@
+{
+  "note": "Any Gigabyte board on a PC with no RigTheme screen (the owner's call, 2026-12-12: RigTheme instead of Gigabyte Control Center, lights only, with the styles the board supports). The board runs its own effects (RGB Fusion 2: Static, Breathing, Flashing, Double Flash, Color Cycle, Wave...); the owner's app offers exactly the ones the board reports. board_map turns each theme's own style into the nearest of them. Boards whose light chip sits on the SMBus (B450 AORUS PRO WIFI, 2026-12-14) name them differently (Pulse, Flashing, Color Cycle, Digital Wave, Digital A-G, no Static): RigTheme then runs the effect of the same family (Breathing -> Pulse, Double Flash -> Flashing) and holds a steady colour under per-light control. The lighting server sees such a board only with the PawnIO driver installed.",
+  "match": {
+    "maker": "Gigabyte",
+    "screen": "none"
+  },
+  "lights_only": true,
+  "lighting": {
+    "board_effects": true,
+    "draw_cycle_note": "The RGB colour cycle is drawn by RigTheme itself, light by light, when the rig has at most this many lights and every device takes a colour per light (a B450 AORUS on the SMBus with a graphics card: 13). The board and the card then change at the same moment; each running its own colour cycle they drift apart. Bigger rigs, and boards whose headers were given a length, keep the board's own Color Cycle. draw_fps: frames a second for it.",
+    "draw_cycle_up_to": 40,
+    "draw_fps": 10,
+    "header_leds_note": "Gigabyte starts its ARGB headers (D_LED1, D_LED2) at 0 lights and OpenRGB sends no effect to such a header, so RigTheme gives each this many. Longer than the chain is harmless; raise it for chains of more than about six fans.",
+    "header_leds": 120,
+    "board_map": {
+      "off": "Static",
+      "static": "Static",
+      "gradient": "Static",
+      "screen": "Static",
+      "breathing": "Breathing",
+      "pulse": "Double Flash",
+      "sparkle": "Flashing",
+      "rotate": "Breathing",
+      "wave": "Breathing",
+      "chase": "Breathing",
+      "snowfall": "Breathing",
+      "meadow": "Breathing",
+      "hue_cycle": "Color Cycle"
+    }
+  },
+  "looks_note": "Looks for this kind of build on top of the usual colours: each pairs the board with a graphics card that has light effects of its own (the theme's lighting \"parts\"), the card on the effect it does best. The owner asked for them on 2026-12-14 (B450 AORUS PRO WIFI with an EVGA RTX 3070 Ti).",
+  "looks": [
+    {
+      "id": "duo-rainbow",
+      "name": "Rainbow flow",
+      "color": "rainbow",
+      "themes": [
+        "duo-rainbow"
+      ]
+    },
+    {
+      "id": "duo-ember",
+      "name": "Ember",
+      "color": "#FF3C00",
+      "themes": [
+        "duo-ember"
+      ]
+    },
+    {
+      "id": "duo-glacier",
+      "name": "Glacier",
+      "color": "#2FB4FF",
+      "themes": [
+        "duo-glacier"
+      ]
+    },
+    {
+      "id": "duo-nebula",
+      "name": "Nebula",
+      "color": "#8A2BFF",
+      "themes": [
+        "duo-nebula"
+      ]
+    }
+  ]
+}
