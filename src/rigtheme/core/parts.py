@@ -22,6 +22,10 @@ MOST_LANES: Final = 12
 MOST_FANS: Final = 12
 MOST_ALSO: Final = 4
 MOST_NAME: Final = 40
+PART_FIELDS: Final[tuple[str, ...]] = (        # the names in a part's document, in the order written
+    "id", "kind", "name", "device", "zone", "start", "leds", "lanes", "fans", "ring",
+    "reverse", "serpentine", "outside", "self_lit", "also",
+)
 
 _KINDS: Final = get_args(PartKind)
 _RING_KINDS: Final = ("fan", "cooler")         # rings of lights: they have fans, the others have light guides
@@ -95,7 +99,9 @@ class Part:
         if self.header is None:
             return
         names = (self.header.device, self.header.zone)
-        _require(all(1 <= len(name) <= _MOST_HEADER_NAME for name in names), "Pick a light header")
+        # state.json joins the two with a line break, so neither may hold one.
+        kept = all(1 <= len(name) <= _MOST_HEADER_NAME and name.splitlines() == [name] for name in names)
+        _require(kept, "Pick a light header")
         _require(not self.self_lit, "A part on a light header is run by RigTheme, so it has no controller of its own")
 
     def _check_lights(self) -> None:

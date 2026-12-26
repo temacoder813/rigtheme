@@ -7,6 +7,7 @@ from hypothesis import strategies as st
 
 from rigtheme.core.document import DocumentError, Fields
 from rigtheme.core.parts import (
+    PART_FIELDS,
     Header,
     Part,
     PartError,
@@ -50,6 +51,7 @@ RULES: dict[str, tuple[dict[str, object], str | None]] = {
     "id-too-long": ({"id": "x" * 25}, BAD_ID),
     "id-empty": ({"id": ""}, BAD_ID),
     "id-space": ({"id": "a b"}, BAD_ID),
+    "id-line-break": ({"id": "fans\n"}, BAD_ID),
     "kind-cooler": ({"kind": "cooler"}, None),
     "kind-gpu": ({"kind": "gpu_strimer"}, None),
     "kind-board": ({"kind": "board_strimer"}, None),
@@ -66,6 +68,8 @@ RULES: dict[str, tuple[dict[str, object], str | None]] = {
     "device-too-long": ({"header": Header("d" * 121, "z")}, BAD_HEADER),
     "zone-empty": ({"header": Header("d", "")}, BAD_HEADER),
     "zone-too-long": ({"header": Header("d", "z" * 121)}, BAD_HEADER),
+    "device-line-break": ({"header": Header("d\ne", "z")}, BAD_HEADER),
+    "zone-line-break": ({"header": Header("d", "z\r")}, BAD_HEADER),
     "no-header": (LOOSE, None),
     "self-lit-loose": ({**LOOSE, "self_lit": True}, None),
     "self-lit-on-header": ({"self_lit": True}, SELF_LIT),
@@ -100,8 +104,22 @@ RULES: dict[str, tuple[dict[str, object], str | None]] = {
     "also-first-negative": ({"also": (Run(-1, 2),)}, OFF_HEADER),
     "also-empty-run": ({"also": (Run(0, 0),)}, OFF_HEADER),
     "also-past-last": ({"also": (Run(1999, 2),)}, OFF_HEADER),
+    # Two faults each: the first check in the design's list is the one that speaks.
     "id-before-kind": ({"id": "", "kind": "cable"}, BAD_ID),
+    "kind-before-name": ({"kind": "cable", "name": "n" * 41}, BAD_KIND),
+    "name-before-header": ({"name": "n" * 41, "header": Header("", "z")}, BAD_NAME),
+    "header-before-self-lit": ({"header": Header("", "z"), "self_lit": True}, BAD_HEADER),
+    "self-lit-before-leds": ({"self_lit": True, "leds": 0}, SELF_LIT),
     "leds-before-start": ({"leds": 0, "start": -1}, BAD_LEDS),
+    "start-before-lanes": ({"start": -1, "lanes": 2}, OFF_HEADER),
+    "lanes-before-fold": ({"lanes": 2, "serpentine": True}, NO_LANES),
+    "strip-lanes-before-fold": ({**STRIP, "lanes": 0, "serpentine": True}, BAD_LANES),
+    "fold-before-fans": ({"serpentine": True, "fans": 0}, NO_FOLD),
+    "strip-fold-before-fans": ({**STRIP, "serpentine": True, "fans": 2}, NO_FOLD),
+    "fans-before-ring": ({"fans": 0, "ring": -1}, BAD_FANS),
+    "ring-before-also": ({"ring": -1, "also": (Run(0, 1),) * 5}, BAD_RING),
+    "strip-fans-before-also": ({**STRIP, "fans": 2, "also": (Run(0, 1),) * 5}, NO_FANS),
+    "runs-counted-before-placed": ({"also": (Run(-1, 1),) * 5}, TOO_MANY_RUNS),
 }
 
 
@@ -220,6 +238,7 @@ WRITTEN = {
 
 def test_a_part_is_written_with_the_names_of_0_3_2():
     assert part_document(replace(GOOD, also=(Run(20, 4),))) == WRITTEN
+    assert tuple(part_document(GOOD)) == PART_FIELDS == tuple(WRITTEN)
     loose = part_document(replace(GOOD, header=None))
     assert (loose["device"], loose["zone"], loose["also"]) == ("", "", [])
 
@@ -227,7 +246,8 @@ def test_a_part_is_written_with_the_names_of_0_3_2():
 @pytest.mark.parametrize(("change", "path", "expected"), [
     ({"leds": 0}, "own_parts[0]", "a part that keeps the rules"),
     ({"kind": "cable"}, "own_parts[0]", "a part that keeps the rules"),
-    ({"zone": ""}, "own_parts[0]", "a part that keeps the rules"),
+    ({"zone": "", "also": []}, "own_parts[0]", "a part that keeps the rules"),
+    ({"device": "", "also": []}, "own_parts[0]", "a part that keeps the rules"),
     ({"widgets": []}, "own_parts[0].widgets", "no such field"),
     ({"leds": "12"}, "own_parts[0].leds", "a whole number"),
     ({"start": None}, "own_parts[0].start", "a whole number"),
@@ -236,8 +256,8 @@ def test_a_part_is_written_with_the_names_of_0_3_2():
     ({"also": [[20]]}, "own_parts[0].also[0][1]", "a whole number"),
     ({"also": [[20, 4, 1]]}, "own_parts[0].also[0][2]", "no such field"),
     ({"also": [20]}, "own_parts[0].also[0]", "a list"),
-], ids=["rule", "kind", "half-header", "unknown-key", "text-number", "null-number", "flag", "no-list", "short-run",
-        "long-run", "not-a-run"])
+], ids=["rule", "kind", "half-header-no-zone", "half-header-no-device", "unknown-key", "text-number", "null-number",
+        "flag", "no-list", "short-run", "long-run", "not-a-run"])
 def test_a_part_read_is_refused_where_it_does_not_fit(change, path, expected):
     with pytest.raises(DocumentError) as refused:
         read_part(Fields({**WRITTEN, **change}, "own_parts[0]"))
@@ -265,6 +285,7 @@ def test_parts_list():
     assert len(add_part(full, first)) == 24
     refusals = [
         (lambda: add_part(add_part(full, first), second), "You can add up to 24 parts"),
+        (lambda: add_part(add_part(full, first), first), "You can add up to 24 parts"),  # full and taken: full
         (lambda: add_part(parts, changed), "That part is there already"),
         (lambda: change_part((first,), second), "That part was removed"),
         (lambda: remove_part((), "first"), "That part was removed"),
