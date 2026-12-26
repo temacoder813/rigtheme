@@ -1,0 +1,3191 @@
+{
+  "amber-gems-gold": {
+    "author": "RigTheme (footage from Pixabay)",
+    "id": "amber-gems-gold",
+    "license": "Footage: Pixabay Content License, pixabay.com/videos/gemstone-jewel-crystal-gold-amber-3125 (modified: looped with a cross-fade). Use on builds; do not pass the clip on by itself.",
+    "lighting": {
+      "colors": [
+        "#FF4500"
+      ],
+      "effect": "static"
+    },
+    "name": "Amber Gems, gold",
+    "schema": 1,
+    "screen": {
+      "background": {
+        "file": "assets/amber-gems-gold.mp4",
+        "focus": [
+          0.5,
+          0.5
+        ],
+        "params": {
+          "loop_seconds": 16
+        },
+        "type": "video"
+      },
+      "brightness": 100,
+      "fps": 24,
+      "overlay": {
+        "accent": "#7DFFB5",
+        "clock": "12h",
+        "font": "sans",
+        "label": "#FFFFFFEB",
+        "layout": "gpu",
+        "outline": "#000000D0",
+        "text": "#FFFFFF",
+        "track": "#7DFFB566",
+        "warn": "#FF5A5A"
+      }
+    },
+    "tags": [
+      "gold",
+      "gems",
+      "dark",
+      "footage"
+    ],
+    "version": 1
+  },
+  "amber-gems-yellow": {
+    "author": "RigTheme (footage from Pixabay)",
+    "id": "amber-gems-yellow",
+    "license": "Footage: Pixabay Content License, pixabay.com/videos/gemstone-jewel-crystal-gold-amber-3125 (modified: looped with a cross-fade, shifted to yellow). Use on builds; do not pass the clip on by itself.",
+    "lighting": {
+      "colors": [
+        "#FFC200"
+      ],
+      "effect": "static"
+    },
+    "name": "Amber Gems, yellow",
+    "schema": 1,
+    "screen": {
+      "background": {
+        "file": "assets/amber-gems-yellow.mp4",
+        "focus": [
+          0.5,
+          0.5
+        ],
+        "params": {
+          "loop_seconds": 16
+        },
+        "type": "video"
+      },
+      "brightness": 100,
+      "fps": 24,
+      "overlay": {
+        "accent": "#7DFFB5",
+        "clock": "12h",
+        "font": "sans",
+        "label": "#FFFFFFEB",
+        "layout": "gpu",
+        "outline": "#000000D0",
+        "text": "#FFFFFF",
+        "track": "#7DFFB566",
+        "warn": "#FF5A5A"
+      }
+    },
+    "tags": [
+      "yellow",
+      "gems",
+      "dark",
+      "footage"
+    ],
+    "version": 1
+  },
+  "amethyst-glow": {
+    "author": "RigTheme (footage from Pixabay)",
+    "id": "amethyst-glow",
+    "license": "Footage: Pixabay Content License, pixabay.com/videos/amethyst-crystal-purple-mineral-150875 (modified: looped forward and back). Use on builds; do not pass the clip on by itself.",
+    "lighting": {
+      "colors": [
+        "#DD00FF"
+      ],
+      "effect": "static"
+    },
+    "name": "Amethyst",
+    "schema": 1,
+    "screen": {
+      "background": {
+        "file": "assets/amethyst-loop.mp4",
+        "focus": [
+          0.5,
+          0.5
+        ],
+        "params": {
+          "loop_seconds": 16
+        },
+        "type": "video"
+      },
+      "brightness": 100,
+      "fps": 24,
+      "overlay": {
+        "accent": "#7DFFB5",
+        "clock": "12h",
+        "font": "sans",
+        "label": "#FFFFFFEB",
+        "layout": "gpu",
+        "outline": "#000000D0",
+        "text": "#FFFFFF",
+        "track": "#7DFFB566",
+        "warn": "#FF5A5A"
+      }
+    },
+    "tags": [
+      "purple",
+      "crystal",
+      "macro",
+      "footage",
+      "calm"
+    ],
+    "version": 1
+  },
+  "anime-fest-light": {
+    "author": "RigTheme (footage from Pixabay)",
+    "id": "anime-fest-light",
+    "license": "Footage: Pixabay Content License, pixabay.com/videos/anime-illustration-dancing-321717 (modified: looped forward and back, sky recoloured pink). Use on builds; do not pass the clip on by itself.",
+    "lighting": {
+      "colors": [
+        "#FF2B84"
+      ],
+      "effect": "static"
+    },
+    "name": "Festival Dance, light pink",
+    "schema": 1,
+    "screen": {
+      "background": {
+        "file": "assets/anime-fest-loop.mp4",
+        "focus": [
+          0.5,
+          0.3
+        ],
+        "params": {
+          "loop_seconds": 18
+        },
+        "type": "video"
+      },
+      "brightness": 100,
+      "fps": 24,
+      "overlay": {
+        "accent": "#7DFFB5",
+        "clock": "12h",
+        "font": "sans",
+        "label": "#FFFFFFEB",
+        "layout": "gpu",
+        "outline": "#000000D0",
+        "text": "#FFFFFF",
+        "track": "#7DFFB566",
+        "warn": "#FF5A5A"
+      }
+    },
+    "tags": [
+      "pink",
+      "anime",
+      "music",
+      "footage",
+      "action"
+    ],
+    "version": 1
+  },
+  "anime-fest-rich": {
+    "author": "RigTheme (footage from Pixabay)",
+    "id": "anime-fest-rich",
+    "license": "Footage: Pixabay Content License, pixabay.com/videos/anime-illustration-dancing-321717 (modified: looped forward and back, sky recoloured pink). Use on builds; do not pass the clip on by itself.",
+    "lighting": {
+      "colors": [
+        "#F00061"
+      ],
+      "effect": "static"
+    },
+    "name": "Festival Dance, rich pink",
+    "schema": 1,
+    "screen": {
+      "background": {
+        "file": "assets/anime-fest-loop.mp4",
+        "focus": [
+          0.5,
+          0.3
+        ],
+        "params": {
+          "loop_seconds": 18
+        },
+        "type": "video"
+      },
+      "brightness": 100,
+      "fps": 24,
+      "overlay": {
+        "accent": "#7DFFB5",
+        "clock": "12h",
+        "font": "sans",
+        "label": "#FFFFFFEB",
+        "layout": "gpu",
+        "outline": "#000000D0",
+        "text": "#FFFFFF",
+        "track": "#7DFFB566",
+        "warn": "#FF5A5A"
+      }
+    },
+    "tags": [
+      "pink",
+      "anime",
+      "music",
+      "footage",
+      "action",
+      "rich pink"
+    ],
+    "version": 1
+  },
+  "astro-skull": {
+    "author": "RigTheme (footage from Pixabay)",
+    "id": "astro-skull",
+    "license": "Footage: Pixabay Content License, pixabay.com/videos/astronaut-skeleton-skull-brain-254815 (modified: the purple middle, looped forward and back). Use on builds; do not pass the clip on by itself.",
+    "lighting": {
+      "colors": [
+        "#DD00FF"
+      ],
+      "effect": "static"
+    },
+    "name": "Skull Astronaut",
+    "schema": 1,
+    "screen": {
+      "background": {
+        "file": "assets/astro-skull-loop.mp4",
+        "focus": [
+          0.5,
+          0.3
+        ],
+        "params": {
+          "loop_seconds": 11
+        },
+        "type": "video"
+      },
+      "brightness": 100,
+      "fps": 24,
+      "overlay": {
+        "accent": "#7DFFB5",
+        "clock": "12h",
+        "font": "sans",
+        "label": "#FFFFFFEB",
+        "layout": "gpu",
+        "outline": "#000000D0",
+        "text": "#FFFFFF",
+        "track": "#7DFFB566",
+        "warn": "#FF5A5A"
+      }
+    },
+    "tags": [
+      "purple",
+      "skull",
+      "space",
+      "footage",
+      "dark"
+    ],
+    "version": 1
+  },
+  "aurora-peak-green": {
+    "author": "RigTheme (footage from Pixabay)",
+    "id": "aurora-peak-green",
+    "license": "Footage: Pixabay Content License, pixabay.com/videos/aurora-borealis-northern-lights-213425 (modified: looped with a cross-fade). Use on builds; do not pass the clip on by itself.",
+    "lighting": {
+      "colors": [
+        "#19E62E"
+      ],
+      "effect": "static"
+    },
+    "name": "Aurora Peak, light green",
+    "schema": 1,
+    "screen": {
+      "background": {
+        "file": "assets/aurora-peak-loop.mp4",
+        "focus": [
+          0.5,
+          0.7
+        ],
+        "params": {
+          "loop_seconds": 9
+        },
+        "type": "video"
+      },
+      "brightness": 100,
+      "fps": 24,
+      "overlay": {
+        "accent": "#7DFFB5",
+        "clock": "12h",
+        "font": "sans",
+        "label": "#FFFFFFEB",
+        "layout": "gpu",
+        "outline": "#000000D0",
+        "text": "#FFFFFF",
+        "track": "#7DFFB566",
+        "warn": "#FF5A5A"
+      }
+    },
+    "tags": [
+      "green",
+      "aurora",
+      "mountain",
+      "dark",
+      "footage"
+    ],
+    "version": 1
+  },
+  "aurora-peak-rich-green": {
+    "author": "RigTheme (footage from Pixabay)",
+    "id": "aurora-peak-rich-green",
+    "license": "Footage: Pixabay Content License, pixabay.com/videos/aurora-borealis-northern-lights-213425 (modified: looped with a cross-fade). Use on builds; do not pass the clip on by itself.",
+    "lighting": {
+      "colors": [
+        "#009E10"
+      ],
+      "effect": "static"
+    },
+    "name": "Aurora Peak, emerald green",
+    "schema": 1,
+    "screen": {
+      "background": {
+        "file": "assets/aurora-peak-loop.mp4",
+        "focus": [
+          0.5,
+          0.7
+        ],
+        "params": {
+          "loop_seconds": 9
+        },
+        "type": "video"
+      },
+      "brightness": 100,
+      "fps": 24,
+      "overlay": {
+        "accent": "#7DFFB5",
+        "clock": "12h",
+        "font": "sans",
+        "label": "#FFFFFFEB",
+        "layout": "gpu",
+        "outline": "#000000D0",
+        "text": "#FFFFFF",
+        "track": "#7DFFB566",
+        "warn": "#FF5A5A"
+      }
+    },
+    "tags": [
+      "green",
+      "aurora",
+      "mountain",
+      "dark",
+      "footage"
+    ],
+    "version": 1
+  },
+  "aurora-ribbons-green": {
+    "author": "RigTheme (footage from Pixabay)",
+    "id": "aurora-ribbons-green",
+    "license": "Footage: Pixabay Content License, pixabay.com/videos/aurora-borealis-night-sky-star-3117 (modified: looped with a cross-fade). Use on builds; do not pass the clip on by itself.",
+    "lighting": {
+      "colors": [
+        "#19E62E"
+      ],
+      "effect": "static"
+    },
+    "name": "Aurora Ribbons, light green",
+    "schema": 1,
+    "screen": {
+      "background": {
+        "file": "assets/aurora-ribbons-loop.mp4",
+        "focus": [
+          0.5,
+          0.45
+        ],
+        "params": {
+          "loop_seconds": 20
+        },
+        "type": "video"
+      },
+      "brightness": 100,
+      "fps": 24,
+      "overlay": {
+        "accent": "#7DFFB5",
+        "clock": "12h",
+        "font": "sans",
+        "label": "#FFFFFFEB",
+        "layout": "gpu",
+        "outline": "#000000D0",
+        "text": "#FFFFFF",
+        "track": "#7DFFB566",
+        "warn": "#FF5A5A"
+      }
+    },
+    "tags": [
+      "green",
+      "aurora",
+      "stars",
+      "dark",
+      "footage"
+    ],
+    "version": 1
+  },
+  "aurora-ribbons-rich-green": {
+    "author": "RigTheme (footage from Pixabay)",
+    "id": "aurora-ribbons-rich-green",
+    "license": "Footage: Pixabay Content License, pixabay.com/videos/aurora-borealis-night-sky-star-3117 (modified: looped with a cross-fade). Use on builds; do not pass the clip on by itself.",
+    "lighting": {
+      "colors": [
+        "#009E10"
+      ],
+      "effect": "static"
+    },
+    "name": "Aurora Ribbons, emerald green",
+    "schema": 1,
+    "screen": {
+      "background": {
+        "file": "assets/aurora-ribbons-loop.mp4",
+        "focus": [
+          0.5,
+          0.45
+        ],
+        "params": {
+          "loop_seconds": 20
+        },
+        "type": "video"
+      },
+      "brightness": 100,
+      "fps": 24,
+      "overlay": {
+        "accent": "#7DFFB5",
+        "clock": "12h",
+        "font": "sans",
+        "label": "#FFFFFFEB",
+        "layout": "gpu",
+        "outline": "#000000D0",
+        "text": "#FFFFFF",
+        "track": "#7DFFB566",
+        "warn": "#FF5A5A"
+      }
+    },
+    "tags": [
+      "green",
+      "aurora",
+      "stars",
+      "dark",
+      "footage"
+    ],
+    "version": 1
+  },
+  "aurora-trees": {
+    "author": "RigTheme (footage from Pixabay)",
+    "id": "aurora-trees",
+    "license": "Footage: Pixabay Content License, pixabay.com/videos/night-sky-star-milky-way-galaxy-130249 (modified: looped, scaled). Use on builds; do not pass the clip on by itself.",
+    "lighting": {
+      "colors": [
+        "#FFFFFF"
+      ],
+      "effect": "static",
+      "hue_cycle": 12,
+      "speed": 0.4
+    },
+    "name": "Aurora Trees",
+    "schema": 1,
+    "screen": {
+      "background": {
+        "file": "assets/aurora-trees-loop.mp4",
+        "focus": [
+          0.5,
+          0.64
+        ],
+        "params": {
+          "loop_seconds": 16
+        },
+        "type": "video"
+      },
+      "brightness": 100,
+      "fps": 24,
+      "overlay": {
+        "accent": "#FF9CE8",
+        "clock": "12h",
+        "font": "sans",
+        "label": "#FFFFFFEB",
+        "layout": "gpu",
+        "outline": "#000000D0",
+        "text": "#FFFFFF",
+        "track": "#FF9CE866",
+        "warn": "#FF5A5A"
+      }
+    },
+    "tags": [
+      "rgb",
+      "night-sky",
+      "stars",
+      "footage",
+      "calm"
+    ],
+    "version": 1
+  },
+  "blade-gaze": {
+    "author": "RigTheme (footage from Pixabay)",
+    "id": "blade-gaze",
+    "license": "Footage: Pixabay Content License, pixabay.com/videos/eyes-girl-character-anime-346477 (modified: looped, cropped, edges extended). Use on builds; do not pass the clip on by itself.",
+    "lighting": {
+      "colors": [
+        "#0004FF"
+      ],
+      "effect": "rotate",
+      "speed": 0.4
+    },
+    "name": "Blade Gaze",
+    "schema": 1,
+    "screen": {
+      "background": {
+        "file": "assets/blade-gaze-loop.mp4",
+        "focus": [
+          0.5,
+          0.5
+        ],
+        "params": {
+          "loop_seconds": 8.6
+        },
+        "type": "video"
+      },
+      "brightness": 100,
+      "fps": 24,
+      "overlay": {
+        "accent": "#7CCBFF",
+        "clock": "12h",
+        "font": "sans",
+        "label": "#FFFFFFEB",
+        "layout": "gpu",
+        "outline": "#000000D0",
+        "text": "#FFFFFF",
+        "track": "#7CCBFF66",
+        "warn": "#FF5A5A"
+      }
+    },
+    "tags": [
+      "blue",
+      "light-blue",
+      "anime",
+      "footage",
+      "action"
+    ],
+    "version": 2
+  },
+  "blossom-falls": {
+    "author": "RigTheme (footage from Pixabay)",
+    "id": "blossom-falls",
+    "license": "Footage: Pixabay Content License, pixabay.com/videos/waterfall-cherry-blossoms-night-390246 (modified: looped). Use on builds; do not pass the clip on by itself.",
+    "lighting": {
+      "colors": [
+        "#0004FF"
+      ],
+      "effect": "rotate",
+      "speed": 0.4
+    },
+    "name": "Blossom Falls",
+    "schema": 1,
+    "screen": {
+      "background": {
+        "file": "assets/blossom-falls-loop.mp4",
+        "focus": [
+          0.5,
+          0.27
+        ],
+        "params": {
+          "loop_seconds": 8
+        },
+        "type": "video"
+      },
+      "brightness": 100,
+      "fps": 24,
+      "overlay": {
+        "accent": "#FFB7DD",
+        "clock": "12h",
+        "font": "sans",
+        "label": "#FFFFFFEB",
+        "layout": "gpu",
+        "outline": "#000000D0",
+        "text": "#FFFFFF",
+        "track": "#FFB7DD66",
+        "warn": "#FF5A5A"
+      }
+    },
+    "tags": [
+      "blue",
+      "waterfall",
+      "moon",
+      "night",
+      "footage",
+      "calm"
+    ],
+    "version": 1
+  },
+  "crochet-lace": {
+    "author": "RigTheme (footage from Pixabay)",
+    "id": "crochet-lace",
+    "license": "Footage: Pixabay Content License, pixabay.com/videos/woman-beach-fashion-crochet-lace-1281 (modified: looped forward and back; only the lace close-ups (no face, no swimwear shots)). Use on builds; do not pass the clip on by itself.",
+    "lighting": {
+      "colors": [
+        "#FFFFFF"
+      ],
+      "effect": "static"
+    },
+    "name": "Crochet Lace",
+    "schema": 1,
+    "screen": {
+      "background": {
+        "file": "assets/crochet-lace-loop.mp4",
+        "focus": [
+          0.5,
+          0.5
+        ],
+        "params": {
+          "loop_seconds": 11.33
+        },
+        "type": "video"
+      },
+      "brightness": 100,
+      "fps": 24,
+      "overlay": {
+        "accent": "#7DFFB5",
+        "clock": "12h",
+        "font": "sans",
+        "label": "#FFFFFFEB",
+        "layout": "gpu",
+        "outline": "#000000D0",
+        "text": "#FFFFFF",
+        "track": "#7DFFB566",
+        "warn": "#FF5A5A"
+      }
+    },
+    "tags": [
+      "white-build",
+      "beach",
+      "fashion",
+      "light",
+      "footage"
+    ],
+    "version": 1
+  },
+  "dragon-oath": {
+    "author": "RigTheme (footage from Pixabay)",
+    "id": "dragon-oath",
+    "license": "Footage: Pixabay Content License, pixabay.com/videos/ai-generated-dragon-woman-fantastic-354002 (modified: looped, cropped). Use on builds; do not pass the clip on by itself.",
+    "lighting": {
+      "colors": [
+        "#FFFFFF",
+        "#F4F7FF"
+      ],
+      "effect": "snowfall",
+      "pulse_seconds": 4,
+      "speed": 0.45
+    },
+    "name": "Dragon Oath",
+    "schema": 1,
+    "screen": {
+      "background": {
+        "file": "assets/dragon-oath-loop.mp4",
+        "focus": [
+          1.0,
+          0.58
+        ],
+        "params": {
+          "loop_seconds": 6.5
+        },
+        "type": "video",
+        "zoom": 1.45
+      },
+      "brightness": 100,
+      "fps": 24,
+      "overlay": {
+        "accent": "#FFFFFF",
+        "clock": "12h",
+        "font": "sans",
+        "label": "#FFFFFFEB",
+        "layout": "gpu",
+        "outline": "#000000D0",
+        "text": "#FFFFFF",
+        "track": "#FFFFFF66",
+        "warn": "#FF5A5A"
+      }
+    },
+    "tags": [
+      "white-build",
+      "dragon",
+      "fantasy",
+      "monochrome",
+      "footage",
+      "action"
+    ],
+    "version": 2
+  },
+  "dragon-summit": {
+    "author": "RigTheme (footage from Pixabay)",
+    "id": "dragon-summit",
+    "license": "Footage: Pixabay Content License, pixabay.com/videos/ai-generated-dragon-dragon-rider-367965 (modified: looped, cropped). Use on builds; do not pass the clip on by itself.",
+    "lighting": {
+      "colors": [
+        "#FFFFFF",
+        "#FFE9D2"
+      ],
+      "effect": "snowfall",
+      "pulse_seconds": 4,
+      "speed": 0.45
+    },
+    "name": "Dragon Summit",
+    "schema": 1,
+    "screen": {
+      "background": {
+        "file": "assets/dragon-summit-loop.mp4",
+        "focus": [
+          1.0,
+          0.38
+        ],
+        "params": {
+          "loop_seconds": 8.5
+        },
+        "type": "video",
+        "zoom": 1.25
+      },
+      "brightness": 100,
+      "fps": 24,
+      "overlay": {
+        "accent": "#FFFFFF",
+        "clock": "12h",
+        "font": "sans",
+        "label": "#FFFFFFEB",
+        "layout": "gpu",
+        "outline": "#000000D0",
+        "text": "#FFFFFF",
+        "track": "#FFFFFF66",
+        "warn": "#FF5A5A"
+      }
+    },
+    "tags": [
+      "white-build",
+      "dragon",
+      "fantasy",
+      "snow",
+      "footage",
+      "action"
+    ],
+    "version": 2
+  },
+  "duo-ember": {
+    "author": "RigTheme",
+    "id": "duo-ember",
+    "license": "CC0-1.0 (generated background, original palette)",
+    "lighting": {
+      "board": {
+        "color": "#FF3C00",
+        "effect": "Breathing",
+        "speed": 0.5
+      },
+      "colors": [
+        "#FF3C00"
+      ],
+      "effect": "breathing",
+      "min": 0.25,
+      "parts": {
+        "gpu": {
+          "colors": [
+            "#FF0000",
+            "#FF5A00",
+            "#FFC800"
+          ],
+          "effect": [
+            "Color Stack",
+            "Color Cycle",
+            "Breathing"
+          ]
+        }
+      },
+      "speed": 0.45
+    },
+    "name": "Ember",
+    "schema": 1,
+    "screen": {
+      "background": {
+        "generator": "aurora",
+        "params": {
+          "base": "#1A0600",
+          "colors": [
+            "#FF2A00",
+            "#FF7A00",
+            "#FFC800"
+          ],
+          "loop_seconds": 30
+        },
+        "type": "generated"
+      },
+      "brightness": 100,
+      "fps": 24,
+      "overlay": {
+        "accent": "#FFB060",
+        "font": "light",
+        "label": "#FFFFFFCC",
+        "layout": "gauges",
+        "shadow": "#1A0600",
+        "text": "#FFFFFF",
+        "track": "#FFFFFF33",
+        "warn": "#FF4D6D"
+      }
+    },
+    "tags": [
+      "duo",
+      "fire",
+      "lights-only"
+    ],
+    "version": 1
+  },
+  "duo-glacier": {
+    "author": "RigTheme",
+    "id": "duo-glacier",
+    "license": "CC0-1.0 (generated background, original palette)",
+    "lighting": {
+      "board": {
+        "color": "#2FB4FF",
+        "effect": "Static"
+      },
+      "colors": [
+        "#2FB4FF"
+      ],
+      "effect": "static",
+      "parts": {
+        "gpu": {
+          "colors": [
+            "#2FB4FF",
+            "#FFFFFF",
+            "#1438FF"
+          ],
+          "effect": [
+            "Wave",
+            "Color Stack",
+            "Breathing"
+          ]
+        }
+      },
+      "speed": 0.3
+    },
+    "name": "Glacier",
+    "schema": 1,
+    "screen": {
+      "background": {
+        "generator": "aurora",
+        "params": {
+          "base": "#04121F",
+          "colors": [
+            "#E8FBFF",
+            "#45C4FF",
+            "#1438FF"
+          ],
+          "loop_seconds": 30
+        },
+        "type": "generated"
+      },
+      "brightness": 100,
+      "fps": 24,
+      "overlay": {
+        "accent": "#9FEAFF",
+        "font": "light",
+        "label": "#FFFFFFCC",
+        "layout": "gauges",
+        "shadow": "#04121F",
+        "text": "#FFFFFF",
+        "track": "#FFFFFF33",
+        "warn": "#FF4D6D"
+      }
+    },
+    "tags": [
+      "duo",
+      "ice",
+      "lights-only"
+    ],
+    "version": 1
+  },
+  "duo-nebula": {
+    "author": "RigTheme",
+    "id": "duo-nebula",
+    "license": "CC0-1.0 (generated background, original palette)",
+    "lighting": {
+      "board": {
+        "color": "#DD00FF",
+        "effect": "Breathing",
+        "speed": 0.25
+      },
+      "colors": [
+        "#DD00FF"
+      ],
+      "effect": "breathing",
+      "min": 0.3,
+      "parts": {
+        "gpu": {
+          "colors": [
+            "#FF2BD6",
+            "#DD00FF",
+            "#2B6BFF"
+          ],
+          "effect": [
+            "Color Cycle",
+            "Breathing"
+          ],
+          "speed": 0.45
+        }
+      },
+      "speed": 0.3
+    },
+    "name": "Nebula",
+    "schema": 1,
+    "screen": {
+      "background": {
+        "generator": "aurora",
+        "params": {
+          "base": "#0C0418",
+          "colors": [
+            "#FF2BD6",
+            "#8A2BFF",
+            "#2B6BFF"
+          ],
+          "loop_seconds": 30
+        },
+        "type": "generated"
+      },
+      "brightness": 100,
+      "fps": 24,
+      "overlay": {
+        "accent": "#D9A8FF",
+        "font": "light",
+        "label": "#FFFFFFCC",
+        "layout": "gauges",
+        "shadow": "#0C0418",
+        "text": "#FFFFFF",
+        "track": "#FFFFFF33",
+        "warn": "#FF4D6D"
+      }
+    },
+    "tags": [
+      "duo",
+      "space",
+      "lights-only"
+    ],
+    "version": 1
+  },
+  "duo-rainbow": {
+    "author": "RigTheme",
+    "id": "duo-rainbow",
+    "license": "CC0-1.0 (generated background, original palette)",
+    "lighting": {
+      "board": {
+        "speed": 1.0
+      },
+      "colors": [
+        "#FFFFFF"
+      ],
+      "effect": "static",
+      "hue_cycle": 3.85,
+      "parts": {
+        "gpu": {
+          "effect": [
+            "Rainbow Wave",
+            "Rainbow",
+            "Spectrum Cycle"
+          ],
+          "speed": 0.55
+        }
+      },
+      "speed": 0.4
+    },
+    "name": "Rainbow Flow",
+    "schema": 1,
+    "screen": {
+      "background": {
+        "generator": "aurora",
+        "params": {
+          "base": "#101018",
+          "colors": [
+            "#FF3B3B",
+            "#3BFF7A",
+            "#3B6BFF"
+          ],
+          "loop_seconds": 30
+        },
+        "type": "generated"
+      },
+      "brightness": 100,
+      "fps": 24,
+      "overlay": {
+        "accent": "#FFFFFF",
+        "font": "light",
+        "label": "#FFFFFFCC",
+        "layout": "gauges",
+        "shadow": "#101018",
+        "text": "#FFFFFF",
+        "track": "#FFFFFF33",
+        "warn": "#FF4D6D"
+      }
+    },
+    "tags": [
+      "duo",
+      "rgb",
+      "lights-only"
+    ],
+    "version": 1
+  },
+  "event-horizon": {
+    "author": "RigTheme (footage from Pixabay)",
+    "id": "event-horizon",
+    "license": "Footage: Pixabay Content License, pixabay.com/videos/spaceship-space-universe-317560 (modified: looped, scaled). Use on builds; do not pass the clip on by itself.",
+    "lighting": {
+      "colors": [
+        "#FF4500"
+      ],
+      "effect": "rotate",
+      "speed": 0.4
+    },
+    "name": "Event Horizon",
+    "schema": 1,
+    "screen": {
+      "background": {
+        "file": "assets/event-horizon-loop.mp4",
+        "focus": [
+          0.5,
+          0.5
+        ],
+        "params": {
+          "loop_seconds": 20
+        },
+        "type": "video"
+      },
+      "brightness": 100,
+      "fps": 24,
+      "overlay": {
+        "accent": "#FFD76A",
+        "clock": "12h",
+        "font": "sans",
+        "label": "#FFFFFFEB",
+        "layout": "gpu",
+        "outline": "#000000D0",
+        "text": "#FFFFFF",
+        "track": "#FFD76A66",
+        "warn": "#FF5A5A"
+      }
+    },
+    "tags": [
+      "gold",
+      "space",
+      "sci-fi",
+      "footage",
+      "calm"
+    ],
+    "version": 1
+  },
+  "evergreen-sun": {
+    "author": "RigTheme (footage from Pixabay)",
+    "id": "evergreen-sun",
+    "license": "Footage: Pixabay Content License, pixabay.com/videos/tree-conifer-evergreen-forest-274936 (modified: first 10 s looped forward and back). Use on builds; do not pass the clip on by itself.",
+    "lighting": {
+      "colors": [
+        "#009E10"
+      ],
+      "effect": "breathing",
+      "speed": 0.2
+    },
+    "name": "Evergreen Sun",
+    "schema": 1,
+    "screen": {
+      "background": {
+        "file": "assets/evergreen-sun-loop.mp4",
+        "focus": [
+          0.5,
+          0.4
+        ],
+        "params": {
+          "loop_seconds": 20
+        },
+        "type": "video"
+      },
+      "brightness": 100,
+      "fps": 24,
+      "overlay": {
+        "accent": "#7DFFB5",
+        "clock": "12h",
+        "font": "sans",
+        "label": "#FFFFFFEB",
+        "layout": "gpu",
+        "outline": "#000000D0",
+        "text": "#FFFFFF",
+        "track": "#7DFFB566",
+        "warn": "#FF5A5A"
+      }
+    },
+    "tags": [
+      "green",
+      "forest",
+      "nature",
+      "sunlight",
+      "footage",
+      "calm",
+      "emerald green"
+    ],
+    "version": 1
+  },
+  "fish-school-cyan": {
+    "author": "RigTheme (footage from Pixabay)",
+    "id": "fish-school-cyan",
+    "license": "Footage: Pixabay Content License, pixabay.com/videos/fish-school-fish-school-underwater-110879 (modified: looped with a cross-fade). Use on builds; do not pass the clip on by itself.",
+    "lighting": {
+      "colors": [
+        "#0B9DFF"
+      ],
+      "effect": "static"
+    },
+    "name": "Fish School, light blue",
+    "schema": 1,
+    "screen": {
+      "background": {
+        "file": "assets/fish-school-cyan.mp4",
+        "focus": [
+          0.5,
+          0.5
+        ],
+        "params": {
+          "loop_seconds": 10
+        },
+        "type": "video"
+      },
+      "brightness": 100,
+      "fast_screens_only": true,
+      "fps": 24,
+      "overlay": {
+        "accent": "#7DFFB5",
+        "clock": "12h",
+        "font": "sans",
+        "label": "#FFFFFFEB",
+        "layout": "gpu",
+        "outline": "#000000D0",
+        "text": "#FFFFFF",
+        "track": "#7DFFB566",
+        "warn": "#FF5A5A"
+      }
+    },
+    "tags": [
+      "cyan",
+      "sea",
+      "fish",
+      "footage",
+      "dark"
+    ],
+    "version": 1
+  },
+  "fish-school-green": {
+    "author": "RigTheme (footage from Pixabay)",
+    "id": "fish-school-green",
+    "license": "Footage: Pixabay Content License, pixabay.com/videos/fish-school-fish-school-underwater-110879 (modified: looped with a cross-fade, shifted to green). Use on builds; do not pass the clip on by itself.",
+    "lighting": {
+      "colors": [
+        "#19E62E"
+      ],
+      "effect": "static"
+    },
+    "name": "Fish School, light green",
+    "schema": 1,
+    "screen": {
+      "background": {
+        "file": "assets/fish-school-green.mp4",
+        "focus": [
+          0.5,
+          0.5
+        ],
+        "params": {
+          "loop_seconds": 10
+        },
+        "type": "video"
+      },
+      "brightness": 100,
+      "fast_screens_only": true,
+      "fps": 24,
+      "overlay": {
+        "accent": "#7DFFB5",
+        "clock": "12h",
+        "font": "sans",
+        "label": "#FFFFFFEB",
+        "layout": "gpu",
+        "outline": "#000000D0",
+        "text": "#FFFFFF",
+        "track": "#7DFFB566",
+        "warn": "#FF5A5A"
+      }
+    },
+    "tags": [
+      "green",
+      "sea",
+      "fish",
+      "footage",
+      "dark"
+    ],
+    "version": 1
+  },
+  "fish-school-rich-green": {
+    "author": "RigTheme (footage from Pixabay)",
+    "id": "fish-school-rich-green",
+    "license": "Footage: Pixabay Content License, pixabay.com/videos/fish-school-fish-school-underwater-110879 (modified: looped with a cross-fade, shifted to green). Use on builds; do not pass the clip on by itself.",
+    "lighting": {
+      "colors": [
+        "#009E10"
+      ],
+      "effect": "static"
+    },
+    "name": "Fish School, emerald green",
+    "schema": 1,
+    "screen": {
+      "background": {
+        "file": "assets/fish-school-green.mp4",
+        "focus": [
+          0.5,
+          0.5
+        ],
+        "params": {
+          "loop_seconds": 10
+        },
+        "type": "video"
+      },
+      "brightness": 100,
+      "fast_screens_only": true,
+      "fps": 24,
+      "overlay": {
+        "accent": "#7DFFB5",
+        "clock": "12h",
+        "font": "sans",
+        "label": "#FFFFFFEB",
+        "layout": "gpu",
+        "outline": "#000000D0",
+        "text": "#FFFFFF",
+        "track": "#7DFFB566",
+        "warn": "#FF5A5A"
+      }
+    },
+    "tags": [
+      "green",
+      "sea",
+      "fish",
+      "footage",
+      "dark"
+    ],
+    "version": 1
+  },
+  "ghost-isle-blue": {
+    "author": "RigTheme (footage from Pixabay)",
+    "id": "ghost-isle-blue",
+    "license": "Footage: Pixabay Content License, pixabay.com/videos/ai-generated-ghost-island-383311 (modified: looped). Use on builds; do not pass the clip on by itself.",
+    "lighting": {
+      "colors": [
+        "#0004FF"
+      ],
+      "effect": "rotate",
+      "speed": 0.4
+    },
+    "name": "Ghost Island, blue",
+    "schema": 1,
+    "screen": {
+      "background": {
+        "file": "assets/ghost-isle-loop.mp4",
+        "focus": [
+          0.5,
+          0.42
+        ],
+        "params": {
+          "loop_seconds": 8
+        },
+        "type": "video"
+      },
+      "brightness": 100,
+      "fps": 24,
+      "overlay": {
+        "accent": "#8FA8FF",
+        "clock": "12h",
+        "font": "sans",
+        "label": "#FFFFFFEB",
+        "layout": "gpu",
+        "outline": "#000000D0",
+        "text": "#FFFFFF",
+        "track": "#8FA8FF66",
+        "warn": "#FF5A5A"
+      }
+    },
+    "tags": [
+      "blue",
+      "storm",
+      "sea",
+      "castle",
+      "footage",
+      "dark"
+    ],
+    "version": 1
+  },
+  "ghost-isle-cyan": {
+    "author": "RigTheme (footage from Pixabay)",
+    "id": "ghost-isle-cyan",
+    "license": "Footage: Pixabay Content License, pixabay.com/videos/ai-generated-ghost-island-383311 (modified: looped). Use on builds; do not pass the clip on by itself.",
+    "lighting": {
+      "colors": [
+        "#0B9DFF"
+      ],
+      "effect": "rotate",
+      "speed": 0.4
+    },
+    "name": "Ghost Island, light blue",
+    "schema": 1,
+    "screen": {
+      "background": {
+        "file": "assets/ghost-isle-loop.mp4",
+        "focus": [
+          0.5,
+          0.42
+        ],
+        "params": {
+          "loop_seconds": 8
+        },
+        "type": "video"
+      },
+      "brightness": 100,
+      "fps": 24,
+      "overlay": {
+        "accent": "#7CCBFF",
+        "clock": "12h",
+        "font": "sans",
+        "label": "#FFFFFFEB",
+        "layout": "gpu",
+        "outline": "#000000D0",
+        "text": "#FFFFFF",
+        "track": "#7CCBFF66",
+        "warn": "#FF5A5A"
+      }
+    },
+    "tags": [
+      "cyan",
+      "storm",
+      "sea",
+      "castle",
+      "footage",
+      "dark"
+    ],
+    "version": 1
+  },
+  "glow-bloom": {
+    "author": "RigTheme (footage from Pixabay)",
+    "id": "glow-bloom",
+    "license": "Footage: Pixabay Content License, pixabay.com/videos/flower-floral-fantasy-glowing-165310 (modified: looped). Use on builds; do not pass the clip on by itself.",
+    "lighting": {
+      "colors": [
+        "#FFFFFF"
+      ],
+      "effect": "static",
+      "hue_cycle": 12,
+      "speed": 0.4
+    },
+    "name": "Glow Bloom",
+    "schema": 1,
+    "screen": {
+      "background": {
+        "file": "assets/glow-bloom-loop.mp4",
+        "focus": [
+          0.5,
+          0.45
+        ],
+        "params": {
+          "loop_seconds": 24
+        },
+        "type": "video"
+      },
+      "brightness": 100,
+      "fps": 24,
+      "overlay": {
+        "accent": "#FFB3F0",
+        "clock": "12h",
+        "font": "sans",
+        "label": "#FFFFFFEB",
+        "layout": "gpu",
+        "outline": "#000000D0",
+        "text": "#FFFFFF",
+        "track": "#FFB3F066",
+        "warn": "#FF5A5A"
+      }
+    },
+    "tags": [
+      "rgb",
+      "flowers",
+      "fantasy",
+      "footage",
+      "calm"
+    ],
+    "version": 1
+  },
+  "gold-vortex": {
+    "author": "RigTheme (footage from Pixabay)",
+    "id": "gold-vortex",
+    "license": "Footage: Pixabay Content License, pixabay.com/videos/abstract-tunnel-vortex-loop-228997 (modified: slowed to 80%, looped, scaled). Use on builds; do not pass the clip on by itself.",
+    "lighting": {
+      "colors": [
+        "#FF4500"
+      ],
+      "effect": "rotate",
+      "speed": 0.4
+    },
+    "name": "Gold Vortex",
+    "schema": 1,
+    "screen": {
+      "background": {
+        "file": "assets/gold-vortex-loop.mp4",
+        "focus": [
+          0.5,
+          0.5
+        ],
+        "params": {
+          "loop_seconds": 16
+        },
+        "type": "video"
+      },
+      "brightness": 100,
+      "fps": 24,
+      "overlay": {
+        "accent": "#FFD76A",
+        "clock": "12h",
+        "font": "sans",
+        "label": "#FFFFFFEB",
+        "layout": "gpu",
+        "outline": "#000000D0",
+        "text": "#FFFFFF",
+        "track": "#FFD76A66",
+        "warn": "#FF5A5A"
+      }
+    },
+    "tags": [
+      "gold",
+      "abstract",
+      "footage",
+      "action"
+    ],
+    "version": 1
+  },
+  "hidden-cove": {
+    "author": "RigTheme (footage from Pixabay)",
+    "id": "hidden-cove",
+    "license": "Footage: Pixabay Content License, pixabay.com/videos/cave-rocky-shore-sailing-ship-174945 (modified: looped forward and back). Use on builds; do not pass the clip on by itself.",
+    "lighting": {
+      "colors": [
+        "#FFFFFF"
+      ],
+      "effect": "static",
+      "speed": 0.5
+    },
+    "name": "Hidden Cove",
+    "schema": 1,
+    "screen": {
+      "background": {
+        "file": "assets/hidden-cove-loop.mp4",
+        "focus": [
+          0.5,
+          0.5
+        ],
+        "params": {
+          "loop_seconds": 20
+        },
+        "type": "video"
+      },
+      "brightness": 100,
+      "fps": 24,
+      "overlay": {
+        "accent": "#BFE6FF",
+        "clock": "12h",
+        "font": "sans",
+        "label": "#FFFFFFEB",
+        "layout": "gpu",
+        "outline": "#000000D0",
+        "text": "#FFFFFF",
+        "track": "#BFE6FF66",
+        "warn": "#FF5A5A"
+      }
+    },
+    "tags": [
+      "white",
+      "light-blue",
+      "sea",
+      "ship",
+      "footage",
+      "calm"
+    ],
+    "version": 2
+  },
+  "hyperspace": {
+    "author": "RigTheme (footage from Pixabay)",
+    "id": "hyperspace",
+    "license": "Footage: Pixabay Content License, pixabay.com/videos/hyperspace-wormhole-space-star-124593 (modified: looped, scaled). Use on builds; do not pass the clip on by itself.",
+    "lighting": {
+      "colors": [
+        "#0004FF"
+      ],
+      "effect": "rotate",
+      "speed": 0.4
+    },
+    "name": "Hyperspace",
+    "schema": 1,
+    "screen": {
+      "background": {
+        "file": "assets/hyperspace-loop.mp4",
+        "focus": [
+          0.5,
+          0.5
+        ],
+        "params": {
+          "loop_seconds": 12
+        },
+        "type": "video"
+      },
+      "brightness": 100,
+      "fps": 24,
+      "overlay": {
+        "accent": "#8FA8FF",
+        "clock": "12h",
+        "font": "sans",
+        "label": "#FFFFFFEB",
+        "layout": "gpu",
+        "outline": "#000000D0",
+        "text": "#FFFFFF",
+        "track": "#8FA8FF66",
+        "warn": "#FF5A5A"
+      }
+    },
+    "tags": [
+      "blue",
+      "space",
+      "sci-fi",
+      "footage",
+      "action"
+    ],
+    "version": 1
+  },
+  "ice-dragon-cyan": {
+    "author": "RigTheme (footage from Pixabay)",
+    "id": "ice-dragon-cyan",
+    "license": "Footage: Pixabay Content License, pixabay.com/videos/ice-dragon-aurora-borealis-367974 (modified: looped forward and back). Use on builds; do not pass the clip on by itself.",
+    "lighting": {
+      "colors": [
+        "#0B9DFF"
+      ],
+      "effect": "static"
+    },
+    "name": "Ice Dragon, light blue",
+    "schema": 1,
+    "screen": {
+      "background": {
+        "file": "assets/ice-dragon-loop.mp4",
+        "focus": [
+          0.5,
+          0.45
+        ],
+        "params": {
+          "loop_seconds": 20
+        },
+        "type": "video"
+      },
+      "brightness": 100,
+      "fps": 24,
+      "overlay": {
+        "accent": "#7DFFB5",
+        "clock": "12h",
+        "font": "sans",
+        "label": "#FFFFFFEB",
+        "layout": "gpu",
+        "outline": "#000000D0",
+        "text": "#FFFFFF",
+        "track": "#7DFFB566",
+        "warn": "#FF5A5A"
+      }
+    },
+    "tags": [
+      "cyan",
+      "dragon",
+      "aurora",
+      "footage",
+      "light"
+    ],
+    "version": 1
+  },
+  "ice-dragon-white": {
+    "author": "RigTheme (footage from Pixabay)",
+    "id": "ice-dragon-white",
+    "license": "Footage: Pixabay Content License, pixabay.com/videos/ice-dragon-aurora-borealis-367974 (modified: looped forward and back). Use on builds; do not pass the clip on by itself.",
+    "lighting": {
+      "colors": [
+        "#FFFFFF"
+      ],
+      "effect": "static"
+    },
+    "name": "Ice Dragon, white",
+    "schema": 1,
+    "screen": {
+      "background": {
+        "file": "assets/ice-dragon-loop.mp4",
+        "focus": [
+          0.5,
+          0.45
+        ],
+        "params": {
+          "loop_seconds": 20
+        },
+        "type": "video"
+      },
+      "brightness": 100,
+      "fps": 24,
+      "overlay": {
+        "accent": "#7DFFB5",
+        "clock": "12h",
+        "font": "sans",
+        "label": "#FFFFFFEB",
+        "layout": "gpu",
+        "outline": "#000000D0",
+        "text": "#FFFFFF",
+        "track": "#7DFFB566",
+        "warn": "#FF5A5A"
+      }
+    },
+    "tags": [
+      "white-build",
+      "dragon",
+      "aurora",
+      "footage",
+      "light"
+    ],
+    "version": 1
+  },
+  "ink-dragons": {
+    "author": "RigTheme (footage from Pixabay)",
+    "id": "ink-dragons",
+    "license": "Footage: Pixabay Content License, pixabay.com/videos/dragon-yin-yang-balance-duality-86708 (modified: looped, cropped, turned on its side, edges extended). Use on builds; do not pass the clip on by itself.",
+    "lighting": {
+      "colors": [
+        "#FFFFFF",
+        "#F4F7FF"
+      ],
+      "effect": "snowfall",
+      "pulse_seconds": 4,
+      "speed": 0.45
+    },
+    "name": "Ink Dragons",
+    "schema": 1,
+    "screen": {
+      "background": {
+        "file": "assets/ink-dragons-loop.mp4",
+        "focus": [
+          0.5,
+          0.5
+        ],
+        "params": {
+          "loop_seconds": 8.5
+        },
+        "type": "video"
+      },
+      "brightness": 100,
+      "fps": 24,
+      "overlay": {
+        "accent": "#FFFFFF",
+        "clock": "12h",
+        "font": "sans",
+        "label": "#FFFFFFEB",
+        "layout": "gpu",
+        "outline": "#000000D0",
+        "text": "#FFFFFF",
+        "track": "#FFFFFF66",
+        "warn": "#FF5A5A"
+      }
+    },
+    "tags": [
+      "white-build",
+      "dragon",
+      "ink",
+      "monochrome",
+      "footage"
+    ],
+    "version": 2
+  },
+  "k2-summit-cyan": {
+    "author": "RigTheme (footage from Pixabay)",
+    "id": "k2-summit-cyan",
+    "license": "Footage: Pixabay Content License, pixabay.com/videos/k2-mountain-karakoram-summit-snow-1407 (modified: looped forward and back). Use on builds; do not pass the clip on by itself.",
+    "lighting": {
+      "colors": [
+        "#0B9DFF"
+      ],
+      "effect": "static"
+    },
+    "name": "K2 Summit, light blue",
+    "schema": 1,
+    "screen": {
+      "background": {
+        "file": "assets/k2-summit-loop.mp4",
+        "focus": [
+          0.5,
+          0.4
+        ],
+        "params": {
+          "loop_seconds": 8
+        },
+        "type": "video"
+      },
+      "brightness": 100,
+      "fps": 24,
+      "overlay": {
+        "accent": "#7DFFB5",
+        "clock": "12h",
+        "font": "sans",
+        "label": "#FFFFFFEB",
+        "layout": "gpu",
+        "outline": "#000000D0",
+        "text": "#FFFFFF",
+        "track": "#7DFFB566",
+        "warn": "#FF5A5A"
+      }
+    },
+    "tags": [
+      "cyan",
+      "mountain",
+      "snow",
+      "stars",
+      "footage"
+    ],
+    "version": 1
+  },
+  "k2-summit-white": {
+    "author": "RigTheme (footage from Pixabay)",
+    "id": "k2-summit-white",
+    "license": "Footage: Pixabay Content License, pixabay.com/videos/k2-mountain-karakoram-summit-snow-1407 (modified: looped forward and back). Use on builds; do not pass the clip on by itself.",
+    "lighting": {
+      "colors": [
+        "#FFFFFF"
+      ],
+      "effect": "static"
+    },
+    "name": "K2 Summit, white",
+    "schema": 1,
+    "screen": {
+      "background": {
+        "file": "assets/k2-summit-loop.mp4",
+        "focus": [
+          0.5,
+          0.4
+        ],
+        "params": {
+          "loop_seconds": 8
+        },
+        "type": "video"
+      },
+      "brightness": 100,
+      "fps": 24,
+      "overlay": {
+        "accent": "#7DFFB5",
+        "clock": "12h",
+        "font": "sans",
+        "label": "#FFFFFFEB",
+        "layout": "gpu",
+        "outline": "#000000D0",
+        "text": "#FFFFFF",
+        "track": "#7DFFB566",
+        "warn": "#FF5A5A"
+      }
+    },
+    "tags": [
+      "white-build",
+      "mountain",
+      "snow",
+      "stars",
+      "footage"
+    ],
+    "version": 1
+  },
+  "kaleido-bloom": {
+    "author": "RigTheme (footage from Pixabay)",
+    "id": "kaleido-bloom",
+    "license": "Footage: Pixabay Content License, pixabay.com/videos/kaleidoscope-abstract-animation-1155 (modified: looped with a cross-fade). Use on builds; do not pass the clip on by itself.",
+    "lighting": {
+      "colors": [
+        "#FFFFFF"
+      ],
+      "effect": "static",
+      "hue_cycle": 12,
+      "speed": 0.4
+    },
+    "name": "Kaleido Bloom",
+    "schema": 1,
+    "screen": {
+      "background": {
+        "file": "assets/kaleido-bloom-loop.mp4",
+        "focus": [
+          0.5,
+          0.5
+        ],
+        "params": {
+          "loop_seconds": 32
+        },
+        "type": "video"
+      },
+      "brightness": 100,
+      "fps": 24,
+      "overlay": {
+        "accent": "#7DFFB5",
+        "clock": "12h",
+        "font": "sans",
+        "label": "#FFFFFFEB",
+        "layout": "gpu",
+        "outline": "#000000D0",
+        "text": "#FFFFFF",
+        "track": "#7DFFB566",
+        "warn": "#FF5A5A"
+      }
+    },
+    "tags": [
+      "rgb",
+      "abstract",
+      "footage"
+    ],
+    "version": 1
+  },
+  "kaleidoscope": {
+    "author": "RigTheme (footage from Pixabay)",
+    "id": "kaleidoscope",
+    "license": "Footage: Pixabay Content License, pixabay.com/videos/abstract-kaleidoscope-8560 (modified: looped with a cross-fade). Use on builds; do not pass the clip on by itself.",
+    "lighting": {
+      "colors": [
+        "#FFFFFF"
+      ],
+      "effect": "static",
+      "hue_cycle": 12,
+      "speed": 0.4
+    },
+    "name": "Kaleidoscope",
+    "schema": 1,
+    "screen": {
+      "background": {
+        "file": "assets/kaleidoscope-loop.mp4",
+        "focus": [
+          0.5,
+          0.5
+        ],
+        "params": {
+          "loop_seconds": 20
+        },
+        "type": "video"
+      },
+      "brightness": 100,
+      "fps": 24,
+      "overlay": {
+        "accent": "#7DFFB5",
+        "clock": "12h",
+        "font": "sans",
+        "label": "#FFFFFFEB",
+        "layout": "gpu",
+        "outline": "#000000D0",
+        "text": "#FFFFFF",
+        "track": "#7DFFB566",
+        "warn": "#FF5A5A"
+      }
+    },
+    "tags": [
+      "rgb",
+      "abstract",
+      "kaleidoscope",
+      "footage",
+      "action"
+    ],
+    "version": 1
+  },
+  "kelp-school-cyan": {
+    "author": "RigTheme (footage from Pixabay)",
+    "id": "kelp-school-cyan",
+    "license": "Footage: Pixabay Content License, pixabay.com/videos/ocean-underwater-fish-13704 (modified: looped with a cross-fade; water shifted to blue, kelp muted). Use on builds; do not pass the clip on by itself.",
+    "lighting": {
+      "colors": [
+        "#0B9DFF"
+      ],
+      "effect": "static"
+    },
+    "name": "Kelp School, light blue",
+    "schema": 1,
+    "screen": {
+      "background": {
+        "file": "assets/kelp-school-cyan.mp4",
+        "focus": [
+          0.5,
+          0.4
+        ],
+        "params": {
+          "loop_seconds": 10
+        },
+        "type": "video"
+      },
+      "brightness": 100,
+      "fps": 24,
+      "overlay": {
+        "accent": "#7DFFB5",
+        "clock": "12h",
+        "font": "sans",
+        "label": "#FFFFFFEB",
+        "layout": "gpu",
+        "outline": "#000000D0",
+        "text": "#FFFFFF",
+        "track": "#7DFFB566",
+        "warn": "#FF5A5A"
+      }
+    },
+    "tags": [
+      "cyan",
+      "sea",
+      "fish",
+      "footage",
+      "dark"
+    ],
+    "version": 1
+  },
+  "kelp-school-green": {
+    "author": "RigTheme (footage from Pixabay)",
+    "id": "kelp-school-green",
+    "license": "Footage: Pixabay Content License, pixabay.com/videos/ocean-underwater-fish-13704 (modified: looped with a cross-fade). Use on builds; do not pass the clip on by itself.",
+    "lighting": {
+      "colors": [
+        "#19E62E"
+      ],
+      "effect": "static"
+    },
+    "name": "Kelp School, light green",
+    "schema": 1,
+    "screen": {
+      "background": {
+        "file": "assets/kelp-school-loop.mp4",
+        "focus": [
+          0.5,
+          0.4
+        ],
+        "params": {
+          "loop_seconds": 10
+        },
+        "type": "video"
+      },
+      "brightness": 100,
+      "fps": 24,
+      "overlay": {
+        "accent": "#7DFFB5",
+        "clock": "12h",
+        "font": "sans",
+        "label": "#FFFFFFEB",
+        "layout": "gpu",
+        "outline": "#000000D0",
+        "text": "#FFFFFF",
+        "track": "#7DFFB566",
+        "warn": "#FF5A5A"
+      }
+    },
+    "tags": [
+      "green",
+      "sea",
+      "fish",
+      "footage",
+      "dark"
+    ],
+    "version": 1
+  },
+  "kelp-school-rich-green": {
+    "author": "RigTheme (footage from Pixabay)",
+    "id": "kelp-school-rich-green",
+    "license": "Footage: Pixabay Content License, pixabay.com/videos/ocean-underwater-fish-13704 (modified: looped with a cross-fade). Use on builds; do not pass the clip on by itself.",
+    "lighting": {
+      "colors": [
+        "#009E10"
+      ],
+      "effect": "static"
+    },
+    "name": "Kelp School, emerald green",
+    "schema": 1,
+    "screen": {
+      "background": {
+        "file": "assets/kelp-school-loop.mp4",
+        "focus": [
+          0.5,
+          0.4
+        ],
+        "params": {
+          "loop_seconds": 10
+        },
+        "type": "video"
+      },
+      "brightness": 100,
+      "fps": 24,
+      "overlay": {
+        "accent": "#7DFFB5",
+        "clock": "12h",
+        "font": "sans",
+        "label": "#FFFFFFEB",
+        "layout": "gpu",
+        "outline": "#000000D0",
+        "text": "#FFFFFF",
+        "track": "#7DFFB566",
+        "warn": "#FF5A5A"
+      }
+    },
+    "tags": [
+      "green",
+      "sea",
+      "fish",
+      "footage",
+      "dark"
+    ],
+    "version": 1
+  },
+  "moon-cave": {
+    "author": "RigTheme (footage from Pixabay)",
+    "id": "moon-cave",
+    "license": "Footage: Pixabay Content License, pixabay.com/videos/fantasy-cave-waterfall-river-moon-188673 (modified: looped, scaled, recoloured). Use on builds; do not pass the clip on by itself.",
+    "lighting": {
+      "colors": [
+        "#19E62E"
+      ],
+      "effect": "rotate",
+      "speed": 0.4
+    },
+    "name": "Moonlit Cave, light green",
+    "schema": 1,
+    "screen": {
+      "background": {
+        "file": "assets/moon-cave-green-loop.mp4",
+        "focus": [
+          0.5,
+          0.33
+        ],
+        "params": {
+          "loop_seconds": 16
+        },
+        "type": "video"
+      },
+      "brightness": 100,
+      "fps": 24,
+      "overlay": {
+        "accent": "#7DFFB5",
+        "clock": "12h",
+        "font": "sans",
+        "label": "#FFFFFFEB",
+        "layout": "gpu",
+        "outline": "#000000D0",
+        "text": "#FFFFFF",
+        "track": "#7DFFB566",
+        "warn": "#FF5A5A"
+      }
+    },
+    "tags": [
+      "green",
+      "fantasy",
+      "night",
+      "footage",
+      "calm"
+    ],
+    "version": 2
+  },
+  "moon-cave-rich-green": {
+    "author": "RigTheme (footage from Pixabay)",
+    "id": "moon-cave-rich-green",
+    "license": "Footage: Pixabay Content License, pixabay.com/videos/fantasy-cave-waterfall-river-moon-188673 (modified: looped, scaled, recoloured). Use on builds; do not pass the clip on by itself.",
+    "lighting": {
+      "colors": [
+        "#009E10"
+      ],
+      "effect": "rotate",
+      "speed": 0.4
+    },
+    "name": "Moonlit Cave, emerald green",
+    "schema": 1,
+    "screen": {
+      "background": {
+        "file": "assets/moon-cave-green-loop.mp4",
+        "focus": [
+          0.5,
+          0.33
+        ],
+        "params": {
+          "loop_seconds": 16
+        },
+        "type": "video"
+      },
+      "brightness": 100,
+      "fps": 24,
+      "overlay": {
+        "accent": "#7DFFB5",
+        "clock": "12h",
+        "font": "sans",
+        "label": "#FFFFFFEB",
+        "layout": "gpu",
+        "outline": "#000000D0",
+        "text": "#FFFFFF",
+        "track": "#7DFFB566",
+        "warn": "#FF5A5A"
+      }
+    },
+    "tags": [
+      "green",
+      "fantasy",
+      "night",
+      "footage",
+      "calm",
+      "emerald green"
+    ],
+    "version": 2
+  },
+  "moon-tide": {
+    "author": "RigTheme (footage from Pixabay)",
+    "id": "moon-tide",
+    "license": "Footage: Pixabay Content License, pixabay.com/videos/full-moon-moonlight-ocean-sea-6435 (modified: looped). Use on builds; do not pass the clip on by itself.",
+    "lighting": {
+      "colors": [
+        "#0004FF"
+      ],
+      "effect": "rotate",
+      "speed": 0.4
+    },
+    "name": "Moon Tide",
+    "schema": 1,
+    "screen": {
+      "background": {
+        "file": "assets/moon-tide-loop.mp4",
+        "focus": [
+          0.5,
+          0.33
+        ],
+        "params": {
+          "loop_seconds": 8.5
+        },
+        "type": "video"
+      },
+      "brightness": 100,
+      "fps": 24,
+      "overlay": {
+        "accent": "#9CC8FF",
+        "clock": "12h",
+        "font": "sans",
+        "label": "#FFFFFFEB",
+        "layout": "gpu",
+        "outline": "#000000D0",
+        "text": "#FFFFFF",
+        "track": "#9CC8FF66",
+        "warn": "#FF5A5A"
+      }
+    },
+    "tags": [
+      "blue",
+      "ocean",
+      "night",
+      "footage",
+      "calm"
+    ],
+    "version": 1
+  },
+  "ocean-worlds": {
+    "author": "RigTheme (footage from Pixabay)",
+    "id": "ocean-worlds",
+    "license": "Footage: Pixabay Content License, pixabay.com/videos/ocean-seascape-horizon-sky-cloud-145734 (modified: looped forward and back, cropped). Use on builds; do not pass the clip on by itself.",
+    "lighting": {
+      "colors": [
+        "#0B9DFF",
+        "#FFFFFF"
+      ],
+      "effect": "wave",
+      "speed": 0.35
+    },
+    "name": "Ocean Worlds",
+    "schema": 1,
+    "screen": {
+      "background": {
+        "file": "assets/ocean-worlds-loop.mp4",
+        "focus": [
+          0.5,
+          0.3
+        ],
+        "params": {
+          "loop_seconds": 16
+        },
+        "type": "video"
+      },
+      "brightness": 100,
+      "fps": 24,
+      "overlay": {
+        "accent": "#9AD8FF",
+        "clock": "12h",
+        "font": "sans",
+        "label": "#FFFFFFEB",
+        "layout": "gpu",
+        "outline": "#000000D0",
+        "text": "#FFFFFF",
+        "track": "#9AD8FF66",
+        "warn": "#FF5A5A"
+      }
+    },
+    "tags": [
+      "white-build",
+      "blue",
+      "sci-fi",
+      "ocean",
+      "footage"
+    ],
+    "version": 2
+  },
+  "particle-orb-green": {
+    "author": "RigTheme (footage from Pixabay)",
+    "id": "particle-orb-green",
+    "license": "Footage: Pixabay Content License, pixabay.com/videos/abstract-sphere-orb-particle-orbit-337 (modified: looped with a cross-fade, fitted to the screen's height on black). Use on builds; do not pass the clip on by itself.",
+    "lighting": {
+      "colors": [
+        "#19E62E"
+      ],
+      "effect": "static"
+    },
+    "name": "Particle Orb, light green",
+    "schema": 1,
+    "screen": {
+      "background": {
+        "file": "assets/particle-orb-loop.mp4",
+        "focus": [
+          0.5,
+          0.5
+        ],
+        "params": {
+          "loop_seconds": 11
+        },
+        "type": "video"
+      },
+      "brightness": 100,
+      "fps": 24,
+      "overlay": {
+        "accent": "#7DFFB5",
+        "clock": "12h",
+        "font": "sans",
+        "label": "#FFFFFFEB",
+        "layout": "gpu",
+        "outline": "#000000D0",
+        "text": "#FFFFFF",
+        "track": "#7DFFB566",
+        "warn": "#FF5A5A"
+      }
+    },
+    "tags": [
+      "green",
+      "abstract",
+      "orb",
+      "footage",
+      "dark"
+    ],
+    "version": 1
+  },
+  "particle-orb-rich-green": {
+    "author": "RigTheme (footage from Pixabay)",
+    "id": "particle-orb-rich-green",
+    "license": "Footage: Pixabay Content License, pixabay.com/videos/abstract-sphere-orb-particle-orbit-337 (modified: looped with a cross-fade, fitted to the screen's height on black). Use on builds; do not pass the clip on by itself.",
+    "lighting": {
+      "colors": [
+        "#009E10"
+      ],
+      "effect": "static"
+    },
+    "name": "Particle Orb, emerald green",
+    "schema": 1,
+    "screen": {
+      "background": {
+        "file": "assets/particle-orb-loop.mp4",
+        "focus": [
+          0.5,
+          0.5
+        ],
+        "params": {
+          "loop_seconds": 11
+        },
+        "type": "video"
+      },
+      "brightness": 100,
+      "fps": 24,
+      "overlay": {
+        "accent": "#7DFFB5",
+        "clock": "12h",
+        "font": "sans",
+        "label": "#FFFFFFEB",
+        "layout": "gpu",
+        "outline": "#000000D0",
+        "text": "#FFFFFF",
+        "track": "#7DFFB566",
+        "warn": "#FF5A5A"
+      }
+    },
+    "tags": [
+      "green",
+      "abstract",
+      "orb",
+      "footage",
+      "dark"
+    ],
+    "version": 1
+  },
+  "pink-bokeh": {
+    "author": "RigTheme (footage from Pixabay)",
+    "id": "pink-bokeh",
+    "license": "Footage: Pixabay Content License, pixabay.com/videos/abstract-background-bokeh-purple-55763 (modified: looped, recoloured). Use on builds; do not pass the clip on by itself.",
+    "lighting": {
+      "colors": [
+        "#FF2B84"
+      ],
+      "effect": "rotate",
+      "speed": 0.4
+    },
+    "name": "Pink Bokeh, light pink",
+    "schema": 1,
+    "screen": {
+      "background": {
+        "file": "assets/pink-bokeh-pink-loop.mp4",
+        "focus": [
+          0.5,
+          0.4
+        ],
+        "params": {
+          "loop_seconds": 16
+        },
+        "type": "video"
+      },
+      "brightness": 100,
+      "fps": 24,
+      "overlay": {
+        "accent": "#FFB3DC",
+        "clock": "12h",
+        "font": "sans",
+        "label": "#FFFFFFEB",
+        "layout": "gpu",
+        "outline": "#000000D0",
+        "text": "#FFFFFF",
+        "track": "#FFB3DC66",
+        "warn": "#FF5A5A"
+      }
+    },
+    "tags": [
+      "pink",
+      "abstract",
+      "bokeh",
+      "footage",
+      "calm"
+    ],
+    "version": 2
+  },
+  "pink-nebula": {
+    "author": "RigTheme (footage from Pixabay)",
+    "id": "pink-nebula",
+    "license": "Footage: Pixabay Content License, pixabay.com/videos/nebula-planet-star-galaxy-cosmos-25168 (modified: cropped to the upper half, looped). Use on builds; do not pass the clip on by itself.",
+    "lighting": {
+      "colors": [
+        "#F00061"
+      ],
+      "effect": "rotate",
+      "speed": 0.4
+    },
+    "name": "Pink Nebula, rich pink",
+    "schema": 1,
+    "screen": {
+      "background": {
+        "file": "assets/pink-nebula-loop.mp4",
+        "focus": [
+          0.5,
+          0.35
+        ],
+        "params": {
+          "loop_seconds": 16
+        },
+        "type": "video"
+      },
+      "brightness": 100,
+      "fps": 24,
+      "overlay": {
+        "accent": "#FF8AC8",
+        "clock": "12h",
+        "font": "sans",
+        "label": "#FFFFFFEB",
+        "layout": "gpu",
+        "outline": "#000000D0",
+        "text": "#FFFFFF",
+        "track": "#FF8AC866",
+        "warn": "#FF5A5A"
+      }
+    },
+    "tags": [
+      "pink",
+      "space",
+      "sci-fi",
+      "footage",
+      "calm"
+    ],
+    "version": 1
+  },
+  "prism-eye": {
+    "author": "RigTheme (footage from Pixabay)",
+    "id": "prism-eye",
+    "license": "Footage: Pixabay Content License, pixabay.com/videos/eye-anime-animation-detail-213042 (modified: looped, cropped). Use on builds; do not pass the clip on by itself.",
+    "lighting": {
+      "colors": [
+        "#0B9DFF"
+      ],
+      "effect": "breathing",
+      "speed": 0.4
+    },
+    "name": "Prism Eye",
+    "schema": 1,
+    "screen": {
+      "background": {
+        "file": "assets/prism-eye-loop.mp4",
+        "focus": [
+          0.5,
+          0.42
+        ],
+        "params": {
+          "loop_seconds": 10.8
+        },
+        "type": "video"
+      },
+      "brightness": 100,
+      "fps": 24,
+      "overlay": {
+        "accent": "#5C9BFF",
+        "clock": "12h",
+        "font": "sans",
+        "label": "#FFFFFFEB",
+        "layout": "gpu",
+        "outline": "#000000D0",
+        "text": "#FFFFFF",
+        "track": "#5C9BFF66",
+        "warn": "#FF5A5A"
+      }
+    },
+    "tags": [
+      "blue",
+      "anime",
+      "footage"
+    ],
+    "version": 2
+  },
+  "rain-gaze": {
+    "author": "RigTheme (footage from Pixabay)",
+    "id": "rain-gaze",
+    "license": "Footage: Pixabay Content License, pixabay.com/videos/anime-woman-profile-rain-raindrop-205734 (modified: mirrored, looped). Use on builds; do not pass the clip on by itself.",
+    "lighting": {
+      "colors": [
+        "#0B9DFF"
+      ],
+      "effect": "rotate",
+      "speed": 0.4
+    },
+    "name": "Rain Gaze",
+    "schema": 1,
+    "screen": {
+      "background": {
+        "file": "assets/rain-gaze-loop.mp4",
+        "focus": [
+          0.5,
+          0.36
+        ],
+        "params": {
+          "loop_seconds": 16
+        },
+        "type": "video"
+      },
+      "brightness": 100,
+      "fps": 24,
+      "overlay": {
+        "accent": "#7CCBFF",
+        "clock": "12h",
+        "font": "sans",
+        "label": "#FFFFFFEB",
+        "layout": "gpu",
+        "outline": "#000000D0",
+        "text": "#FFFFFF",
+        "track": "#7CCBFF66",
+        "warn": "#FF5A5A"
+      }
+    },
+    "tags": [
+      "light-blue",
+      "anime",
+      "rain",
+      "footage",
+      "calm"
+    ],
+    "version": 1
+  },
+  "skull-emblem-blue": {
+    "author": "RigTheme (footage from Pixabay)",
+    "id": "skull-emblem-blue",
+    "license": "Footage: Pixabay Content License, pixabay.com/videos/skull-gear-crossed-weapons-rifle-139010 (modified: looped with a cross-fade, recoloured blue). Use on builds; do not pass the clip on by itself.",
+    "lighting": {
+      "colors": [
+        "#0004FF"
+      ],
+      "effect": "static"
+    },
+    "name": "Skull Emblem, rich blue",
+    "schema": 1,
+    "screen": {
+      "background": {
+        "file": "assets/skull-emblem-blue-loop.mp4",
+        "focus": [
+          0.5,
+          0.45
+        ],
+        "params": {
+          "loop_seconds": 20
+        },
+        "type": "video"
+      },
+      "brightness": 100,
+      "fps": 24,
+      "overlay": {
+        "accent": "#7DFFB5",
+        "clock": "12h",
+        "font": "sans",
+        "label": "#FFFFFFEB",
+        "layout": "gpu",
+        "outline": "#000000D0",
+        "text": "#FFFFFF",
+        "track": "#7DFFB566",
+        "warn": "#FF5A5A"
+      }
+    },
+    "tags": [
+      "blue",
+      "skull",
+      "gaming",
+      "footage",
+      "dark"
+    ],
+    "version": 1
+  },
+  "skull-emblem-red": {
+    "author": "RigTheme (footage from Pixabay)",
+    "id": "skull-emblem-red",
+    "license": "Footage: Pixabay Content License, pixabay.com/videos/skull-gear-crossed-weapons-rifle-139010 (modified: looped with a cross-fade). Use on builds; do not pass the clip on by itself.",
+    "lighting": {
+      "colors": [
+        "#FF0000"
+      ],
+      "effect": "static"
+    },
+    "name": "Skull Emblem, red",
+    "schema": 1,
+    "screen": {
+      "background": {
+        "file": "assets/skull-emblem-red-loop.mp4",
+        "focus": [
+          0.5,
+          0.45
+        ],
+        "params": {
+          "loop_seconds": 20
+        },
+        "type": "video"
+      },
+      "brightness": 100,
+      "fps": 24,
+      "overlay": {
+        "accent": "#7DFFB5",
+        "clock": "12h",
+        "font": "sans",
+        "label": "#FFFFFFEB",
+        "layout": "gpu",
+        "outline": "#000000D0",
+        "text": "#FFFFFF",
+        "track": "#7DFFB566",
+        "warn": "#FF5A5A"
+      }
+    },
+    "tags": [
+      "red",
+      "skull",
+      "gaming",
+      "footage",
+      "dark"
+    ],
+    "version": 1
+  },
+  "snowfall-forest": {
+    "author": "RigTheme (footage from Pixabay)",
+    "id": "snowfall-forest",
+    "license": "Footage: Pixabay Content License, pixabay.com/videos/snowfall-winter-snow-conifer-29314 (modified: looped, graded, cropped). Use on builds; do not pass the clip on by itself.",
+    "lighting": {
+      "colors": [
+        "#FFFFFF"
+      ],
+      "effect": "static",
+      "speed": 0.5
+    },
+    "name": "Snowfall Forest",
+    "schema": 1,
+    "screen": {
+      "background": {
+        "file": "assets/conifers-loop.mp4",
+        "focus": [
+          0.5,
+          0.4
+        ],
+        "params": {
+          "loop_seconds": 12,
+          "pulse_seconds": 4
+        },
+        "type": "video"
+      },
+      "brightness": 100,
+      "fps": 24,
+      "overlay": {
+        "accent": "#FFFFFF",
+        "clock": "12h",
+        "font": "sans",
+        "label": "#FFFFFFEB",
+        "layout": "gpu",
+        "outline": "#000000D0",
+        "text": "#FFFFFF",
+        "track": "#FFFFFF66",
+        "warn": "#FF5A5A"
+      }
+    },
+    "tags": [
+      "white-build",
+      "snow",
+      "synced",
+      "monochrome",
+      "footage"
+    ],
+    "version": 3
+  },
+  "storm-coast-cyan": {
+    "author": "RigTheme (footage from Pixabay)",
+    "id": "storm-coast-cyan",
+    "license": "Footage: Pixabay Content License, pixabay.com/videos/ocean-wave-storm-sea-rocky-coast-205009 (modified: looped with a cross-fade). Use on builds; do not pass the clip on by itself.",
+    "lighting": {
+      "colors": [
+        "#0B9DFF"
+      ],
+      "effect": "breathing",
+      "speed": 0.0
+    },
+    "name": "Storm Coast, light blue",
+    "schema": 1,
+    "screen": {
+      "background": {
+        "file": "assets/storm-coast-loop.mp4",
+        "focus": [
+          0.5,
+          0.55
+        ],
+        "params": {
+          "loop_seconds": 24
+        },
+        "type": "video"
+      },
+      "brightness": 100,
+      "fps": 24,
+      "overlay": {
+        "accent": "#7DFFB5",
+        "clock": "12h",
+        "font": "sans",
+        "label": "#FFFFFFEB",
+        "layout": "gpu",
+        "outline": "#000000D0",
+        "text": "#FFFFFF",
+        "track": "#7DFFB566",
+        "warn": "#FF5A5A"
+      }
+    },
+    "tags": [
+      "cyan",
+      "sea",
+      "storm",
+      "footage",
+      "dark"
+    ],
+    "version": 1
+  },
+  "storm-coast-green": {
+    "author": "RigTheme (footage from Pixabay)",
+    "id": "storm-coast-green",
+    "license": "Footage: Pixabay Content License, pixabay.com/videos/ocean-wave-storm-sea-rocky-coast-205009 (modified: looped with a cross-fade). Use on builds; do not pass the clip on by itself.",
+    "lighting": {
+      "colors": [
+        "#19E62E"
+      ],
+      "effect": "breathing",
+      "speed": 0.0
+    },
+    "name": "Storm Coast, light green",
+    "schema": 1,
+    "screen": {
+      "background": {
+        "file": "assets/storm-coast-loop.mp4",
+        "focus": [
+          0.5,
+          0.55
+        ],
+        "params": {
+          "loop_seconds": 24
+        },
+        "type": "video"
+      },
+      "brightness": 100,
+      "fps": 24,
+      "overlay": {
+        "accent": "#7DFFB5",
+        "clock": "12h",
+        "font": "sans",
+        "label": "#FFFFFFEB",
+        "layout": "gpu",
+        "outline": "#000000D0",
+        "text": "#FFFFFF",
+        "track": "#7DFFB566",
+        "warn": "#FF5A5A"
+      }
+    },
+    "tags": [
+      "green",
+      "sea",
+      "storm",
+      "footage",
+      "dark"
+    ],
+    "version": 1
+  },
+  "storm-coast-white": {
+    "author": "RigTheme (footage from Pixabay)",
+    "id": "storm-coast-white",
+    "license": "Footage: Pixabay Content License, pixabay.com/videos/ocean-wave-storm-sea-rocky-coast-205009 (modified: looped with a cross-fade). Use on builds; do not pass the clip on by itself.",
+    "lighting": {
+      "colors": [
+        "#FFFFFF"
+      ],
+      "effect": "breathing",
+      "speed": 0.0
+    },
+    "name": "Storm Coast, white",
+    "schema": 1,
+    "screen": {
+      "background": {
+        "file": "assets/storm-coast-loop.mp4",
+        "focus": [
+          0.5,
+          0.55
+        ],
+        "params": {
+          "loop_seconds": 24
+        },
+        "type": "video"
+      },
+      "brightness": 100,
+      "fps": 24,
+      "overlay": {
+        "accent": "#7DFFB5",
+        "clock": "12h",
+        "font": "sans",
+        "label": "#FFFFFFEB",
+        "layout": "gpu",
+        "outline": "#000000D0",
+        "text": "#FFFFFF",
+        "track": "#7DFFB566",
+        "warn": "#FF5A5A"
+      }
+    },
+    "tags": [
+      "white-build",
+      "sea",
+      "storm",
+      "footage",
+      "dark"
+    ],
+    "version": 1
+  },
+  "sunset-shore": {
+    "author": "RigTheme (footage from Pixabay)",
+    "id": "sunset-shore",
+    "license": "Footage: Pixabay Content License, pixabay.com/videos/beach-sea-ocean-sunset-shoreline-378455 (modified: looped with a cross-fade). Use on builds; do not pass the clip on by itself.",
+    "lighting": {
+      "brightness": 0.75,
+      "colors": [
+        "#FF8200"
+      ],
+      "effect": "static"
+    },
+    "name": "Sunset Shore",
+    "schema": 1,
+    "screen": {
+      "background": {
+        "file": "assets/sunset-shore-loop.mp4",
+        "focus": [
+          0.5,
+          0.55
+        ],
+        "params": {
+          "loop_seconds": 18
+        },
+        "type": "video"
+      },
+      "brightness": 100,
+      "fps": 24,
+      "overlay": {
+        "accent": "#7DFFB5",
+        "clock": "12h",
+        "font": "sans",
+        "label": "#FFFFFFEB",
+        "layout": "gpu",
+        "outline": "#000000D0",
+        "text": "#FFFFFF",
+        "track": "#7DFFB566",
+        "warn": "#FF5A5A"
+      }
+    },
+    "tags": [
+      "orange",
+      "gold",
+      "beach",
+      "sunset",
+      "footage",
+      "calm"
+    ],
+    "version": 1
+  },
+  "synthwave-blue": {
+    "author": "RigTheme (footage from Pixabay)",
+    "id": "synthwave-blue",
+    "license": "Footage: Pixabay Content License, pixabay.com/videos/sunset-sun-mountain-wireframe-grid-35889 (modified: grid recoloured blue). Use on builds; do not pass the clip on by itself.",
+    "lighting": {
+      "colors": [
+        "#0004FF"
+      ],
+      "effect": "static"
+    },
+    "name": "Synthwave, rich blue",
+    "schema": 1,
+    "screen": {
+      "background": {
+        "file": "assets/synthwave-blue-loop.mp4",
+        "focus": [
+          0.5,
+          0.32
+        ],
+        "params": {
+          "loop_seconds": 10
+        },
+        "type": "video"
+      },
+      "brightness": 100,
+      "fps": 24,
+      "overlay": {
+        "accent": "#7DFFB5",
+        "clock": "12h",
+        "font": "sans",
+        "label": "#FFFFFFEB",
+        "layout": "gpu",
+        "outline": "#000000D0",
+        "text": "#FFFFFF",
+        "track": "#7DFFB566",
+        "warn": "#FF5A5A"
+      }
+    },
+    "tags": [
+      "blue",
+      "synthwave",
+      "retro",
+      "neon",
+      "footage",
+      "calm"
+    ],
+    "version": 1
+  },
+  "synthwave-green": {
+    "author": "RigTheme (footage from Pixabay)",
+    "id": "synthwave-green",
+    "license": "Footage: Pixabay Content License, pixabay.com/videos/sunset-sun-mountain-wireframe-grid-35889 (modified: grid recoloured green). Use on builds; do not pass the clip on by itself.",
+    "lighting": {
+      "colors": [
+        "#009E10"
+      ],
+      "effect": "static"
+    },
+    "name": "Synthwave, emerald green",
+    "schema": 1,
+    "screen": {
+      "background": {
+        "file": "assets/synthwave-green-loop.mp4",
+        "focus": [
+          0.5,
+          0.32
+        ],
+        "params": {
+          "loop_seconds": 10
+        },
+        "type": "video"
+      },
+      "brightness": 100,
+      "fps": 24,
+      "overlay": {
+        "accent": "#7DFFB5",
+        "clock": "12h",
+        "font": "sans",
+        "label": "#FFFFFFEB",
+        "layout": "gpu",
+        "outline": "#000000D0",
+        "text": "#FFFFFF",
+        "track": "#7DFFB566",
+        "warn": "#FF5A5A"
+      }
+    },
+    "tags": [
+      "green",
+      "synthwave",
+      "retro",
+      "neon",
+      "footage",
+      "calm",
+      "emerald green"
+    ],
+    "version": 1
+  },
+  "synthwave-purple": {
+    "author": "RigTheme (footage from Pixabay)",
+    "id": "synthwave-purple",
+    "license": "Footage: Pixabay Content License, pixabay.com/videos/sunset-sun-mountain-wireframe-grid-35889 (modified: trimmed to its loop). Use on builds; do not pass the clip on by itself.",
+    "lighting": {
+      "colors": [
+        "#DD00FF"
+      ],
+      "effect": "static"
+    },
+    "name": "Synthwave, purple",
+    "schema": 1,
+    "screen": {
+      "background": {
+        "file": "assets/synthwave-purple-loop.mp4",
+        "focus": [
+          0.5,
+          0.32
+        ],
+        "params": {
+          "loop_seconds": 10
+        },
+        "type": "video"
+      },
+      "brightness": 100,
+      "fps": 24,
+      "overlay": {
+        "accent": "#7DFFB5",
+        "clock": "12h",
+        "font": "sans",
+        "label": "#FFFFFFEB",
+        "layout": "gpu",
+        "outline": "#000000D0",
+        "text": "#FFFFFF",
+        "track": "#7DFFB566",
+        "warn": "#FF5A5A"
+      }
+    },
+    "tags": [
+      "purple",
+      "synthwave",
+      "retro",
+      "neon",
+      "footage",
+      "calm"
+    ],
+    "version": 1
+  },
+  "turquoise-coast": {
+    "author": "RigTheme (footage from Pixabay)",
+    "id": "turquoise-coast",
+    "license": "Footage: Pixabay Content License, pixabay.com/videos/beach-coastline-ocean-sea-338904 (modified: looped with a cross-fade). Use on builds; do not pass the clip on by itself.",
+    "lighting": {
+      "colors": [
+        "#19E62E"
+      ],
+      "effect": "breathing",
+      "min": 0.6,
+      "rest": 0.67,
+      "speed": 0.38
+    },
+    "name": "Turquoise Coast",
+    "schema": 1,
+    "screen": {
+      "background": {
+        "file": "assets/turquoise-coast-loop.mp4",
+        "focus": [
+          0.5,
+          0.5
+        ],
+        "params": {
+          "loop_seconds": 20
+        },
+        "type": "video"
+      },
+      "brightness": 100,
+      "fps": 24,
+      "overlay": {
+        "accent": "#7DFFB5",
+        "clock": "12h",
+        "font": "sans",
+        "label": "#FFFFFFEB",
+        "layout": "gpu",
+        "outline": "#000000D0",
+        "text": "#FFFFFF",
+        "track": "#7DFFB566",
+        "warn": "#FF5A5A"
+      }
+    },
+    "tags": [
+      "green",
+      "sea",
+      "aerial",
+      "footage",
+      "calm"
+    ],
+    "version": 1
+  },
+  "ufo-city": {
+    "author": "RigTheme (footage from Pixabay)",
+    "id": "ufo-city",
+    "license": "Footage: Pixabay Content License, pixabay.com/videos/ufo-spaceship-cityscape-skyscraper-15153 (modified: looped, cropped, recoloured). Use on builds; do not pass the clip on by itself.",
+    "lighting": {
+      "colors": [
+        "#19E62E"
+      ],
+      "effect": "rotate",
+      "speed": 0.4
+    },
+    "name": "UFO City, light green",
+    "schema": 1,
+    "screen": {
+      "background": {
+        "file": "assets/ufo-city-green-loop.mp4",
+        "focus": [
+          0.5,
+          0.36
+        ],
+        "params": {
+          "loop_seconds": 16
+        },
+        "type": "video"
+      },
+      "brightness": 100,
+      "fps": 24,
+      "overlay": {
+        "accent": "#5CFFB0",
+        "clock": "12h",
+        "font": "sans",
+        "label": "#FFFFFFEB",
+        "layout": "gpu",
+        "outline": "#000000D0",
+        "text": "#FFFFFF",
+        "track": "#5CFFB066",
+        "warn": "#FF5A5A"
+      }
+    },
+    "tags": [
+      "green",
+      "sci-fi",
+      "city",
+      "footage",
+      "action"
+    ],
+    "version": 4
+  },
+  "ufo-city-rich-green": {
+    "author": "RigTheme (footage from Pixabay)",
+    "id": "ufo-city-rich-green",
+    "license": "Footage: Pixabay Content License, pixabay.com/videos/ufo-spaceship-cityscape-skyscraper-15153 (modified: looped, cropped, recoloured). Use on builds; do not pass the clip on by itself.",
+    "lighting": {
+      "colors": [
+        "#009E10"
+      ],
+      "effect": "rotate",
+      "speed": 0.4
+    },
+    "name": "UFO City, emerald green",
+    "schema": 1,
+    "screen": {
+      "background": {
+        "file": "assets/ufo-city-green-loop.mp4",
+        "focus": [
+          0.5,
+          0.36
+        ],
+        "params": {
+          "loop_seconds": 16
+        },
+        "type": "video"
+      },
+      "brightness": 100,
+      "fps": 24,
+      "overlay": {
+        "accent": "#5CFFB0",
+        "clock": "12h",
+        "font": "sans",
+        "label": "#FFFFFFEB",
+        "layout": "gpu",
+        "outline": "#000000D0",
+        "text": "#FFFFFF",
+        "track": "#5CFFB066",
+        "warn": "#FF5A5A"
+      }
+    },
+    "tags": [
+      "green",
+      "sci-fi",
+      "city",
+      "footage",
+      "action",
+      "emerald green"
+    ],
+    "version": 4
+  },
+  "wormhole": {
+    "author": "RigTheme (footage from Pixabay)",
+    "id": "wormhole",
+    "license": "Footage: Pixabay Content License, pixabay.com/videos/wormhole-space-time-travel-6797 (modified: looped, cropped). Use on builds; do not pass the clip on by itself.",
+    "lighting": {
+      "colors": [
+        "#7CCBFF",
+        "#DDF2FF"
+      ],
+      "effect": "chase",
+      "speed": 0.5
+    },
+    "name": "Wormhole",
+    "schema": 1,
+    "screen": {
+      "background": {
+        "file": "assets/wormhole-loop.mp4",
+        "focus": [
+          0.5,
+          0.45
+        ],
+        "params": {
+          "loop_seconds": 12
+        },
+        "type": "video"
+      },
+      "brightness": 100,
+      "fps": 24,
+      "overlay": {
+        "accent": "#9AD8FF",
+        "clock": "12h",
+        "font": "sans",
+        "label": "#FFFFFFEB",
+        "layout": "gpu",
+        "outline": "#000000D0",
+        "text": "#FFFFFF",
+        "track": "#9AD8FF66",
+        "warn": "#FF5A5A"
+      }
+    },
+    "tags": [
+      "light-blue",
+      "space",
+      "sci-fi",
+      "footage",
+      "action"
+    ],
+    "version": 2
+  }
+}
