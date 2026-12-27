@@ -36,7 +36,7 @@ from rigtheme.core.settings import (
     Settings,
     Weather,
 )
-from rigtheme.core.settings_migration import from_0_to_1
+from rigtheme.core.settings_migration import MOST_PLACE_NAME, from_0_to_1
 from rigtheme.core.styles import (
     LEVELS_FIELDS,
     MOST_OWN_LOOKS,
@@ -68,7 +68,6 @@ _NO_PLACE_KEYS: Final = ("unit", "off")
 _PLACE_KEYS: Final = ("unit", "off", "lat", "lon", "place", "from")
 _MOST_NAME: Final = 120                        # characters of a theme's id or a device's key
 _NAME_WORDS: Final = f"text of 1 to {_MOST_NAME} characters"
-_MOST_PLACE_NAME: Final = 60
 _LONGEST_DELAY: Final = 5                      # seconds before the lights follow
 
 # What each key of an entry or a section is checked with on its own; None: the whole entry's reader judges it.
@@ -344,7 +343,7 @@ def _weather_of(section: Fields) -> Weather:
     if not (section.has("lat") or section.has("lon")):
         return Weather(unit)
     place = Place(
-        name=section.words("place", most=_MOST_PLACE_NAME),
+        name=section.words("place", most=MOST_PLACE_NAME),
         latitude=section.number("lat", -90, 90),
         longitude=section.number("lon", -180, 180),
         found_by=cast(Literal["windows", "typed"], section.choice("from", _FOUND_BY)),

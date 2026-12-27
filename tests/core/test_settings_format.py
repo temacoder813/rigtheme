@@ -15,6 +15,7 @@ from rigtheme.core.document import (
     over_limit,
     twice,
     unknown_key,
+    unusable,
 )
 from rigtheme.core.parts import Header, Part, PartKind, Run
 from rigtheme.core.rotation import RotationSettings
@@ -298,6 +299,8 @@ VALUES = {
     "part-style-colors": _field((*GPU, "colors"), ["7319"], "part_styles.moon-cave.GPU 0.colors"),
     "part-style-unknown": _bad((*GPU, "glow"), "7319", "part_styles.moon-cave.GPU 0.glow", (*GPU, "glow"), UNKNOWN),
     "device-brightness": _field((*GPU, "brightness"), 73, "part_styles.moon-cave.GPU 0.brightness"),
+    "device-brightness-none": _field((*GPU, "brightness"), 0, "part_styles.moon-cave.GPU 0.brightness"),
+    "played-no-theme": _field(("played", ""), 1, "played."),
     "own-part-own-effect": _field((*OWN_PART, "effect"), "own:7319", "part_styles.moon-cave.part:p1.effect"),
     "rotate-text": _top("rotate", "7319"),
     "rotate-on": _section(("rotate", "on"), 1, "rotate.on"),
@@ -447,6 +450,15 @@ LIMITS = {
     "weather-off-false": ({"weather": {"unit": "F", "off": False}}, lambda s: s.weather, Weather(), ()),
     "weather-name-alone": ({"weather": {"unit": "F", "place": "Alderbrook"}}, lambda s: s.weather, Weather(),
                            (unknown_key("weather.place"),)),
+    "nothing-held": ({}, lambda s: s, Settings(), ()),
+    "double-past-limit": ({"own_parts": [_part(name) for name in (*PART_IDS[:24], "p0")]}, lambda s: _ids(s.parts),
+                          PART_IDS[:24], (twice("own_parts[24]"),)),
+    "null-in-an-entry": ({"theme_levels": {"t": {"screen": None, "light": 5}}}, lambda s: s.theme_levels,
+                         {"t": Levels(light=5)}, ()),
+    "part-inside-a-key": (
+        {"part_styles": {"t": {"a part:x": {"effect": "own:Wave", "brightness": 5}}}},
+        lambda s: s.part_styles["t"]["a part:x"], PartStyle(effect=DeviceEffect("Wave")),
+        (unusable("part_styles.t.a part:x.brightness", "no brightness for a whole device", entry=True),)),
 }
 
 

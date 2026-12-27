@@ -11,6 +11,8 @@ from typing import Final, cast, get_args
 from rigtheme.core.document import DocumentError, Fields, JsonObject, Problem
 from rigtheme.core.parts import MOST_FANS, PartKind, usual_lanes, usual_lights
 
+MOST_PLACE_NAME: Final = 60                    # where 0.3.2's app cut a name; its command line did not
+
 _DEAD: Final = ("note", "device_styles", "identify", "light_test", "light_walk", "lights_hold")
 _BOARD_EFFECT: Final = "board:"                # how a motherboard's own effect was kept
 _KINDS: Final = get_args(PartKind)
@@ -83,6 +85,9 @@ def _fill_weather(document: JsonObject) -> JsonObject:
     if not isinstance(weather, dict):
         return document
     filled = _filled(weather, {"unit": "F"})
+    place = filled.get("place")
+    if isinstance(place, str):
+        filled["place"] = place[:MOST_PLACE_NAME]
     if filled.get("lat") is not None and filled.get("off") is not True:    # no weather has no place to complete
         filled = _filled(filled, {"place": ""})
         if filled.get("from") != "windows":

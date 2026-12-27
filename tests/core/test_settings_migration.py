@@ -7,7 +7,7 @@ from rigtheme.core.color import RAINBOW, Color
 from rigtheme.core.parts import Header, Part, Run
 from rigtheme.core.rotation import RotationSettings
 from rigtheme.core.settings import Place, SeenLights, Settings, Weather
-from rigtheme.core.settings_format import read_settings, settings_document
+from rigtheme.core.settings_format import ReadSettings, read_settings, settings_document
 from rigtheme.core.settings_migration import from_0_to_1
 from rigtheme.core.styles import DeviceEffect, DrawnEffect, Levels, LightStyle, OwnLook, PartStyle
 
@@ -172,6 +172,7 @@ def test_whole_old_file():
     assert settings_document(read.settings) == WRITTEN
     # What is never set is left out, but "none chosen" and "asked about nothing" stay apart from "never".
     assert settings_document(Settings()) == UNSET
+    assert read_settings({}) == ReadSettings(Settings(), ())       # an old file that says nothing
     emptied = Settings(readouts=(), asked_devices=frozenset(), seen_lights=SeenLights(frozenset(), {}),
                        weather=Weather("C", "off"))
     assert settings_document(emptied) == {
@@ -214,6 +215,15 @@ STEPS: dict[str, tuple[dict[str, object], dict[str, object]]] = {
         {"light_styles": {"t": {"speed": 3}}, "theme_levels": {"t": {"light": 9}}},
     ),
     "under-with-nothing": ({"own_under": {"theme": "t"}, "own_look": "own-1"}, {}),
+    "under-board-effect": (
+        {"own_under": {"theme": "t", "style": {"effect": "board:Scan", "speed": 2}}},
+        {"light_styles": {"t": {"speed": 2}}},
+    ),
+    "under-takes-the-only-entries": (
+        {"light_styles": {"t": {"speed": 1}}, "theme_levels": {"t": {"light": 5}}, "own_under": {"theme": "t"}},
+        {"light_styles": {}, "theme_levels": {}},
+    ),
+    "under-light-of-none": ({"own_under": {"theme": "t", "light": 0}}, {"theme_levels": {"t": {"light": 0}}}),
     "no-under-keeps-look": ({"own_look": "own-1"}, {"own_look": "own-1"}),
     "under-no-theme": ({"own_under": {"style": {"speed": 3}}, "own_look": "own-1"}, {"own_look": "own-1"}),
     "under-theme-blank": ({"own_under": {"theme": ""}, "own_look": "own-1"}, {"own_look": "own-1"}),
@@ -258,6 +268,18 @@ STEPS: dict[str, tuple[dict[str, object], dict[str, object]]] = {
         {"weather": {"lat": 1, "lon": 2, "unit": "F", "place": None, "from": "windows"}},
         {"weather": {"lat": 1, "lon": 2, "unit": "F", "place": "", "from": "windows"}},
     ),
+    "weather-name-longest": (
+        {"weather": {"lat": 1, "lon": 2, "unit": "F", "place": "p" * 60, "from": "typed"}},
+        {"weather": {"lat": 1, "lon": 2, "unit": "F", "place": "p" * 60, "from": "typed"}},
+    ),
+    "weather-name-past": (
+        {"weather": {"lat": 1, "lon": 2, "unit": "F", "place": "p" * 60 + "q", "from": "typed"}},
+        {"weather": {"lat": 1, "lon": 2, "unit": "F", "place": "p" * 60, "from": "typed"}},
+    ),
+    "weather-name-not-text": (
+        {"weather": {"lat": 1, "lon": 2, "unit": "F", "place": ["p"] * 61, "from": "typed"}},
+        {"weather": {"lat": 1, "lon": 2, "unit": "F", "place": ["p"] * 61, "from": "typed"}},
+    ),
     "weather-no-place": ({"weather": {"unit": "F"}}, {"weather": {"unit": "F"}}),
     "weather-off-with-place": (
         {"weather": {"off": True, "lat": 1, "unit": "F"}},
@@ -301,6 +323,7 @@ PARTS: dict[str, tuple[dict[str, object], dict[str, object]]] = {
     "loose-lanes-said": ({"kind": "board_strimer", "lanes": 2}, {"leds": 120, "serpentine": True}),
     "loose-strip": ({"kind": "strip", "device": ""}, {"leds": 20}),
     "loose-counted": ({"kind": "gpu_strimer", "leds": 50}, {}),
+    "loose-counted-none": ({"kind": "gpu_strimer", "leds": 0}, {}),    # a count, though one the reader refuses
     "on-a-header": ({"kind": "fan", "device": "D", "zone": "Z"}, {}),
     "unknown-kind": ({"kind": "pipe"}, {}),
     "fans-past": ({"kind": "fan", "fans": 13}, {}),

@@ -73,3 +73,8 @@ words, or "Opus, with no source" when nothing settled it.
 - Chosen: weather that is off holds no place, so a place beside `off: true` in a file is left out, with a Problem for each of its keys.
 - Source: slice 8's design (the forms of `weather`), which does not name this case in words.
 - To overrule: change `_weather_keys` in `core/settings_format.py`.
+
+### 2026-12-27, issue #17: a place's name over 60 characters (review round 1)
+- Chosen: bringing over a 0.3.x file cuts the name to its first 60 characters, because 0.3.2's command line could save a longer one, and refusing it would cost the whole weather section.
+- Source: Opus, with no source; 0.3.2's app cuts it to 60 too.
+- To overrule: change `_fill_weather` in `core/settings_migration.py`.
