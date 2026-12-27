@@ -61,10 +61,15 @@ words, or "Opus, with no source" when nothing settled it.
 
 ### 2026-12-26, issue #13: what a bundle may hold beyond the design (review round 1)
 - Chosen: theme.json at most 1 MiB, told by its declared size before it is unpacked, because a small packed one could take gigabytes to parse; a name that is not UTF-8, is over 240 characters, or could be a short name Windows gives another file (`theme~1.jso`) is unsafe; device names are told as Windows tells them (`CON .txt`, `COM¹`); two entries at one place in the zip are damage.
-- Source: Opus, with no source; the largest theme.json of 0.3.2 is 1,222 bytes.
+- Source: Opus, with no source; the largest theme of 0.3.2 is about 1.2 KB, as reference/themes.json has it.
 - To overrule: change `core/bundle.py`.
 
 ### 2026-12-26, issue #13: Hypothesis's time limit for one example
 - Chosen: none (`deadline=None` in `tests/conftest.py`). `test_themes_round_trip` failed once and passed in the next run while the PC was busy; its examples take up to 32 milliseconds on an idle PC, and the limit is 200. The cause was not reproduced.
 - Source: Opus, with no source; the gate measures the suite's time, and no rule here gives one example a limit.
 - To overrule: take `deadline=None` out.
+
+### 2026-12-27, issue #17: weather that is off, and a place
+- Chosen: weather that is off holds no place, so a place beside `off: true` in a file is left out, with a Problem for each of its keys.
+- Source: slice 8's design (the forms of `weather`), which does not name this case in words.
+- To overrule: change `_weather_keys` in `core/settings_format.py`.
